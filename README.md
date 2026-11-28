@@ -10,6 +10,10 @@ Official address: https://phil-legacy.github.io/toolbox/
 - **SysML Starter v0.7.1 (beta)**: describe a machine by answering simple questions and get the six SysML v1 diagrams (req, bdd, ibd, uc, stm, sd), with explanations, checks, step-by-step examples and PDF export (French / English, computer or tablet).
 - **Cyber Workshop v1.0 (beta)**: industrial cybersecurity, hands-on: hunt the flaws of a workshop, play attack scenarios against your measures, replay eight real cases, run an incident drill and learn the cybersecurity side of the Machinery Regulation (EU) 2023/1230 (French / English, works offline). Beta: complete and audited, waiting for its first classroom sessions.
 
+Desktop tools (download, run with Python on your computer): see [Download.html](https://phil-legacy.github.io/toolbox/Download.html).
+
+- **IpyScanner v1.8.4 (beta)**: local network scanner for workshops and labs: finds the devices on your network, recognises PLCs and other industrial devices, draws a map, keeps an inventory with notes and exports a PDF report (Python 3.8+, Windows / Linux / macOS, no administrator rights, English / French). Only scan networks you are authorised to scan.
+
 Digital culture (outside industrial sciences, in French):
 
 - **Cyber Réflexes v1.6.0**: a digital safety course in 15 modules (including image rights, cyberbullying and email use at work), with situations to solve, three interactive labs, eleven “What to do if…?” sheets (including a data breach), a glossary and a printable report; works offline, no data collected.

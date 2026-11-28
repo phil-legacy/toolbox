@@ -2,6 +2,15 @@
 
 **6 November 2026 · all tools:** the same credits in every About bubble: idea and specification Philippe RAYMOND, code Claude (Anthropic), PDF export jsPDF 2.5.1 (MIT licence). Same version numbers.
 
+## IpyScanner
+
+### v1.8.4 beta (November 2026)
+- First public version, in the new "Desktop tools · download" section: a local network scanner that runs with Python 3.8+ (standard library only) on Windows, Linux or macOS, without administrator rights. The page opens in the browser at 127.0.0.1. English / French.
+- Discovery by ping, TCP, ARP, NetBIOS, Bonjour, DNS and UPnP; identification of 31 TCP ports, including industrial ones (102, 502, 1962, 2404, 4840, 20000, 44818), with no industrial protocol frame sent (standard discovery queries and web page titles only); PLC / HMI type guessed from ports, names and vendors; vendor names from the IEEE registration authority lists (MA-L, MA-M, MA-S).
+- Map, sortable list, details with ping and port test, persistent inventory with notes, detection of reassigned IP addresses, quick scan, Internet tab on request, offline mode.
+- Exports: PDF report, CSV, full backup (JSON), map image (PNG, JPG, SVG).
+- Developed and tested in a separate project (versions 1.0 to 1.8.4), tested on a real home network under Windows 10, Windows 11 and Linux (macOS not tested), reviewed by two AI audits (other agents) and a second agent before publication; not yet tested on a school or company network. Full history in CHANGELOG.txt inside the archive.
+
 ## Cyber Workshop
 
 ### v1.0 beta (November 2026)

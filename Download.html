@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloads · Phil's Toolbox</title>
+<meta name="description" content="Desktop tools for industrial sciences that run with Python on your computer: IpyScanner, a local network scanner for workshops and labs.">
+<!--
+  Phil's Toolbox · Downloads
+  © 2026 Philippe RAYMOND
+  Version officielle / official version : https://phil-legacy.github.io/toolbox/
+  Licence Creative Commons BY-NC-ND 4.0 (Attribution - Pas d'utilisation commerciale - Pas de modification)
+  https://creativecommons.org/licenses/by-nc-nd/4.0/
+-->
+<style>
+:root{--bg:#eef1f3;--panel:#fbfcfc;--ink:#17232b;--muted:#5d6c76;--line:#c9d2d8;--accent:#0b6e8f;--accent-soft:#dcedf3;--run:#c77700;--warn:#9a6200;--warn-bg:#fff4dc;
+ --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+main{max-width:860px;margin:0 auto;padding:40px 16px 24px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+header a{color:inherit;text-decoration:none}
+header .sub{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h1{margin:0;font:600 22px var(--mono);border:1.5px solid var(--ink);border-radius:3px;padding:4px 12px}
+.back{display:inline-block;margin:4px 0 0;font-size:14px;color:var(--accent)}
+.lead{color:var(--muted);margin:10px 0 32px;max-width:62ch}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:20px 20px 8px;margin-bottom:32px;scroll-margin-top:16px}
+.item h2{margin:0 0 4px;font:600 20px var(--mono);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.item h2 .v{font-size:13px;font-weight:400;color:var(--muted)}
+.tag{font:600 11px var(--mono);border:1px solid currentColor;border-radius:4px;padding:0 5px;letter-spacing:.02em}
+.tag.beta{color:var(--warn)}
+.tag.py{color:var(--muted)}
+.item>p.what{margin:6px 0 16px}
+h3{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 8px}
+ul{margin:0 0 4px;padding-left:20px}
+li{margin:3px 0}
+code,kbd{font:14px var(--mono)}
+.get{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px}
+a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;border-radius:5px;padding:10px 16px;font-weight:600;text-decoration:none}
+a.btn:hover,a.btn:focus-visible{background:#095c78;outline:2px solid var(--accent);outline-offset:2px}
+a.btn svg{width:18px;height:18px;flex:none}
+.size{font-size:14px;color:var(--muted)}
+.warn{background:var(--warn-bg);border:1px solid #e9c77d;border-left:4px solid var(--warn);border-radius:5px;padding:12px 14px;margin:18px 0 4px}
+.warn b{color:var(--warn)}
+.warn ul{margin-top:6px}
+.hash{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:4px 0 8px}
+.hash code{flex:1 1 300px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:7px 9px;font-size:13px;overflow-wrap:anywhere}
+button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 12px;cursor:pointer;min-height:34px}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+pre{margin:6px 0 8px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font:13px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+.credits{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:12px}
+.credits p{margin:0 0 6px}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+footer a{color:inherit}
+@media print{body{background:#fff}.item{break-inside:avoid}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="./"><h1>Phil's Toolbox</h1></a><span class="sub">Downloads</span></header>
+<a class="back" href="./">← All tools</a>
+<p class="lead">These tools run on your own computer with Python: download, unzip, start. Nothing is installed in the system and no administrator rights are needed.</p>
+
+<section class="item" id="ipyscanner">
+ <h2>IpyScanner <span class="v">v1.8.4</span><span class="tag beta">beta</span><span class="tag py">Python</span></h2>
+ <p class="what">A local network scanner for workshops and labs. It finds the devices on your network, recognises PLCs, operator panels and other industrial devices by their open ports, names and vendors, draws a map, keeps an inventory with your notes from one scan to the next, and exports a PDF report, a CSV table or an image of the map. English / French.</p>
+
+ <h3>What you need</h3>
+ <ul>
+  <li>Python 3.8 or newer, standard library only: nothing else to install.</li>
+  <li>Windows 10 or 11, Linux, or macOS (not tested). No administrator rights.</li>
+  <li>A web browser: the tool shows its page at <code>127.0.0.1</code>, visible only from this computer.</li>
+ </ul>
+
+ <div class="get">
+  <a class="btn" href="downloads/ipyscanner-v1.8.4.zip" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download ipyscanner-v1.8.4.zip</a>
+  <span class="size">95 KB · 28 November 2026</span>
+ </div>
+
+ <h3>Start</h3>
+ <ul>
+  <li>Unzip the archive anywhere (a folder of your own, a USB stick).</li>
+  <li>Windows: double-click <code>lancer-ipyscanner.bat</code>. Linux or macOS: run <code>./lancer-ipyscanner.sh</code> (or <code>python3 ipyscanner.py</code>).</li>
+  <li>The page opens in your browser without scanning. Check the interface and the range, then click <b>Scan</b>. Keep the console window open while you work.</li>
+  <li>Full guide in the archive: <code>README.txt</code> (English) and <code>LISEZMOI.txt</code> (French). Version history: <code>CHANGELOG.txt</code>.</li>
+ </ul>
+
+ <div class="warn">
+  <b>Before you scan</b>
+  <ul>
+   <li>Only scan networks you are authorised to scan. At school or in a company, ask the network administrator first.</li>
+   <li>IpyScanner is an active tool: it sends pings and opens TCP connections to every address of the range, sends standard discovery queries (NetBIOS, Bonjour, UPnP) and reads the title of web pages (ports 80 and 8080). It sends no industrial protocol frame and never reads or writes a PLC variable, but a connection is still a request to the device. On an installation in production, check first that the devices tolerate it, and prefer the quick scan.</li>
+   <li>The inventory describes your network: keep it like sensitive information.</li>
+  </ul>
+ </div>
+
+ <h3>Internet</h3>
+ <p>The scan works without Internet. Internet is used only to download the list of vendor names at first start (IEEE registration authority lists, from the copy kept by the nmap project, otherwise Wireshark, otherwise the IEEE site), and by the Internet tab when you ask for it (public address, provider, speed: Cloudflare, ipify, icanhazip.com, ifconfig.me, RIPE NCC, and rdap.org, which forwards to the regional Internet registry). The offline mode (<code>--offline</code>, or the “?” button) makes no Internet connection at all.</p>
+
+ <h3>Beta</h3>
+ <p>Tested by the author on a real home network (about a dozen devices) under Windows 10, Windows 11 and Linux. Not yet tested on a school or company network (firewall, proxy). The device type and the map are estimates from what the network shows: the lines do not show the real cabling.</p>
+
+ <h3>Check the download (optional)</h3>
+ <p class="note" style="margin:0 0 4px">SHA-256 fingerprint of <code>ipyscanner-v1.8.4.zip</code>:</p>
+ <div class="hash"><code id="h-ipy">af2d4f5f3487a3c28fd49550daf5038ef37907322eb5aef79abf11678ceb21a2</code><button type="button" data-copy="h-ipy" title="Copy the fingerprint">Copy</button></div>
+ <p class="note" style="margin:0 0 4px">Compare it with the result of one of these commands (in the download folder), or <a href="downloads/ipyscanner-v1.8.4.zip.sha256" download>download the .sha256 file</a>.</p>
+<pre>Windows (PowerShell):
+  Get-FileHash ipyscanner-v1.8.4.zip
+Linux:
+  sha256sum -c ipyscanner-v1.8.4.zip.sha256
+macOS:
+  shasum -a 256 ipyscanner-v1.8.4.zip</pre>
+ <p class="note">The fingerprint shows that the file arrived complete and unchanged. It is published on this same site, so it does not protect against a compromised site.</p>
+
+ <div class="credits">
+  <p>Idea and specification: Philippe RAYMOND. Code: Claude (Anthropic). Vendor names: IEEE registration authority lists.</p>
+  <p>© 2026 Philippe RAYMOND · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a> · Official version: phil-legacy.github.io/toolbox</p>
+ </div>
+</section>
+
+<p class="note">More desktop tools will follow (a Modbus TCP / OPC UA server and monitor).</p>
+
+<footer>© 2026 Philippe RAYMOND · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: free to use and share, with attribution, not for commercial use, without modification. This is the official address; copies found elsewhere may have been modified.</footer>
+</main>
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=document.getElementById(b.dataset.copy).textContent.trim();
+    function done(ok){b.textContent=ok?'Copied':'Select and copy';setTimeout(function(){b.textContent='Copy'},1800)}
+    try{navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}
+  });
+});
+</script>
+</body>
+</html>

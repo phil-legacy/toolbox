@@ -28,6 +28,8 @@ a.tool:hover,a.tool:focus-visible{border-color:var(--accent);box-shadow:0 2px 10
 .tool.soon{border-style:dashed;background:transparent}
 .tool.soon h3{color:var(--muted)}
 .tool.soon b{color:var(--ink);font-weight:600}
+.tool .tag{font:600 11px var(--mono);color:var(--muted);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:2px}
+.tool .go svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
 .share{display:flex;gap:24px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px;margin-bottom:32px}
 .share svg{width:150px;height:150px;flex:none}
 .share p{margin:0 0 6px}
@@ -41,7 +43,7 @@ footer a{color:inherit}
 <body>
 <main>
 <header><h1>Phil's Toolbox</h1><span class="sub">Industrial Sciences</span></header>
-<p class="lead">Free teaching tools for industrial sciences: automation, systems, simulation. They run in your browser, with nothing to install, on a computer, a tablet or a phone.</p>
+<p class="lead">Free teaching tools for industrial sciences: automation, systems, simulation. Most of them run in your browser, with nothing to install, on a computer, a tablet or a phone; a few desktop tools run with Python on your computer.</p>
 
 <h2>Tools</h2>
 <div class="tools">
@@ -76,6 +78,16 @@ footer a{color:inherit}
   <p><b>Modbus TCP / OPC UA Server &amp; Monitor</b>: a server your PLC connects to, and a monitor to see what travels on the network. Tags, memory tables, every frame decoded byte by byte, trace. Runs with Python on a computer.</p>
   <p>…and more tools later.</p>
  </div>
+</div>
+
+<h2>Desktop tools · download</h2>
+<p class="note" style="margin:-4px 0 12px">These tools run on your computer with Python (Windows, Linux or macOS), with no administrator rights.</p>
+<div class="tools">
+ <a class="tool" href="Download.html#ipyscanner">
+  <h3>IpyScanner<span>v1.8.4 beta</span><span class="tag">Python</span></h3>
+  <p>A local network scanner for workshops and labs: find the devices on your network, recognise PLCs and other industrial devices, draw a map, keep an inventory with your notes and export a PDF report. English / French.</p>
+  <span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download →</span>
+ </a>
 </div>
 
 <h2>Digital culture · for everyone</h2>
