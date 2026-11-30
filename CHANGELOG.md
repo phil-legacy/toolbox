@@ -2,6 +2,18 @@
 
 **6 November 2026 · all tools:** the same credits in every About bubble: idea and specification Philippe RAYMOND, code Claude (Anthropic), PDF export jsPDF 2.5.1 (MIT licence). Same version numbers.
 
+## Robot Architect
+
+### v1.0.0 beta (November 2026)
+- First public version: explore and compare robot architectures (6-axis arm, with an optional linear track; SCARA; cartesian gantry; CoreXY with or without Z), with their dimensions, axis limits and speeds. English / French, in one file that works offline.
+- Kinematic diagram (Diagram) or 3D view of a plausible robot built on the same chain (Factory, three.js r187, needs WebGL), with the kinematic diagram drawn over translucent covers on request. Front, Top, Side and 3D views, workspace sample, joint or X Y Z jogging, singularities with prepared demonstrations, CSV replay of recorded motor positions.
+- Program: taught points (same name = same point), PTP, LIN and CIRC moves (via point), passes near a point (near, medium, far), motion laws, cycle time, curves of axis positions, speeds and accelerations and of the tool speed and acceleration, summary with the warnings a real robot would act on (speed or acceleration beyond the limits). JSON and CSV files.
+- Four worked examples, one per architecture, with what to watch.
+- Export: PNG picture, copy of the picture, and a PDF report (robot, program daisy and points, cycle summary, program as text in a neutral syntax, curves), written by the tool itself without a library.
+- Built-in self-test (164 checks): positions against hand calculations and an independent calculation, 3D robot against the calculation, files, examples, PDF writer.
+- Simplified model, made for learning: the robot is plausible, not a real model; collisions are not computed; default dimensions and speeds are typical values. The tool says so in its help.
+- Reviewed by several external AI audits and a second agent before publication; corrections recorded in the project journal.
+
 ## IpyScanner
 
 ### v1.8.4 beta (November 2026)
