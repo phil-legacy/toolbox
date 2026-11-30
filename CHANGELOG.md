@@ -13,6 +13,7 @@
 - Built-in self-test (164 checks): positions against hand calculations and an independent calculation, 3D robot against the calculation, files, examples, PDF writer.
 - Simplified model, made for learning: the robot is plausible, not a real model; collisions are not computed; default dimensions and speeds are typical values. The tool says so in its help.
 - Reviewed by several external AI audits and a second agent before publication; corrections recorded in the project journal.
+- Same version, evening update: Loop box in the Program tab (the cycle plays again and again until Pause or Stop, handy on a phone); the workspace sample (dots) is now shown only outside the Program tab, never in the PDF report, and its box is greyed in the Program tab with an explanation.
 
 ## IpyScanner
 
