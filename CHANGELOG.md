@@ -14,7 +14,7 @@
 - Simplified model, made for learning: the robot is plausible, not a real model; collisions are not computed; default dimensions and speeds are typical values. The tool says so in its help.
 - Reviewed by several external AI audits and a second agent before publication; corrections recorded in the project journal.
 - Same version, evening update: Loop box in the Program tab (the cycle plays again and again until Pause or Stop, handy on a phone); the workspace sample (dots) is now shown only outside the Program tab, never in the PDF report, and its box is greyed in the Program tab with an explanation.
-- Same version: the 6-axis workspace now shows the wrist centre (crossing of axes 4, 5, 6), as on makers' data sheets, with the section in the plane of the arm in the Front or Side view facing the arm; its shape comes from the limits of axes 2 and 3.
+- Same version: the 6-axis workspace now shows the wrist centre (crossing of axes 4, 5, 6), as on makers' data sheets. The dots are denser on the surfaces of the true 3D volume, like the SCARA, and light amber dots draw the section in the plane of the arm, like the curve of a data sheet; its shape comes from the limits of axes 2 and 3.
 
 ## IpyScanner
 
