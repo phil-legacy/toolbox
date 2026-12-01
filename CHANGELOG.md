@@ -4,6 +4,9 @@
 
 ## Robot Architect
 
+### v1.1.1 beta (December 2026)
+- Factory view, 6-axis arm: the covers now follow every dimension. The forearm stays attached to the elbow whatever the elbow offset, the base body sits on its foot plate, the turret motor no longer sticks out of a low base, and very small robots keep slim covers (all four architectures).
+
 ### v1.1.0 beta (December 2026)
 - Program pointers, as on a robot controller: during playback, ▶ marks the line being executed (main pointer) and ▷ the next line, already read (advance pointer, simplified to one line). The advance line turns green when the controller needs it to pass near the point without stopping.
 - Animated daisy: the move being executed is drawn thicker, a dot runs along it at the pace of the robot, and rings show the point aimed at and the next one.
