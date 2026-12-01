@@ -121,13 +121,13 @@ details summary{cursor:pointer;color:var(--accent);margin-top:10px}
 <body>
 <div class="wrap">
   <div class="bar proj">
-    <h1>Robot Architect <span>v1.1.1 beta</span></h1>
+    <h1>Robot Architect <span>v1.1.2 beta</span></h1>
     <div class="grp"><label for="pname">Project</label><input id="pname" class="m" type="text" value="Robot" maxlength="40" spellcheck="false"></div>
     <div class="grp"><button id="bopen" title="Open a robot file (.json)">Open</button><input type="file" id="fopen" accept=".json,application/json" hidden><button id="bsave" title="Save this robot to a file (.json)">Save</button><select id="bex" aria-label="Examples" title="Open a worked example: one per architecture"></select><button id="breset" title="Dimensions, options, axis limits and motor speeds back to the default values of this architecture. The program is kept.">Default robot</button><button id="bnew" title="Start again from zero: 6-axis arm with its default values, empty program, default motion law.">New</button></div>
     <div class="grp"><span class="expw"><button id="bexp" aria-haspopup="true" aria-expanded="false" title="Picture of the view, PDF report, or copy of the picture">Export ▾</button><span class="emenu" id="emenu" hidden><button id="bpng" title="Picture of the current view (.png)">PNG picture</button><button id="bpdf" title="Report of the robot and its program (.pdf): views, dimensions, limits, points, summary, program as text, curves">PDF report</button><button id="bcopy" title="Copies the picture of the current view, to paste it into a document or a slide">Copy picture</button></span></span>
       <span class="grp" id="langs" role="group" aria-label="Language"><button type="button" data-lang="en" title="English">EN</button><button type="button" data-lang="fr" title="Français">FR</button></span>
       <span class="help" id="ahelp"><button type="button" id="babout" class="qm" aria-label="About Robot Architect" aria-describedby="atip">?</button>
-      <div class="tip" id="atip" role="tooltip"><h3>Robot Architect <span>v1.1.1 beta</span></h3>
+      <div class="tip" id="atip" role="tooltip"><h3>Robot Architect <span>v1.1.2 beta</span></h3>
       <p class="lead">Pick a robot architecture, set its dimensions, and see what it can reach.</p>
       <dl>
         <dt>Choose</dt><dd>Select an architecture in the catalogue, then enter the lengths and the travel of each axis. The diagram, the 3D view and the workspace follow at once.</dd>
@@ -4522,7 +4522,7 @@ void main() {
 <script>
 (function(){
 'use strict';
-var VERSION='1.1.1';
+var VERSION='1.1.2';
 var $=function(id){ return document.getElementById(id); };
 /* ---------- Language: English (reference) and French ----------
    Static page texts are swapped through the FR dictionary; texts built by the program use T() or tr(). */
@@ -4610,10 +4610,10 @@ var CAT={
     origin:'On the floor, on axis 1 (at the start of the track when there is one).', zero:'All axes at 0: upper arm vertical, forearm horizontal along +x, tool axis along +x.',
     dims:[['d1','Base to axis 2 height',400],['a1','Axis 1 to axis 2 offset',100],['a2','Upper arm length',450],['a3','Elbow offset',35],['d4','Forearm length',420],['d6','Wrist to flange',80]],
     opts:[['track','Linear track (external axis)',false]],
-    build:function(d,o){ var j=[];
+    build:function(d,o){ var j=[], h2=Math.min(d.d1*0.6,240*(d.a2+d.d4)/870);   // rotating turret of a height that fits the arm; the rest of the base height is the fixed column (a tall base does not turn). Same kinematics: axis 1 is vertical.
       if(o.track) j.push({n:'E1',t:'P',ax:[1,0,0],off:[0,0,0],min:0,max:2000,home:400,ext:true});
-      j.push({n:'J1',t:'R',ax:[0,0,1],off:[0,0,d.d1*0.4],min:-170,max:170,home:0},
-        {n:'J2',t:'R',ax:[0,1,0],off:[d.a1,0,d.d1*0.6],min:-90,max:135,home:25},
+      j.push({n:'J1',t:'R',ax:[0,0,1],off:[0,0,d.d1-h2],min:-170,max:170,home:0},
+        {n:'J2',t:'R',ax:[0,1,0],off:[d.a1,0,h2],min:-90,max:135,home:25},
         {n:'J3',t:'R',ax:[0,1,0],off:[0,0,d.a2],min:-120,max:150,home:20},
         {n:'J4',t:'R',ax:[1,0,0],off:[d.d4*0.45,0,d.a3],min:-185,max:185,home:0,sc:0.85},
         {n:'J5',t:'R',ax:[0,1,0],off:[d.d4*0.55,0,0],min:-120,max:120,home:30,sc:0.7},

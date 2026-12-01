@@ -4,6 +4,9 @@
 
 ## Robot Architect
 
+### v1.1.2 beta (December 2026)
+- 6-axis arm with a tall base: the base is now a fixed column, and only a compact turret turns with axis 1 (before, 60 % of the base height turned). Nothing changes at the default dimensions, and tool positions are the same: existing programs and files are unaffected.
+
 ### v1.1.1 beta (December 2026)
 - Factory view, 6-axis arm: the covers now follow every dimension. The forearm stays attached to the elbow whatever the elbow offset, the base body sits on its foot plate, the turret motor no longer sticks out of a low base, and very small robots keep slim covers (all four architectures).
 
