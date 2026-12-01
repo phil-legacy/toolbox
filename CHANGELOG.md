@@ -4,6 +4,11 @@
 
 ## Robot Architect
 
+### v1.1.0 beta (December 2026)
+- Program pointers, as on a robot controller: during playback, ▶ marks the line being executed (main pointer) and ▷ the next line, already read (advance pointer, simplified to one line). The advance line turns green when the controller needs it to pass near the point without stopping.
+- Animated daisy: the move being executed is drawn thicker, a dot runs along it at the pace of the robot, and rings show the point aimed at and the next one.
+- Works in play, pause, loop and with the time slider; Stop clears the pointers. Self-test: 167 checks.
+
 ### v1.0.0 beta (November 2026)
 - First public version: explore and compare robot architectures (6-axis arm, with an optional linear track; SCARA; cartesian gantry; CoreXY with or without Z), with their dimensions, axis limits and speeds. English / French, in one file that works offline.
 - Kinematic diagram (Diagram) or 3D view of a plausible robot built on the same chain (Factory, three.js r187, needs WebGL), with the kinematic diagram drawn over translucent covers on request. Front, Top, Side and 3D views, workspace sample, joint or X Y Z jogging, singularities with prepared demonstrations, CSV replay of recorded motor positions.
