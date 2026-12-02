@@ -2,6 +2,16 @@
 
 **6 November 2026 · all tools:** the same credits in every About bubble: idea and specification Philippe RAYMOND, code Claude (Anthropic), PDF export jsPDF 2.5.1 (MIT licence). Same version numbers.
 
+## PDF Compressor
+
+### v1.5.3 (December 2026)
+- First public version. Makes PDF files smaller, 100 % offline, in one HTML file (network connections blocked); embedded libraries: pdf.js 6.5.438 (Apache-2.0), pdf-lib 1.17.1 (MIT), fflate 0.8.3 (MIT), with their full licences and SHA-256 fingerprints in the About window. French / English.
+- Two modes: Administrative documents (only simple embedded JPEG photos are recompressed; text, links, forms and bookmarks are kept) and Paper scans (pages that hold only a scan become images when smaller). Levels Normal (default), Strong, Maximum, chosen with buttons that explain themselves on hover. Settings are written in the output file name (e.g. `invoice_compressed_admin-normal.pdf`).
+- Safety first: a PDF where a digital signature is detected is never modified, unless you explicitly allow a watermark; protected PDFs are kept unless you allow them to be rebuilt; every output is reopened and checked page by page (pages, size, exact text, links, form fields, bookmarks, rendering, watermark present on every page), and the report says which checks were made; when in doubt the original is kept, under its own name, and nothing is downloaded automatically; a file is never replaced by a larger one (except with a watermark); nothing is ever overwritten; sensitive options are never remembered.
+- Watermark laid over the page or merged into the pixels; batches, whole folders, ZIP or direct writing to a folder (some browsers); detailed report.
+- Limits, said in the help: not a universal PDF optimiser (the gain depends on the images present); converted pages lose their selectable text; signatures are detected from the file structure, which says nothing about their legal validity; a watermark is not a protection; 500 MB and 3,000 pages per file; the browser does not start two downloads in a row on its own (click Download).
+- Reviewed by four external AI audits; every finding was reproduced before being corrected, then covered by automated tests (acceptance cases, real-window downloads in Chrome, charter checks).
+
 ## Robot Architect
 
 ### v1.1.2 beta (December 2026)
