@@ -2,6 +2,28 @@
 
 **6 November 2026 · all tools:** the same credits in every About bubble: idea and specification Philippe RAYMOND, code Claude (Anthropic), PDF export jsPDF 2.5.1 (MIT licence). Same version numbers.
 
+## Grafcet to ST
+
+### v1.0.1 (December 2026)
+- Edges on the first scan now behave in the simulation as on a PLC (R_TRIG / F_TRIG blocks, IEC 61131-3): a signal already at 1 when the simulation starts gives ↑ on the first scan, and a signal already at 0 gives ↓. Before, the simulation missed that first ↓, while the generated ST code (unchanged) gives it. A new "Edges" entry in the help explains it.
+
+### v1.0 (October 2026)
+- First version: draw several grafcets (IEC 60848) in one project, with steps, transitions, AND / OR divergences and convergences, and links you can move.
+- Receptivities in class notation: `.` AND, `+` OR, `/` NOT (drawn as an overline), `↑` `↓` edges, `[C>3]` comparisons, `3s/X12` timers (and `t1/X/t2`); `1` is drawn underlined.
+- Actions: continuous, conditional, stored on activation / deactivation / event, each with an optional comment.
+- Forcing orders G{steps}, G{*}, G{ }, G{INIT}, in a double frame, with the forcing hierarchy shown as levels.
+- Macro-steps: each expansion opens in its own window, with an entry step E and an exit step S; in simulation the macro-step symbol lights its top, middle or bottom band.
+- Checks while you draw: errors and warnings, including parallel branches that are not synchronised again.
+- PLC-like simulation: RUN, PAUSE, scan by scan, activity times, transitions fired by hand, inputs held or toggled, events log.
+- Structured Text with the cf / X method (firing conditions, then steps, then timers, then stored and continuous actions), checked scan by scan against the simulation.
+- Save / load projects (JSON, fully checked before loading), PDF export with contents, variables, grafcets and ST code.
+- Works offline, on computer and phone; no external resources.
+- Fix (14 October): on a phone, the exported PDF no longer gets ".json" added to its name.
+- The tool now opens on an empty project (one grafcet G1 with an initial step 0); the examples stay in the Examples list.
+- Your work in progress is kept in this browser and comes back at your next visit (a tab closed by mistake); New starts again. Nothing leaves your computer; use Save to keep a project.
+- Cleaner drawing: return links under the same AND bar no longer overlap, go around steps, and leave on the side where the transition stands; a dragged element snaps onto the axis of the element linked to it.
+- New example "Ressource commune": one shared step used by two AND convergences.
+
 ## PDF Compressor
 
 ### v1.5.3 (December 2026)
@@ -117,28 +139,6 @@
 - Choose the diagrams your project needs: unticked diagrams leave the guide, the checks and the PDF, nothing is deleted.
 - Export: copy image, PNG, A3 PDF file (large diagrams are split into parts); save / open projects (JSON, checked and repaired when opened).
 - French and English; made for a computer or a tablet (768 px and more); works offline, no external resources.
-
-## Grafcet to ST
-
-### v1.0.1 (December 2026)
-- Edges on the first scan now behave in the simulation as on a PLC (R_TRIG / F_TRIG blocks, IEC 61131-3): a signal already at 1 when the simulation starts gives ↑ on the first scan, and a signal already at 0 gives ↓. Before, the simulation missed that first ↓, while the generated ST code (unchanged) gives it. Found by the simulation / ST test bench; a new "Edges" entry in the help explains it.
-
-### v1.0 (October 2026)
-- First version: draw several grafcets (IEC 60848) in one project, with steps, transitions, AND / OR divergences and convergences, and links you can move.
-- Receptivities in class notation: `.` AND, `+` OR, `/` NOT (drawn as an overline), `↑` `↓` edges, `[C>3]` comparisons, `3s/X12` timers (and `t1/X/t2`); `1` is drawn underlined.
-- Actions: continuous, conditional, stored on activation / deactivation / event, each with an optional comment.
-- Forcing orders G{steps}, G{*}, G{ }, G{INIT}, in a double frame, with the forcing hierarchy shown as levels.
-- Macro-steps: each expansion opens in its own window, with an entry step E and an exit step S; in simulation the macro-step symbol lights its top, middle or bottom band.
-- Checks while you draw: errors and warnings, including parallel branches that are not synchronised again.
-- PLC-like simulation: RUN, PAUSE, scan by scan, activity times, transitions fired by hand, inputs held or toggled, events log.
-- Structured Text with the cf / X method (firing conditions, then steps, then timers, then stored and continuous actions), checked scan by scan against the simulation.
-- Save / load projects (JSON, fully checked before loading), PDF export with contents, variables, grafcets and ST code.
-- Works offline, on computer and phone; no external resources.
-- Fix (14 October): on a phone, the exported PDF no longer gets ".json" added to its name.
-- The tool now opens on an empty project (one grafcet G1 with an initial step 0); the examples stay in the Examples list.
-- Your work in progress is kept in this browser and comes back at your next visit (a tab closed by mistake); New starts again. Nothing leaves your computer; use Save to keep a project.
-- Cleaner drawing: return links under the same AND bar no longer overlap, go around steps, and leave on the side where the transition stands; a dragged element snaps onto the axis of the element linked to it.
-- New example "Ressource commune": one shared step used by two AND convergences.
 
 ## Flowchart to ST
 
