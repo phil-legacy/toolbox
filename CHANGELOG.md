@@ -120,6 +120,9 @@
 
 ## Grafcet to ST
 
+### v1.0.1 (December 2026)
+- Edges on the first scan now behave in the simulation as on a PLC (R_TRIG / F_TRIG blocks, IEC 61131-3): a signal already at 1 when the simulation starts gives ↑ on the first scan, and a signal already at 0 gives ↓. Before, the simulation missed that first ↓, while the generated ST code (unchanged) gives it. Found by the simulation / ST test bench; a new "Edges" entry in the help explains it.
+
 ### v1.0 (October 2026)
 - First version: draw several grafcets (IEC 60848) in one project, with steps, transitions, AND / OR divergences and convergences, and links you can move.
 - Receptivities in class notation: `.` AND, `+` OR, `/` NOT (drawn as an overline), `↑` `↓` edges, `[C>3]` comparisons, `3s/X12` timers (and `t1/X/t2`); `1` is drawn underlined.
