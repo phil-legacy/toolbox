@@ -4,6 +4,9 @@
 
 ## Grafcet to ST
 
+### v1.0.2 (December 2026)
+- The "Forcing" example is redrawn: GDEF has no initial step any more; SECU activates it with GDEF{D1}, and its transitions (1) and (3) are sink transitions (shown as two warnings, on purpose).
+
 ### v1.0.1 (December 2026)
 - Edges on the first scan now behave in the simulation as on a PLC (R_TRIG / F_TRIG blocks, IEC 61131-3): a signal already at 1 when the simulation starts gives ↑ on the first scan, and a signal already at 0 gives ↓. Before, the simulation missed that first ↓, while the generated ST code (unchanged) gives it. A new "Edges" entry in the help explains it.
 

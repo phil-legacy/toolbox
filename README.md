@@ -5,7 +5,7 @@ Free teaching tools for industrial sciences (automation, systems, simulation), b
 Official address: https://phil-legacy.github.io/toolbox/
 
 - **Flowchart to ST v1.2**: draw a structured flowchart, get Structured Text, simulate it like a PLC task and record timing diagrams.
-- **Grafcet to ST v1.0.1**: draw grafcets (IEC 60848) with forcing orders and macro-steps, check them, simulate them scan by scan, and get Structured Text (cf / X method).
+- **Grafcet to ST v1.0.2**: draw grafcets (IEC 60848) with forcing orders and macro-steps, check them, simulate them scan by scan, and get Structured Text (cf / X method).
 - **Fluid Power v0.7.0 (beta)**: draw pneumatic or hydraulic circuits (ISO 1219 symbols) and watch them run: pressures, flows, cylinders under load, sequences, displacement-step diagram, pressure curves and oil heating; 27 examples (simplified physics, made for learning).
 - **SysML Starter v0.7.1 (beta)**: describe a machine by answering simple questions and get the six SysML v1 diagrams (req, bdd, ibd, uc, stm, sd), with explanations, checks, step-by-step examples and PDF export (French / English, computer or tablet).
 - **Robot Architect v1.1.2 (beta)**: explore and compare robot architectures (6-axis arm, SCARA, gantry, CoreXY): kinematic diagram or 3D view of a plausible robot (WebGL), workspace, joint or X Y Z jogging, singularities; teach points and program PTP, LIN and CIRC moves with passes near the points, compute the cycle, watch the curves and export a PDF report; four worked examples (English / French).
