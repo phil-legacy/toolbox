@@ -85,7 +85,7 @@
 
 ## Cyber Réflexes
 
-### v1.6.1 (December 2026, preview)
+### v1.6.1 (December 2026, checked by an independent Claude agent)
 - Content check against the Swiss leaflet "Les 5 règles pour votre sécurité numérique" (Swiss Crime Prevention, December 2025), done by an independent Claude agent; every point checked against French official sources (CNIL, ANSSI, Cybermalveillance.gouv.fr). No error found; small precisions only. The leaflet itself is not cited: nothing is taken from it word for word, and some of its advice is not followed in France (password written down, regular full scan, "two media" backups).
 - Module 2: official length guide for passwords (at least 12 characters of 4 types, or a passphrase of unrelated words, CNIL example: at least 7 words); avoid names, dates and well-known sentences; no sticky notes, text files or email drafts for passwords. Glossary "Phrase de passe" updated.
 - Module 4: the built-in antivirus (Microsoft Defender) or the one installed instead, and the firewall, must stay on and up to date; installing another antivirus normally turns Defender off, so do not stack two.
