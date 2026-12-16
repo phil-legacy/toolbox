@@ -85,6 +85,16 @@
 
 ## Cyber Réflexes
 
+### v1.6.1 (December 2026, preview)
+- Content check against the Swiss leaflet "Les 5 règles pour votre sécurité numérique" (Swiss Crime Prevention, December 2025), done by an independent Claude agent; every point checked against French official sources (CNIL, ANSSI, Cybermalveillance.gouv.fr). No error found; small precisions only. The leaflet itself is not cited: nothing is taken from it word for word, and some of its advice is not followed in France (password written down, regular full scan, "two media" backups).
+- Module 2: official length guide for passwords (at least 12 characters of 4 types, or a passphrase of unrelated words, CNIL example: at least 7 words); avoid names, dates and well-known sentences; no sticky notes, text files or email drafts for passwords. Glossary "Phrase de passe" updated.
+- Module 4: the built-in antivirus (Microsoft Defender) or the one installed instead, and the firewall, must stay on and up to date; installing another antivirus normally turns Defender off, so do not stack two.
+- Module 5: phone code not 0000 or 1234; automatic lock after a few minutes of inactivity.
+- Module 11: car comparison to remember the basics (backup = seat belt, updates = servicing, password and two-factor = key and anti-theft, vigilance = careful driving).
+- "J’ai ouvert une pièce jointe douteuse": on a personal device, disconnect it, update the antivirus and run a full scan.
+- Glossary "Règle 3-2-1": "one copy off site", in line with module 7. 4 new sources (CNIL 2022, Cybermalveillance virus sheet, CNIL/ANSSI mobile sheet, Microsoft Learn).
+- Counters unchanged (15 modules, 64 lessons, 64 questions, 10 situations, 72 terms, 11 sheets). Storage schema and key unchanged.
+
 ### v1.6.0 (November 2026, audited by ChatGPT and a second reviewer)
 - New "What to do if…?" sheet: "On m’annonce une fuite de mes données" (I am told my data has leaked), based on the CNIL and Cybermalveillance.gouv.fr: read and keep the notice without clicking its links, change a leaked password everywhere it was used, two-factor authentication, bank and direct-debit checks, fake bank adviser who knows your IBAN, FICOBA check on impots.gouv.fr, fake "data protection leagues" offering to delete your data, where to complain (CNIL, police or gendarmerie).
 - No private breach-checking site is named: the CNIL advises against sites that claim to hold the stolen data. The sheet points to the organisation concerned, the press, the CNIL and Cybermalveillance.gouv.fr instead.

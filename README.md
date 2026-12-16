@@ -17,7 +17,7 @@ Desktop tools (download, run with Python on your computer): see [Download.html](
 
 Digital culture (outside industrial sciences):
 
-- **Cyber Réflexes v1.6.0** (in French): a digital safety course in 15 modules (including image rights, cyberbullying and email use at work), with situations to solve, three interactive labs, eleven “What to do if…?” sheets (including a data breach), a glossary and a printable report; works offline, no data collected.
+- **Cyber Réflexes v1.6.1** (in French): a digital safety course in 15 modules (including image rights, cyberbullying and email use at work), with situations to solve, three interactive labs, eleven “What to do if…?” sheets (including a data breach), a glossary and a printable report; works offline, no data collected.
 
 - **PDF Compressor v1.5.3**: make PDF files smaller, offline, in your browser: recompresses embedded photos and scanned pages while keeping text, links and forms; never modifies a PDF where a digital signature is detected; every output is checked page by page and the original is kept when in doubt; optional watermark, batches and whole folders, detailed report (French / English).
 
