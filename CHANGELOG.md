@@ -73,6 +73,14 @@
 
 ## Cyber Workshop
 
+### v1.0.1 beta (December 2026)
+- New drawing of the machine: feeder, moving belt, marking press, guard with an interlocked sliding door wired to the SAFE box, gear motor with an STO tag in a safety stop, output bin and stack light. In each scenario the door and the person near the machine match the text: when the safety function does not act, the door is closed and the person stands at the loading station.
+- Hunt: the "no password" finding on the PLC now leads to the PLC program password, the measure that the laptop and remote-access attacks check.
+- Real cases, supermarket refrigeration: the way in is rewritten after the hearing of the director general of ANSSI before the French Senate (21 October 2026): devices exposed directly on the internet and weak passwords. Strong passwords now stop the attack at that step, as do updated or replaced controllers. New fact and source.
+- Changing the language in modes 1 and 4 no longer shows the machine in DANGER.
+- Rules, NIS 2: the French transposition law was finally adopted by Parliament on 15 December 2026.
+- Help: a paragraph on the machine drawing.
+
 ### v1.0 beta (November 2026)
 - First public version, in beta until the first classroom sessions: industrial cybersecurity for the workshop, in French and English, in one file that works offline.
 - Architecture in two choices: standalone machine or plant network; remote maintenance none, through the plant network or by a 4G modem on the machine; guard safety hardwired or on a safety controller (chosen on the SAFE box of the drawing). The drawing shows one switch per zone, the firewalls or their absence, and a colour under each device.

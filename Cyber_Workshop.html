@@ -124,16 +124,39 @@ summary{cursor:pointer;color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.atk{animation:none}}
 @keyframes dash{to{stroke-dashoffset:-30}}
 .shield path{fill:var(--yes)}.shield text{fill:#fff;font:700 13px var(--sans)}
-.mach .belt{fill:var(--soft);stroke:var(--ink)}
-.mach .roll{fill:var(--panel);stroke:var(--ink)}
-.mach .box{fill:#c9a36b;stroke:#7a5a2b}
-.mach .frame{fill:none;stroke:var(--ink);stroke-width:2}
-.mach .ram{fill:var(--muted);stroke:var(--ink)}
-.mach .mark.ok{fill:var(--ink)}.mach .mark.bad{fill:var(--no)}
-.mach .door{fill:color-mix(in srgb,var(--accent) 20%,transparent);stroke:var(--accent);stroke-width:2}
-.mach .man{stroke:var(--no);stroke-width:3;fill:none}
+.mach .floor{stroke:#b9c0b8;stroke-width:1.5}
+.mach .hous{fill:#2b3a40}.mach .pole{fill:#8a979a}.mach .base{fill:#56666c}
+.mach .lmp{stroke:#1d2a2f;stroke-width:1}
+.mach .lmp.red{fill:#5a302c}.mach .lmp.amber{fill:#5a4a26}.mach .lmp.green{fill:#26402f}
+.mach .lmp.red.on{fill:#e0483b}.mach .lmp.amber.on{fill:#f2a31b}.mach .lmp.green.on{fill:#2fbf62}
 .mach .st{font:700 13px var(--sans)}
-.mach .lamp{stroke:var(--ink)}
+.mach .leg,.mach .foot{fill:#6d7f84}.mach .rail{fill:#8fa3a3}.mach .bolster{fill:#56666c}
+.mach .belt{fill:#3e4a4f;stroke:#232d31}
+.mach .belttop{stroke:#a3b0b2;stroke-width:1.4;stroke-dasharray:6 12}
+.mach .roll{fill:#c9d2d3;stroke:#232d31;stroke-width:1}.mach .spoke{stroke:#232d31;stroke-width:1.2}
+.mach .part{fill:#c3ccd3;stroke:#55646c;stroke-width:1}.mach .parthl{stroke:#eef2f4;stroke-width:1.2}
+.mach .mk.ok{fill:var(--ink)}.mach .mk.bad{fill:var(--no)}
+.mach .col,.mach .crown{fill:#7f9497;stroke:#3b4a4f}.mach .cyl{fill:#a7b4b6;stroke:#3b4a4f}.mach .rod{fill:#d5dcdd;stroke:#3b4a4f}
+.mach .plat{fill:#56666c;stroke:#2b3a40}.mach .punch{fill:#2b3a40}
+.mach .spark line{stroke:#f2a31b;stroke-width:2;stroke-linecap:round}
+.mach .panelbg{fill:color-mix(in srgb,var(--accent) 5%,transparent)}
+.mach .panel{fill:url(#cwMesh);stroke:var(--accent);stroke-width:1.6}
+.mach .post{fill:#3d5560}.mach .railtop{stroke:#56666c;stroke-width:2.5;stroke-linecap:round}
+.mach .handle{fill:var(--accent)}
+.mach .isw{fill:#f2c230;stroke:#5a4a26}.mach .tongue{fill:#56666c}
+.mach .led{stroke:#1d2a2f;stroke-width:.8}.mach .led.closed{fill:#2fbf62}.mach .led.open{fill:#e0483b}.mach .led.off{fill:#8d969c}
+.mach .mb{fill:#4f7d8c;stroke:#2b3a40}.mach .fan{fill:#3d5560;stroke:#2b3a40}.mach .tbox{fill:#3d5560}
+.mach .mtxt{fill:#fff;font:700 10px var(--sans)}
+.mach .chain{stroke:#3b4a4f;stroke-width:1.6}.mach .sprk{fill:#c9d2d3;stroke:#232d31}
+.mach .sto rect{fill:var(--yes)}.mach .sto text{fill:#fff;font:700 9px var(--sans)}
+.mach .bin{fill:#8fa3a3;stroke:#3b4a4f}.mach .binback{fill:#56666c}
+.mach .magw{fill:#e3e8e6;stroke:#a8b3b0}.mach .magg{stroke:#56666c;stroke-width:2}
+.mach .man{fill:none;stroke:#2b3a40;stroke-linecap:round;stroke-linejoin:round}.mach .man circle{fill:#2b3a40;stroke:none}
+.mach .man.hot{stroke:var(--no)}.mach .man.hot circle{fill:var(--no)}
+.mach .halo{fill:color-mix(in srgb,var(--no) 7%,transparent);stroke:var(--no);stroke-width:2.2;stroke-dasharray:7 5}
+.mach .lbl{font:9.5px var(--sans);fill:var(--muted)}
+.mach .dlbl{fill:var(--accent);font-weight:700}
+.mach text.s{font:10.5px var(--sans);fill:var(--ink)}
 /* modal */
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:flex-start;justify-content:center;padding:24px 10px;z-index:90;overflow:auto}
 #modal.open{display:flex}
@@ -196,7 +219,7 @@ header.top #langSeg button:not(.on){background:transparent;color:#dce8e6}
 </head>
 <body>
 <header class="top">
- <h1>Cyber Workshop <span>v1.0 beta</span></h1>
+ <h1>Cyber Workshop <span>v1.0.1 beta</span></h1>
  <div class="seg" id="modes" role="group" aria-label="Mode">
   <button data-m="hunt" class="on" aria-pressed="true">1 · Hunt the flaws</button>
   <button data-m="attack" aria-pressed="false">2 · Attacks</button>
@@ -224,7 +247,7 @@ header.top #langSeg button:not(.on){background:transparent;color:#dce8e6}
  <span id="stageDesc"></span>
 </div>
 <div id="main">
- <div id="view"><div id="prot" aria-live="polite"></div><div id="safMenu" hidden role="dialog" aria-modal="false"></div><svg id="svg" viewBox="0 0 960 610" role="group" aria-label="Workshop architecture"></svg></div>
+ <div id="view"><div id="prot" aria-live="polite"></div><div id="safMenu" hidden role="dialog" aria-modal="false"></div><svg id="svg" viewBox="0 0 960 622" role="group" aria-label="Workshop architecture"></svg></div>
  <aside id="side"></aside>
 </div>
 <div id="modal" role="dialog" aria-modal="true"><div id="modalBox"><button id="mClose" aria-label="Close">✕</button><div id="mBody"></div></div></div>
@@ -233,7 +256,7 @@ header.top #langSeg button:not(.on){background:transparent;color:#dce8e6}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const NS="http://www.w3.org/2000/svg";
-const VERSION="1.0 beta";
+const VERSION="1.0.1 beta";
 
 /* ---------- architecture levels ---------- */
 const STAGES={
@@ -250,7 +273,7 @@ function archKey(){return (S.net?"p":"s")+({none:"0",plant:"p","4g":"4"}[S.rm])}
 function archTxt(k){k=k||archKey();return (k[0]==="p"?T("plant network","réseau de l'usine"):T("standalone machine","machine seule"))+", "+({0:T("no remote maintenance","sans télémaintenance"),p:T("remote maintenance through the plant network","télémaintenance par le réseau de l'usine"),4:T("remote maintenance by 4G modem","télémaintenance par modem 4G")}[k[1]])}
 function archDesc(){return STAGES[S.net?2:1]+(S.rm==="plant"?" "+STAGES[3]:S.rm==="4g"?" "+STAGES[4]:"")}
 
-/* ---------- devices (x,y = centre in the 960×610 drawing) ---------- */
+/* ---------- devices (x,y = centre in the 960×622 drawing) ---------- */
 const DEV={
  inet:  {x:480,y:40, l:"Internet",g:"WWW",s:"",st:6},
  vendor:{x:840,y:40, l:"Machine builder",g:"EXT",s:"remote technician",st:5},
@@ -276,7 +299,7 @@ const ZONES=[
  {id:"zo",y:84,h:92,t:"Office zone (IT)",st:2},
  {id:"zs",y:198,h:92,t:"Operations zone: supervision, engineering",st:1},
  {id:"zc",y:300,h:150,t:"Cell zone: control of the machine",st:1},
- {id:"zm",y:460,h:142,t:"Machine",st:1}
+ {id:"zm",y:460,h:154,t:"Machine",st:1}
 ];
 
 /* ---------- security measures ---------- */
@@ -305,7 +328,7 @@ function has(k){return k==="arch"?safetyFn():S.on.has(k)}
 /* ---------- hunt: what you see on each device ---------- */
 const HUNT={
  plc:[
-  {st:1,f:1,m:"pwd",t:"Access to the program: no password (factory setting).",w:"Anyone with a laptop on the network can read and change the program. Set an access password and keep it personal."},
+  {st:1,f:1,m:"plc",t:"Access to the program: no password (factory setting).",w:"Anyone with a laptop on the network can read and change the program. Set an access password, known only to the authorised technicians."},
   {st:1,f:1,m:"plc",t:"Protection level: full read / write access from any connected device.",w:"Use the PLC's protection level: read only without the password, program changes only by authorised people."},
   {st:1,f:1,m:"svc",t:"Built-in web server: enabled, nobody uses it.",w:"A service nobody uses is a door nobody watches. Disable it."},
   {st:1,f:0,t:"Firmware: current version, release notes checked last spring.",w:"Fine. Firmware updates are planned during stops, after reading the release notes."}
@@ -478,19 +501,19 @@ const SC=[
   real:{when:"Night of 11 to 12 October 2026 in France (about 700 retail sites, according to the official report), then the night of 2 November 2026 in nine other European countries (press)",
    where:"Supermarkets: the controllers that manage cold rooms and refrigerated display cases",
    what:"Attackers took remote control of refrigeration controllers connected to the internet. They forced continuous defrosting and changed temperatures: display cases warmed up for hours and food was thrown away. On 9 November 2026, the French authorities attributed the October attack to an Iranian unit (see Known).",
-   known:["The controllers were online so that refrigeration contractors could diagnose faults and change settings remotely; installation guides explained how to forward internet traffic to them through the store's router.","A security firm counted about 13,000 refrigeration management services exposed on the internet in 99 countries; most of one manufacturer's exposed systems ran firmware older than the version that fixes known flaws. These figures count exposed systems, not confirmed attacks.","Responsibility was split between the contractor (software), the store (equipment) and its IT (internet connection): no single party saw the whole exposed service.","Official report of 9 November 2026 (CERT-FR, CERTFR-2026-CTI-009), from the French cyber crisis coordination centre C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI): the refrigeration controllers of about 700 retail sites were compromised during the night of 11 to 12 October 2026; their defrosting parameters were set to high temperatures, causing large losses of goods and, in at least 15 cases, fire starts. Food businesses were hit too, and small hydroelectric plants were targeted at the same time, with moderate effects.","The report attributes the attack, on a body of evidence (shared attack infrastructure, an internet scanning tool, claims relayed by an associated propaganda channel, traces of Farsi), to Shahid Kaveh, an offensive cyber unit of Iran's Islamic Revolutionary Guard Corps. It notes that the unit has carried out mass reconnaissance of industrial control equipment using Modbus on port 502."],
-   unknown:["How each site was entered is not fully public: some sources point to flaws in old, unsupported versions, others to access credentials obtained by the attackers.","Reported temperatures vary between sources (50 °C to 80 °C).","The official report does not describe how the controllers were entered. It does not mention the European wave of 2 November: nothing establishes that it had the same authors or method."],
-   src:[["Euronews, 2 November 2026","https://www.euronews.com/2026/11/02/why-are-supermarket-fridges-connected-to-the-internet"],["Toute l'Europe, November 2026","https://www.touteleurope.eu/economie-et-social/des-refrigerateurs-de-supermarches-vises-par-une-nouvelle-cyberattaque-dans-neuf-pays-europeens/"],["CERT-FR, CERTFR-2026-CTI-009, report of the C4, 9 November 2026 (official source)","https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/"],["Le Figaro with AFP, 2 November 2026",""]],
+   known:["The controllers were online so that refrigeration contractors could diagnose faults and change settings remotely; installation guides explained how to forward internet traffic to them through the store's router.","A security firm counted about 13,000 refrigeration management services exposed on the internet in 99 countries; most of one manufacturer's exposed systems ran firmware older than the version that fixes known flaws. These figures count exposed systems, not confirmed attacks.","Responsibility was split between the contractor (software), the store (equipment) and its IT (internet connection): no single party saw the whole exposed service.","Official report of 9 November 2026 (CERT-FR, CERTFR-2026-CTI-009), from the French cyber crisis coordination centre C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI): the refrigeration controllers of about 700 retail sites were compromised during the night of 11 to 12 October 2026; their defrosting parameters were set to high temperatures, causing large losses of goods and, in at least 15 cases, fire starts. Food businesses were hit too, and small hydroelectric plants were targeted at the same time, with moderate effects.","The report attributes the attack, on a body of evidence (shared attack infrastructure, an internet scanning tool, claims relayed by an associated propaganda channel, traces of Farsi), to Shahid Kaveh, an offensive cyber unit of Iran's Islamic Revolutionary Guard Corps. It notes that the unit has carried out mass reconnaissance of industrial control equipment using Modbus on port 502.","Before the Senate on 21 October 2026, the director general of ANSSI said that elementary security weaknesses had been exploited: refrigeration equipment exposed directly on the internet and weak passwords; he set aside the analyses claiming that flaws published by researchers had been used (Public Sénat)."],
+   unknown:["How each site was entered is not fully public: ANSSI points to direct exposure and weak passwords; some press reports point to old, unsupported firmware.","Reported temperatures vary between sources (50 °C to 80 °C).","The official report does not describe how the controllers were entered. It does not mention the European wave of 2 November: nothing establishes that it had the same authors or method.","Dates differ: the official report gives the night of 11 to 12 October 2026; the press account of the Senate hearing gives the night of 12 to 13 October."],
+   src:[["Euronews, 2 November 2026","https://www.euronews.com/2026/11/02/why-are-supermarket-fridges-connected-to-the-internet"],["Toute l'Europe, November 2026","https://www.touteleurope.eu/economie-et-social/des-refrigerateurs-de-supermarches-vises-par-une-nouvelle-cyberattaque-dans-neuf-pays-europeens/"],["CERT-FR, CERTFR-2026-CTI-009, report of the C4, 9 November 2026 (official source)","https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/"],["Le Figaro with AFP, 2 November 2026",""],["Public Sénat, hearing of the director general of ANSSI before the Senate, 21 October 2026","https://www.publicsenat.fr/actualites/politique/des-defauts-de-securisation-elementaire-et-des-mots-de-passe-faibles-ont-permis-la-cyberattaque-contre-les-frigos-de-supermarches"]],
    map:"Played on the workshop drawing: the refrigeration controller is the PLC; the conveyor stands for the cold room."},
   i:"A refrigeration contractor maintains the store's cold rooms remotely. To make that easy, the controller was made reachable from the internet.",
   s:[
    {a:"inet",b:"router",ev:"simp",t:"The refrigeration controller is reachable from the internet; here, the store's router forwards outside traffic to it (one documented set-up, shown as typical).",k:["seg","rem"],w:"Nothing from the internet reaches the controller directly; the contractor uses an on-demand, secured remote access."},
-   {a:"router",b:"plc",ev:"hyp",t:"The attackers get in, perhaps through known flaws of an old firmware that no longer receives updates (one explanation in the sources; others mention access credentials obtained by the attackers).",k:["fw"],w:"Up-to-date firmware, unsupported controllers replaced: the known flaw is closed."},
+   {a:"router",b:"plc",ev:"hyp",t:"The attackers get in. According to the head of ANSSI (Senate hearing, 21 October 2026), elementary weaknesses were exploited: devices exposed directly on the internet and weak passwords; he set aside the analyses linking the attack to published flaws. Some press reports also point to old controllers that no longer receive updates.",k:["pwd","fw"],w:"Strong, personal passwords, default accounts removed, controllers kept up to date or replaced: the way in is closed."},
    {a:"plc",b:"plc",ev:"fact",t:"With the normal functions of the system, they force continuous defrosting and change the setpoints.",k:[],w:""}
   ],
   im:"stop",it:"The cold rooms warm up for hours: food thrown away, departments emptied.",
   d:["log"],dt:"Change log and temperature alerts read by someone: the unusual change is seen and the store reacts before the food is lost.",
-  note:"Once inside, the attacker uses ordinary functions: no measure blocks the last step. The barriers come earlier (no internet exposure, updated or replaced devices), and detection limits the loss. Ask who owns each remote access: here, nobody saw the whole picture."},
+  note:"Once inside, the attacker uses ordinary functions: no measure blocks the last step. The barriers come earlier (no internet exposure, strong passwords on every remote access (PWD; the program password, PLC, does not cover it), updated or replaced devices), and detection limits the loss. Ask who owns each remote access: here, nobody saw the whole picture."},
  {id:"stux",st:1,t:"Real case · Stuxnet, uranium enrichment (Iran, 2010)",
   real:{when:"Found in June–July 2010; active since at least 2009",where:"Iran: the Natanz uranium enrichment plant is the most probable target",
    what:"Malware carried by USB drives into a Windows network looked for the PLC programming software, slipped hidden blocks into the PLCs that drive the centrifuge motors, and made the motors run outside their normal speed.",
@@ -699,7 +722,7 @@ const FR_DATA={
  },
  HUNT:{
   plc:[
-   {t:"Accès au programme : aucun mot de passe (réglage d'usine).",w:"N'importe qui, avec un portable sur le réseau, peut lire et modifier le programme. Mettez un mot de passe d'accès et gardez-le personnel."},
+   {t:"Accès au programme : aucun mot de passe (réglage d'usine).",w:"N'importe qui, avec un portable sur le réseau, peut lire et modifier le programme. Mettez un mot de passe d'accès, connu des seuls techniciens habilités."},
    {t:"Niveau de protection : lecture et écriture complètes depuis n'importe quel appareil raccordé.",w:"Utilisez le niveau de protection de l'automate : lecture seule sans mot de passe, modifications du programme réservées aux personnes habilitées."},
    {t:"Serveur web intégré : activé, personne ne s'en sert.",w:"Un service que personne n'utilise est une porte que personne ne surveille. Désactivez-le."},
    {t:"Micrologiciel : version à jour, notes de version lues au printemps dernier.",w:"Correct. Les mises à jour du micrologiciel se font pendant les arrêts, après lecture des notes de version."}
@@ -844,17 +867,17 @@ const FR_DATA={
   fridge:{t:"Cas réel · Froid de supermarchés (Europe, 2026)",
    real:{when:"Nuit du 11 au 12 octobre 2026 en France (environ 700 sites de la grande distribution, selon le rapport officiel), puis nuit du 2 novembre 2026 dans neuf autres pays européens (presse)",where:"Supermarchés : les régulateurs qui pilotent chambres froides et vitrines réfrigérées",
     what:"Des attaquants ont pris la main à distance sur des régulateurs frigorifiques raccordés à internet. Ils ont forcé un dégivrage continu et modifié les températures : les vitrines se sont réchauffées pendant des heures et des denrées ont été jetées. Le 9 novembre 2026, la France a attribué l'attaque d'octobre à une unité iranienne (voir « Établi »).",
-    known:["Les régulateurs étaient en ligne pour que les frigoristes puissent diagnostiquer les pannes et modifier les réglages à distance ; des guides d'installation expliquaient comment leur rediriger le trafic internet à travers le routeur du magasin.","Une société de sécurité a compté environ 13 000 services de gestion du froid exposés sur internet dans 99 pays ; la plupart des systèmes exposés d'un même fabricant tournaient avec un micrologiciel plus ancien que la version qui corrige des failles connues. Ces chiffres comptent des systèmes exposés, pas des attaques confirmées.","Les responsabilités étaient partagées entre le frigoriste (logiciel), le magasin (matériel) et son informatique (connexion internet) : personne ne voyait l'ensemble du service exposé.","Rapport officiel du 9 novembre 2026 (CERT-FR, CERTFR-2026-CTI-009), du Centre de coordination des crises cyber C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI) : les contrôleurs de froid d'environ 700 sites de la grande distribution ont été compromis dans la nuit du 11 au 12 octobre 2026 ; leurs paramètres de dégivrage ont été fixés à de hautes températures, entraînant d'importantes pertes de marchandises et, dans au moins 15 cas, des départs de feu. Des entreprises agroalimentaires ont aussi été touchées, et de petites installations hydroélectriques ont été ciblées en même temps, avec des effets modérés.","Le rapport impute l'attaque, sur un faisceau d'indices (infrastructure d'attaque commune, outil de balayage d'internet, revendication relayée par un organe de propagande associé, traces de farsi), à Shahid Kaveh, unité cyber-offensive du Corps des Gardiens de la révolution islamique d'Iran. Il indique que cette unité mène des reconnaissances massives d'équipements de contrôle industriel avec le protocole Modbus, sur le port 502."],
-    unknown:["La façon dont chaque site a été pénétré n'est pas entièrement publique : certaines sources évoquent des failles d'anciennes versions sans support, d'autres des identifiants obtenus par les attaquants.","Les températures rapportées varient selon les sources (de 50 °C à 80 °C).","Le rapport officiel ne décrit pas comment les contrôleurs ont été pénétrés. Il ne mentionne pas la vague européenne du 2 novembre : rien n'établit qu'elle ait les mêmes auteurs ou le même mode opératoire."],
-    src:[["Euronews, 2 novembre 2026"],["Toute l'Europe, novembre 2026"],["CERT-FR, CERTFR-2026-CTI-009, rapport du C4, 9 novembre 2026 (source officielle)"],["Le Figaro avec l'AFP, 2 novembre 2026"]],
+    known:["Les régulateurs étaient en ligne pour que les frigoristes puissent diagnostiquer les pannes et modifier les réglages à distance ; des guides d'installation expliquaient comment leur rediriger le trafic internet à travers le routeur du magasin.","Une société de sécurité a compté environ 13 000 services de gestion du froid exposés sur internet dans 99 pays ; la plupart des systèmes exposés d'un même fabricant tournaient avec un micrologiciel plus ancien que la version qui corrige des failles connues. Ces chiffres comptent des systèmes exposés, pas des attaques confirmées.","Les responsabilités étaient partagées entre le frigoriste (logiciel), le magasin (matériel) et son informatique (connexion internet) : personne ne voyait l'ensemble du service exposé.","Rapport officiel du 9 novembre 2026 (CERT-FR, CERTFR-2026-CTI-009), du Centre de coordination des crises cyber C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI) : les contrôleurs de froid d'environ 700 sites de la grande distribution ont été compromis dans la nuit du 11 au 12 octobre 2026 ; leurs paramètres de dégivrage ont été fixés à de hautes températures, entraînant d'importantes pertes de marchandises et, dans au moins 15 cas, des départs de feu. Des entreprises agroalimentaires ont aussi été touchées, et de petites installations hydroélectriques ont été ciblées en même temps, avec des effets modérés.","Le rapport impute l'attaque, sur un faisceau d'indices (infrastructure d'attaque commune, outil de balayage d'internet, revendication relayée par un organe de propagande associé, traces de farsi), à Shahid Kaveh, unité cyber-offensive du Corps des Gardiens de la révolution islamique d'Iran. Il indique que cette unité mène des reconnaissances massives d'équipements de contrôle industriel avec le protocole Modbus, sur le port 502.","Devant le Sénat, le 21 octobre 2026, le directeur général de l'ANSSI a indiqué que des défauts de sécurisation élémentaires avaient été exploités : équipements frigorifiques exposés directement sur internet et mots de passe faibles ; il a écarté les analyses selon lesquelles des failles publiées par des chercheurs auraient été utilisées (Public Sénat)."],
+    unknown:["La façon dont chaque site a été pénétré n'est pas entièrement publique : l'ANSSI désigne l'exposition directe et des mots de passe faibles ; une partie de la presse, d'anciens micrologiciels sans support.","Les températures rapportées varient selon les sources (de 50 °C à 80 °C).","Le rapport officiel ne décrit pas comment les contrôleurs ont été pénétrés. Il ne mentionne pas la vague européenne du 2 novembre : rien n'établit qu'elle ait les mêmes auteurs ou le même mode opératoire.","Les dates diffèrent : le rapport officiel donne la nuit du 11 au 12 octobre 2026 ; le compte rendu de presse de l'audition au Sénat, la nuit du 12 au 13 octobre."],
+    src:[["Euronews, 2 novembre 2026"],["Toute l'Europe, novembre 2026"],["CERT-FR, CERTFR-2026-CTI-009, rapport du C4, 9 novembre 2026 (source officielle)"],["Le Figaro avec l'AFP, 2 novembre 2026"],["Public Sénat, audition du directeur général de l'ANSSI au Sénat, 21 octobre 2026"]],
     map:"Joué sur le dessin de l'atelier : le régulateur frigorifique y figure comme l'automate ; le convoyeur tient lieu de chambre froide."},
    i:"Un frigoriste assure à distance la maintenance des chambres froides du magasin. Pour se simplifier la tâche, le régulateur a été rendu joignable depuis internet.",
    s:[{t:"Le régulateur frigorifique est joignable depuis internet ; ici, le routeur du magasin lui redirige le trafic extérieur (une configuration documentée, présentée comme typique).",w:"Rien d'internet n'atteint directement le régulateur ; le frigoriste passe par un accès distant sécurisé, ouvert à la demande."},
-      {t:"Les attaquants entrent, peut-être par des failles connues d'un ancien micrologiciel qui ne reçoit plus de mises à jour (une explication parmi celles des sources ; d'autres évoquent des identifiants obtenus par les attaquants).",w:"Micrologiciel à jour, régulateurs sans support remplacés : la faille connue est fermée."},
+      {t:"Les attaquants entrent. Selon le directeur général de l'ANSSI (audition au Sénat, 21 octobre 2026), des défauts de sécurisation élémentaires ont été exploités : équipements exposés directement sur internet, mots de passe faibles ; il a écarté les analyses qui liaient l'attaque à des failles publiées. Une partie de la presse évoque aussi d'anciens régulateurs qui ne reçoivent plus de mises à jour.",w:"Mots de passe robustes et personnels, comptes par défaut supprimés, régulateurs à jour ou remplacés : la porte d'entrée est fermée."},
       {t:"Avec les fonctions normales du système, ils forcent un dégivrage continu et modifient les consignes.",w:""}],
    it:"Les chambres froides se réchauffent pendant des heures : denrées jetées, rayons vidés.",
    dt:"Journal des modifications et alertes de température lus par quelqu'un : le changement inhabituel est vu et le magasin réagit avant la perte des denrées.",
-   note:"Une fois à l'intérieur, l'attaquant se sert de fonctions ordinaires : aucune mesure ne bloque la dernière étape. Les barrières sont en amont (pas d'exposition à internet, appareils à jour ou remplacés), et la détection limite la perte. Demandez à qui appartient chaque accès distant : ici, personne n'avait la vue d'ensemble."},
+   note:"Une fois à l'intérieur, l'attaquant se sert de fonctions ordinaires : aucune mesure ne bloque la dernière étape. Les barrières sont en amont (pas d'exposition à internet, mots de passe robustes sur chaque accès distant (PWD ; le mot de passe du programme, PLC, ne le couvre pas), appareils à jour ou remplacés), et la détection limite la perte. Demandez à qui appartient chaque accès distant : ici, personne n'avait la vue d'ensemble."},
   stux:{t:"Cas réel · Stuxnet, enrichissement d'uranium (Iran, 2010)",
    real:{when:"Découvert en juin-juillet 2010 ; actif depuis 2009 au moins",where:"Iran : l'usine d'enrichissement d'uranium de Natanz est la cible la plus probable",
     what:"Un logiciel malveillant apporté par des clés USB dans un réseau Windows a cherché le logiciel de programmation des automates, glissé des blocs cachés dans les automates qui pilotent les moteurs des centrifugeuses, et fait tourner ces moteurs hors de leur vitesse normale.",
@@ -1011,7 +1034,7 @@ function applyLang(l){S.lang=l;closeSafMenu(false);try{localStorage.setItem("cw-
  $("#view").dataset.swipe=T("Swipe the drawing sideways to see it all.","Faites glisser le dessin sur le côté pour tout voir.");
  document.querySelectorAll("#langSeg button").forEach(b=>{b.classList.toggle("on",b.dataset.l===l);b.setAttribute("aria-pressed",b.dataset.l===l)});
  $("#stageDesc").textContent=archDesc();document.querySelectorAll("#rmSeg button").forEach(b=>b.title=b.disabled?T("Connect the machine to the plant network first","Raccordez d'abord la machine au réseau de l'usine"):"");
- if(S.atk){const n=S.atk.n||0,id=S.atk.id;newAtk(id);for(let i=0;i<n;i++)stepAtk(true,true)}
+ if(S.atk&&S.mode==="attack"){const n=S.atk.n||0,id=S.atk.id;newAtk(id);for(let i=0;i<n;i++)stepAtk(true,true)}
  if($("#modal").classList.contains("open"))closeModal();
  draw();renderSide()}
 
@@ -1035,7 +1058,7 @@ function draw(){
  const net=S.net,rp=S.rm==="plant",r4=S.rm==="4g";
  // cell
  W([[480,345],[270,345],[270,400]]);W([[480,345],[480,420]]);W([[480,345],[680,345],[680,400]]);
- W([[860,400],[860,470]],"hw");if(S.safw==="bus")W([[680,345],[680,360],[860,360],[860,377]]);W([[680,400],[860,400]],"hw");
+ W([[860,400],[860,452],[MG.FX1+8,452],[MG.FX1+8,489]],"hw");if(S.safw==="bus")W([[680,345],[680,360],[860,360],[860,377]]);W([[680,400],[860,400]],"hw");
  // engineering PC: occasional at stage 1, on operations bus later
  if(!net){W([[130,246],[130,280],[480,280],[480,345]],"occ");}
  else{W([[130,246],[130,280],[480,280]]);W([[330,246],[330,280]]);W([[480,280],[480,345]]);
@@ -1091,56 +1114,133 @@ function drawDev(id){
 function devG(id){return gDevs.querySelector(`[data-id="${id}"]`)}
 
 /* ---------- machine animation ---------- */
+/* Side view of the machine of the cell: feeder (magazine), belt conveyor driven by a gear motor (supplied by the drive, VFD),
+   marking press, guard fence with an interlocked sliding door (its switch is wired to the guard safety, SAFE box), output bin,
+   stack light. Parts come out of the magazine, the press marks each part centred under it; when the machine is erratic, the press
+   timing drifts: the mark is off-centre and the part is scrap. Parts then fall into the bin. */
+const MG={X0:272,LOOP:540,SP:108,PX:600,FALL:505,BL:266,BR:790,FX0:486,FD:630,FX1:706,DOOR:76};
+const LAMP={run:{green:1},err:{green:1,amber:"blink"},stop:{red:1},unsafe:{green:1},cut:{},safe:{amber:1}};
+/* where the door and the person are: only the hazardous states show a person. A scenario whose safety function does not act
+   (guard closed, e.g. a start ordered from the panel) shows the person at the loading station, door closed; otherwise (door open,
+   e.g. clearing a jammed part, or a muted guard) the person is at the open door. */
+function machScene(m){if(m!=="unsafe"&&m!=="safe")return {door:"closed",person:"none"};
+ const sc=S.mode==="attack"&&S.atk?SC.find(x=>x.id===S.atk.id):null;
+ return sc&&sc.sf&&!sc.sf.on?{door:"closed",person:"out"}:{door:"open",person:"in"}}
+function wrap2(str,n){const L=[""];for(const w of String(str).split(" ")){const c=L[L.length-1];if(c&&(c+" "+w).length>n&&L.length<2)L.push(w);else L[L.length-1]=c?c+" "+w:w}return L}
 function drawMachine(){
- gMach=el("g",{class:"mach"},svg);
- for(const [shape,color] of [
- ["M216 571l36-18h534l-36 18z","#cbd4cd"],
- ["M245 553h9v17h-9zm229 0h9v17h-9zm248 0h9v17h-9z","#506b70"],
- ["M230 548l15-9h530l-15 9z","#afc0bb"],
- ["M518 484l12-8h102l-12 8z","#90aaa9"],
- ["M620 484l12-8v62l-12 10z","#557079"],
- ["M531 487h16v51h-16z","#c2cdca"],
- ["M798 484l12-7v67l-12 9z","#71918f"]
- ])el("path",{d:shape,fill:color},gMach);
- el("rect",{class:"belt",x:230,y:548,width:530,height:14,rx:7},gMach);
- for(let x=240;x<=750;x+=52)el("circle",{class:"roll",cx:x,cy:555,r:6},gMach);
- mach.boxes=[];mach.marks=[];for(let k=0;k<5;k++){mach.boxes.push(el("rect",{class:"box",x:0,y:526,width:30,height:22,rx:2},gMach));mach.marks.push(el("rect",{class:"mark",x:0,y:526,width:10,height:5,rx:1,visibility:"hidden"},gMach))}
- el("path",{class:"frame",d:"M520 548 V484 H620 V548"},gMach);
- mach.ram=el("rect",{class:"ram",x:552,y:486,width:36,height:18},gMach);
- mach.door=el("rect",{class:"door",x:780,y:478,width:12,height:84},gMach);
- txt(gMach,786,474,T("guard","porte"),"s");
- mach.man=el("g",{class:"man",visibility:"hidden"},gMach);
- el("circle",{cx:690,cy:500,r:7},mach.man);el("path",{d:"M690 507 V532 M690 515 L668 528 M690 532 L682 552 M690 532 L698 552"},mach.man);
- mach.lamp=el("circle",{class:"lamp",cx:36,cy:500,r:10},gMach);
- mach.st=txt(gMach,54,505,"","st","start");
- mach.sub=txt(gMach,26,528,"","s","start");
- mach.cnt=txt(gMach,26,546,"","s","start");
+ const g=gMach=el("g",{class:"mach"},svg);
+ const defs=el("defs",{},g),pat=el("pattern",{id:"cwMesh",width:7,height:7,patternUnits:"userSpaceOnUse"},defs);
+ el("path",{d:"M7 0H0V7",fill:"none",stroke:"var(--accent)","stroke-width":.6,opacity:.38},pat);
+ el("line",{class:"floor",x1:236,y1:595.5,x2:884,y2:595.5},g);
+ // status: stack light and state
+ const sl=el("g",{},g);
+ el("rect",{class:"pole",x:32,y:532,width:4,height:58},sl);el("rect",{class:"base",x:24,y:589,width:20,height:5,rx:1.5},sl);
+ el("rect",{class:"hous",x:25,y:483,width:18,height:52,rx:4},sl);
+ mach.lamps={};for(const [c,y] of [["red",495],["amber",510],["green",525]])mach.lamps[c]=el("circle",{class:"lmp "+c,cx:34,cy:y,r:5.6},sl);
+ el("title",{},sl).textContent=T("Stack light: green running, amber warning or safety stop, red stopped","Colonne lumineuse : vert en marche, orange alerte ou arrêt de sécurité, rouge arrêt");
+ mach.st=txt(g,54,495,"","st","start");
+ mach.sub1=txt(g,54,510,"","s","start");mach.sub2=txt(g,54,522,"","s","start");
+ mach.cnt=txt(g,54,539,"","s","start");
+ for(const [y,cls,dx,lab] of [[549,"ok",0,T("good part","pièce bonne")],[565,"bad",4,T("scrap: mark off-centre","rebut : marque décalée")]]){
+  el("rect",{class:"part",x:54,y,width:16,height:11,rx:2},g);el("circle",{class:"mk "+cls,cx:62+dx,cy:y+4,r:2.4},g);txt(g,75,y+9,lab,"s","start")}
+ // the scene (dimmed on a power cut)
+ const sc=mach.scene=el("g",{},g),P=MG.PX;
+ // press frame (behind the belt: an open-front frame)
+ el("rect",{class:"col",x:P-46,y:484,width:8,height:63},sc);el("rect",{class:"col",x:P+38,y:484,width:8,height:63},sc);
+ el("rect",{class:"crown",x:P-52,y:475,width:104,height:10,rx:2},sc);el("rect",{class:"cyl",x:P-13,y:468,width:26,height:7,rx:2},sc);
+ // magazine (feeder)
+ el("rect",{class:"magw",x:MG.X0-7,y:463,width:44,height:52,rx:2},sc);
+ for(const y of [469,490])el("rect",{class:"part",x:MG.X0,y,width:30,height:20,rx:2.5},sc);
+ // conveyor: legs, rail, belt, rollers (the two end rollers are the pulleys)
+ for(const x of [290,500,690]){el("rect",{class:"leg",x:x-3,y:566,width:6,height:28},sc);el("rect",{class:"foot",x:x-8,y:592,width:16,height:3},sc)}
+ el("rect",{class:"rail",x:MG.BL-4,y:560,width:MG.BR-MG.BL+8,height:6,rx:2},sc);el("rect",{class:"bolster",x:P-34,y:560,width:68,height:6},sc);
+ el("rect",{class:"belt",x:MG.BL-8,y:547,width:MG.BR-MG.BL+16,height:13,rx:6.5},sc);
+ mach.beltTop=el("line",{class:"belttop",x1:MG.BL,y1:548.6,x2:MG.BR,y2:548.6},sc);mach.beltBot=el("line",{class:"belttop",x1:MG.BL,y1:558.4,x2:MG.BR,y2:558.4},sc);
+ mach.rolls=[];for(let i=0;i<=12;i++){const x=MG.BL+(MG.BR-MG.BL)*i/12,r=(i===0||i===12)?6:4.2,gg=el("g",{transform:`translate(${x.toFixed(1)},553.5)`},sc);
+  el("circle",{class:"roll",r},gg);mach.rolls.push({l:el("line",{class:"spoke",x1:1-r,y1:0,x2:r-1,y2:0},gg),r})}
+ // gear motor and chain to the head pulley
+ el("line",{class:"chain",x1:752,y1:572.5,x2:MG.BR,y2:547.6},sc);el("line",{class:"chain",x1:752,y1:581.5,x2:MG.BR,y2:559.4},sc);
+ el("rect",{class:"fan",x:700,y:569,width:7,height:16,rx:2},sc);el("rect",{class:"mb",x:706,y:567,width:42,height:20,rx:3},sc);el("rect",{class:"tbox",x:719,y:563,width:14,height:4},sc);
+ txt(sc,727,581,"M 3~","mtxt");
+ const sg=el("g",{transform:"translate(752,577)"},sc);el("circle",{class:"sprk",r:4.5},sg);mach.sprk=el("line",{class:"spoke",x1:-3.5,y1:0,x2:3.5,y2:0},sg);
+ // output bin (back)
+ el("path",{class:"binback",d:"M795 564h60l-2 4h-56z"},sc);
+ // parts on the belt, with their marks
+ mach.parts=[];mach.marks=[];for(let k=0;k<5;k++){const pg=el("g",{},sc);el("rect",{class:"part",x:0,y:0,width:30,height:20,rx:2.5},pg);el("line",{class:"parthl",x1:3,y1:2,x2:27,y2:2},pg);
+  mach.parts.push(pg);mach.marks.push(el("circle",{class:"mk",cx:15,cy:7,r:3,visibility:"hidden"},pg))}
+ // magazine guides (in front of the parts)
+ el("line",{class:"magg",x1:MG.X0-4,y1:463,x2:MG.X0-4,y2:520},sc);el("line",{class:"magg",x1:MG.X0+34,y1:463,x2:MG.X0+34,y2:520},sc);
+ // press ram (rod, platen, punch) and spark when it marks a part
+ mach.rod=el("rect",{class:"rod",x:P-4,y:485,width:8,height:5},sc);
+ mach.ram=el("g",{transform:"translate(0,490)"},sc);el("rect",{class:"plat",x:P-28,y:0,width:56,height:12,rx:2},mach.ram);el("rect",{class:"punch",x:P-8,y:12,width:16,height:7,rx:1},mach.ram);
+ mach.spark=el("g",{class:"spark",visibility:"hidden"},sc);for(const [x1,y1,x2,y2] of [[-14,-3,-21,-8],[14,-3,21,-8],[-12,4,-20,4],[12,4,20,4]])el("line",{x1,y1,x2,y2},mach.spark);
+ // output bin (front, hides the parts that fell in)
+ el("path",{class:"bin",d:"M793 566h64l-6 29h-52z"},sc);
+ // guard fence: fixed panel, posts, top rail, sliding door with its interlock switch
+ el("line",{class:"railtop",x1:MG.FX0-2,y1:465,x2:MG.FX1+MG.DOOR+4,y2:465},sc);
+ el("rect",{class:"panelbg",x:MG.FX0,y:467,width:MG.FD-MG.FX0,height:93},sc);el("rect",{class:"panel",x:MG.FX0,y:467,width:MG.FD-MG.FX0,height:93},sc);
+ mach.doorG=el("g",{},sc);
+ el("rect",{class:"panelbg",x:MG.FD,y:467,width:MG.FX1-MG.FD-3,height:93},mach.doorG);el("rect",{class:"panel",x:MG.FD,y:467,width:MG.FX1-MG.FD-3,height:93},mach.doorG);
+ el("rect",{class:"handle",x:MG.FD+8,y:505,width:4,height:18,rx:2},mach.doorG);el("rect",{class:"tongue",x:MG.FX1-7,y:502,width:10,height:6,rx:1},mach.doorG);txt(mach.doorG,MG.FD+40,480,T("door","porte"),"lbl dlbl");
+ el("rect",{class:"post",x:MG.FX0-4,y:462,width:6,height:104,rx:1.5},sc);el("rect",{class:"post",x:MG.FX1-2,y:462,width:6,height:104,rx:1.5},sc);
+ el("rect",{class:"isw",x:MG.FX1+3,y:497,width:10,height:16,rx:1.5},sc);mach.led=el("circle",{class:"led closed",cx:MG.FX1+8,cy:492,r:3},sc);
+ el("title",{},mach.led).textContent=T("Interlock switch of the guard door, wired to the guard safety (SAFE)","Interrupteur de sécurité de la porte du protecteur, relié à la sécurité du protecteur (SAFE)");
+ // Safe Torque Off tag on the motor (safe stop)
+ mach.sto=el("g",{class:"sto",visibility:"hidden"},sc);el("rect",{x:756,y:584,width:30,height:11,rx:3},mach.sto);txt(mach.sto,771,592.5,"STO");
+ el("title",{},mach.sto).textContent=T("Safe Torque Off: the drive no longer gives torque to the motor","Safe Torque Off : le variateur ne donne plus de couple au moteur");
+ // person (only in the hazardous states), danger zone
+ mach.halo=el("rect",{class:"halo",x:0,y:0,width:10,height:10,rx:8,visibility:"hidden"},sc);
+ mach.man=el("g",{class:"man",visibility:"hidden"},sc);
+ el("circle",{cx:0,cy:-57,r:7},mach.man);
+ el("path",{d:"M0 -49 L1 -24","stroke-width":7},mach.man);el("path",{d:"M1 -24 L-5 0 M1 -24 L7 0","stroke-width":5},mach.man);
+ el("path",{d:"M0 -45 L-15 -36 L-30 -33","stroke-width":4.2},mach.man);
+ // labels
+ for(const [x,t,an] of [[MG.X0+15,T("feeder","magasin"),"middle"],[P-38,T("marking press","presse de marquage"),"middle"],[727,T("motor","moteur"),"middle"],[825,T("bin","bac"),"middle"]])txt(sc,x,609,t,"lbl",an);
  setMachine(S.machine);
 }
-const MS={run:["Running","var(--yes)","normal production"],err:["Erratic","var(--run)","speed and timing drift"],stop:["Stopped","var(--muted)","production lost"],
+const MS={run:["Running","var(--yes)","normal production"],err:["Erratic","var(--run-ink)","speed and timing drift"],stop:["Stopped","var(--muted)","production lost"],
  unsafe:["DANGER","var(--no)","moving with a person exposed"],cut:["Power cut","var(--no)","uncontrolled stop, clues lost"],safe:["Safe stop","var(--yes)","guard safety cut the motion"]};
-function setMachine(m){S.machine=m;if(!mach.st)return;const v=MS[m];mach.st.textContent=v[0];mach.st.setAttribute("fill",v[1]);mach.lamp.setAttribute("fill",v[1]);mach.sub.textContent=v[2];
- mach.man.setAttribute("visibility",(m==="unsafe"||m==="safe")?"visible":"hidden");mach.door.setAttribute("x",(m==="unsafe"||m==="safe")?"800":"780")}
-/* Conveyor: 5 parts, 100 px apart, on a 500 px loop. The press (centre x=570) comes down when a part is centred under it
-   and leaves a mark on the part. When the machine is erratic, the press timing drifts: the mark is off-centre and the part is scrap. */
-let TT=0,last=0,pos=0,cnt={good:0,bad:0},subT=0;
-const PART=Array.from({length:5},()=>({mark:null,o:0,px:0,hit:false}));
+function setMachine(m){S.machine=m;if(!mach.st)return;const v=MS[m];mach.st.textContent=v[0];mach.st.setAttribute("fill",v[1]);
+ const [l1,l2]=wrap2(v[2],34);mach.sub1.textContent=l1;mach.sub2.textContent=l2||"";
+ const sc=machScene(m);mach.lampMode=LAMP[m]||{};
+ mach.doorG.setAttribute("transform",`translate(${sc.door==="open"?MG.DOOR:0},0)`);
+ mach.led.setAttribute("class","led "+(m==="cut"?"off":sc.door));
+ mach.man.setAttribute("visibility",sc.person==="none"?"hidden":"visible");mach.man.setAttribute("class","man"+(m==="unsafe"?" hot":""));
+ if(sc.person!=="none")mach.man.setAttribute("transform",sc.person==="in"?"translate(670,595)":"translate(352,595)");
+ const hz=sc.person==="in"?[528,458,190,110]:[312,500,184,97];
+ mach.halo.setAttribute("visibility",m==="unsafe"?"visible":"hidden");["x","y","width","height"].forEach((k,i)=>mach.halo.setAttribute(k,hz[i]));
+ mach.sto.setAttribute("visibility",m==="safe"?"visible":"hidden");
+ mach.scene.setAttribute("opacity",m==="cut"?".45":"1");
+ lampsOn()}
+function lampsOn(){const lm=mach.lampMode||{};for(const c in mach.lamps){const md=lm[c],on=md===1||(md==="blink"&&(RM||Math.sin(TT*6)>0));mach.lamps[c].setAttribute("class","lmp "+c+(on?" on":""))}}
+let TT=0,last=0,pos=0,cnt={good:0,bad:0},subT=0,flash=0;
+const PART=Array.from({length:5},()=>({mark:null,o:0,u:0,hit:false}));
 function resetParts(){cnt.good=0;cnt.bad=0;PART.forEach(q=>{q.mark=null;q.hit=false})}
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* position of a part along its loop: dropped from the magazine, carried by the belt, then falling into the bin */
+function partXY(u){if(u<12){const t=u/12;return [MG.X0+u,507+20*t*t]}
+ if(u>=MG.FALL){const t=(u-MG.FALL)/(MG.LOOP-MG.FALL);return [MG.X0+MG.FALL+(u-MG.FALL)*.8,527+62*t*t]}
+ return [MG.X0+u,527]}
 function tick(ts){const dt=RM?0:Math.min(.05,(ts-last)/1000||0);last=ts;TT+=dt;
  const m=S.machine;let sp=0;if(m==="run"||m==="unsafe")sp=1;if(m==="err")sp=1.6+.9*Math.sin(TT*2.7);
  pos+=sp*dt*70;
- if(mach.boxes){
-  let r=0,d=0;
-  if(sp>0){const ph=(((pos-25)%100)+100)%100/100;d=ph>.5?ph-1:ph;if(m==="err"){d+=.28*Math.sin(TT*1.3);d=((d+1.5)%1)-.5}
-   r=Math.abs(d)<.12?Math.cos(d/.12*Math.PI/2)*22:0}
-  mach.boxes.forEach((b,k)=>{const x=230+((pos+k*100)%500);const q=PART[k];
-   if(x<q.px-100){q.mark=null;q.hit=false}q.px=x;b.setAttribute("x",x.toFixed(1));
-   const xc=x+15;
-   if(r>20&&!q.hit&&Math.abs(xc-570)<22){q.hit=true;q.o=Math.max(-13,Math.min(13,570-xc));q.mark=Math.abs(q.o)<4?"ok":"bad";cnt[q.mark==="ok"?"good":"bad"]++}
-   const mk=mach.marks[k];if(q.mark){mk.setAttribute("visibility","visible");mk.setAttribute("x",(xc+q.o-5).toFixed(1));mk.setAttribute("class","mark "+q.mark)}else mk.setAttribute("visibility","hidden")});
-  mach.ram.setAttribute("y",(486+r).toFixed(1));
-  subT+=dt;if(subT>.25&&mach.cnt){subT=0;mach.cnt.textContent=cnt.good+cnt.bad?T("parts: ","pièces : ")+cnt.good+T(" good, "," bonnes, ")+cnt.bad+T(" scrap"," rebuts"):""}
+ if(mach.parts&&mach.parts[0].isConnected){
+  const C=(((MG.PX-15-MG.X0)%MG.SP)+MG.SP)%MG.SP;let r=0;
+  if(sp>0){const ph=(((pos-C)%MG.SP)+MG.SP)%MG.SP/MG.SP;let d=ph>.5?ph-1:ph;if(m==="err"){d+=.28*Math.sin(TT*1.3);d=((d+1.5)%1)-.5}
+   r=Math.abs(d)<.12?Math.cos(d/.12*Math.PI/2)*18:0}
+  mach.parts.forEach((pg,k)=>{const u=(((pos+k*MG.SP)%MG.LOOP)+MG.LOOP)%MG.LOOP,q=PART[k];
+   if(u<q.u-100){q.mark=null;q.hit=false}q.u=u;const [x,y]=partXY(u);pg.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)})`);
+   if(r>16&&!q.hit&&Math.abs(x+15-MG.PX)<20){q.hit=true;q.o=Math.max(-12,Math.min(12,MG.PX-(x+15)));q.mark=Math.abs(q.o)<4?"ok":"bad";cnt[q.mark==="ok"?"good":"bad"]++;flash=.16;
+    mach.spark.setAttribute("transform",`translate(${MG.PX},527)`)}
+   const mk=mach.marks[k];if(q.mark){mk.setAttribute("visibility","visible");mk.setAttribute("cx",(15+q.o).toFixed(1));mk.setAttribute("class","mk "+q.mark)}else mk.setAttribute("visibility","hidden")});
+  mach.ram.setAttribute("transform",`translate(0,${(490+r).toFixed(1)})`);mach.rod.setAttribute("height",(5+r).toFixed(1));
+  flash=Math.max(0,flash-dt);mach.spark.setAttribute("visibility",flash>0&&!RM?"visible":"hidden");
+  mach.beltTop.setAttribute("stroke-dashoffset",(-pos%18).toFixed(1));mach.beltBot.setAttribute("stroke-dashoffset",(pos%18).toFixed(1));
+  for(const o of mach.rolls)o.l.setAttribute("transform",`rotate(${((pos/o.r)*57.3%360).toFixed(1)})`);
+  mach.sprk.setAttribute("transform",`rotate(${((pos/2.2)*57.3%360).toFixed(1)})`);
+  lampsOn();
+  if(m==="unsafe"&&!RM)mach.halo.setAttribute("opacity",(.55+.45*Math.sin(TT*5)).toFixed(2));else mach.halo.setAttribute("opacity","1");
+  subT+=dt;if(subT>.25&&mach.cnt){subT=0;const n=cnt.good+cnt.bad;mach.cnt.textContent=n?T("parts: ","pièces : ")+cnt.good+T(" good, "," bonne"+(cnt.good>1?"s":"")+", ")+cnt.bad+T(" scrap"," rebut"+(cnt.bad>1?"s":"")):""}
   if(m==="unsafe"&&!RM)mach.st.setAttribute("opacity",(.55+.45*Math.sin(TT*8)).toFixed(2));else mach.st.setAttribute("opacity","1")}
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick);
@@ -1496,7 +1596,7 @@ function rulesFR(){return `<h2>Réglementation, normes et guides</h2>
 <p class="small">Site : <a href="https://cyber.gouv.fr" target="_blank" rel="noopener">cyber.gouv.fr</a></p>
 <p>Guides sur la cybersécurité des systèmes industriels (classement des installations en trois classes selon les conséquences d'une attaque, et mesures correspondantes), guide d'hygiène informatique, et réflexes face à un rançongiciel : isoler la machine infectée du réseau, prévenir le référent informatique, ne pas payer, porter plainte. Sur l'extinction, la fiche réflexe InterCERT France « Compromission système – Endiguement » est plus précise : veille prolongée si possible, extinction seulement en dernier recours, quand la machine ne peut pas être déconnectée.</p>
 <h3>Directive NIS 2 (UE) 2022/2555</h3>
-<p>Elle vise des organisations (entités essentielles ou importantes), pas des machines. Les États membres devaient la transposer au plus tard le 17 octobre 2024 et l'appliquer à partir du 18 octobre 2024 ; vérifiez où en est la loi nationale avant de l'enseigner. Parmi les mesures que doit prendre chaque entité (article 21) : analyse des risques, gestion des incidents, continuité d'activité et sauvegardes, sécurité de la chaîne d'approvisionnement, cyberhygiène de base et formation.</p>
+<p>Elle vise des organisations (entités essentielles ou importantes), pas des machines. Les États membres devaient la transposer au plus tard le 17 octobre 2024 et l'appliquer à partir du 18 octobre 2024 ; en France, la loi de transposition (relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité) a été adoptée définitivement par le Parlement le 15 décembre 2026 : vérifiez sur Légifrance sa promulgation et ses décrets d'application avant de l'enseigner. Parmi les mesures que doit prendre chaque entité (article 21) : analyse des risques, gestion des incidents, continuité d'activité et sauvegardes, sécurité de la chaîne d'approvisionnement, cyberhygiène de base et formation.</p>
 <h3>Quelle mesure répond à quoi</h3>
 <table><tr><th>Mesure de l'outil</th><th>D'où elle vient</th></tr>${M.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.r)}</td></tr>`).join("")}</table>
 <p class="small">Règlement machines : annexe III, 1.1.9 et 1.2.1, article 3, point 16, articles 18 et 54 et annexe II relus le 20 novembre 2026 sur la version consolidée française du 27 juillet 2026 (EUR-Lex, CELEX 02023R1230-20260727). Les passages cités du CRA (JO L du 20 novembre 2024) et de NIS 2 (directive (UE) 2022/2555) ont été relus le même jour sur leurs textes officiels en français.</p>
@@ -1523,6 +1623,8 @@ function aboutFR(){return `<h2>Cyber Workshop v${VERSION}</h2>
 <p>L'attaque a eu lieu. L'heure avance à chaque décision : choisissez quoi faire, étape par étape ; chaque réponse est expliquée et la machine du dessin suit vos choix. Le résultat sépare les connaissances (bons choix) de ce que vos défenses vous ont permis de réaliser sans entrave.</p>
 <h3>4 · Règlement</h3>
 <p>L'essentiel du volet cybersécurité du règlement machines (dates, points 1.1.9 et 1.2.1, modification substantielle, logiciels de sécurité), puis douze cas à trancher (dix sur le règlement machines, deux sur le CRA), chacun expliqué à partir du texte officiel.</p>
+<h3>La machine</h3>
+<p>En bas du dessin, la machine de la cellule : magasin, tapis, presse de marquage, protecteur avec une porte et son interrupteur de sécurité (relié à la case SAFE), moteur et bac. La colonne lumineuse et le texte disent son état. Une pièce marquée au centre est bonne, une marque décalée est un rebut. En arrêt sûr, « STO » s'affiche à côté du moteur : le variateur ne lui donne plus de couple. En DANGER, la colonne peut rester verte : la machine croit tourner normalement.</p>
 <h3>Barre de protection</h3>
 <p>Au-dessus du dessin : mesures en place, attaques arrêtées (chaque scénario possible rejoué en silence avec vos mesures), et la couleur sous chaque équipement : couvert, en partie, non couvert, non examiné dans la chasse.</p>
 <h3>Rapport</h3>
@@ -1582,7 +1684,7 @@ function rulesEN(){return `<h2>Rules, standards and guides</h2>
 <p class="small">Website: <a href="https://cyber.gouv.fr" target="_blank" rel="noopener">cyber.gouv.fr</a></p>
 <p>Guides on the cybersecurity of industrial control systems (classification of installations into three classes according to the consequences of an attack, and the matching measures), the IT hygiene guide, and the ransomware reflexes: isolate the infected machine from the network, warn your IT contact, do not pay, file a complaint. On switching off, the InterCERT France reflex sheet "System compromise: containment" is more precise: hibernation if possible, switching off only as a last resort when the machine cannot be disconnected.</p>
 <h3>NIS 2 Directive (EU) 2022/2555</h3>
-<p>Concerns organisations (essential or important entities), not machines. Member States had to transpose it by 17 October 2024 and apply it from 18 October 2024; check where the national law stands before teaching it. Among the measures every entity must take (Article 21): risk analysis, incident handling, business continuity and backups, supply chain security, basic cyber hygiene and training.</p>
+<p>Concerns organisations (essential or important entities), not machines. Member States had to transpose it by 17 October 2024 and apply it from 18 October 2024; in France, the transposition law (on the resilience of critical infrastructure and stronger cybersecurity) was finally adopted by Parliament on 15 December 2026: check its promulgation and implementing decrees on Légifrance before teaching it. Among the measures every entity must take (Article 21): risk analysis, incident handling, business continuity and backups, supply chain security, basic cyber hygiene and training.</p>
 <h3>Which measure answers what</h3>
 <table><tr><th>Measure in the tool</th><th>Where it comes from</th></tr>${M.map(m=>`<tr><td>${esc(m.n)}</td><td>${esc(m.r)}</td></tr>`).join("")}</table>
 <p class="small">Machinery Regulation: Annex III 1.1.9 and 1.2.1, Article 3(16), Articles 18 and 54 and Annex II re-read on 20 November 2026 against the consolidated French text of 27 July 2026 (EUR-Lex, CELEX 02023R1230-20260727). The CRA (OJ L of 20 November 2024) and NIS 2 (Directive (EU) 2022/2555) passages quoted were re-read the same day against their official French texts.</p>
@@ -1612,6 +1714,8 @@ function aboutEN(){return `<h2>Cyber Workshop v${VERSION}</h2>
 <p>The essentials of the cybersecurity side of the Machinery Regulation (dates, points 1.1.9 and 1.2.1, substantial modification, safety software), then twelve cases to decide (ten on the Machinery Regulation, two on the CRA), each explained from the official text.</p>
 <h3>Report</h3>
 <p>Downloads a text summary of the session: level, hunt, measures, attack runs, incidents, regulation cases.</p>
+<h3>The machine</h3>
+<p>At the bottom of the drawing, the machine of the cell: feeder, belt, marking press, guard with a door and its interlock switch (wired to the SAFE box), motor and bin. The stack light and the text give its state. A part marked in the centre is good; an off-centre mark is scrap. In a safe stop, "STO" shows next to the motor: the drive no longer gives it torque. In DANGER, the stack light can stay green: the machine believes it runs normally.</p>
 <h3>Protection bar</h3>
 <p>Above the drawing: measures in place, attacks stopped (each possible scenario replayed silently with your measures), and the colour under each device: covered, partly, not covered, not examined in the hunt.</p>
 <h3>Language</h3>
