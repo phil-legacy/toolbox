@@ -14,7 +14,7 @@ Official address: https://phil-legacy.github.io/toolbox/
 
 Desktop tools (download, run with Python on your computer): see [Download.html](https://phil-legacy.github.io/toolbox/Download.html).
 
-- **IpyScanner v1.8.4 (beta)**: local network scanner for workshops and labs: finds the devices on your network, recognises PLCs and other industrial devices, draws a map, keeps an inventory with notes and exports a PDF report (Python 3.8+, Windows / Linux / macOS, no administrator rights, English / French). Only scan networks you are authorised to scan.
+- **IpyScanner v1.8.5**: local network scanner for workshops and labs: finds the devices on your network, recognises PLCs and other industrial devices, draws a map, keeps an inventory with notes and exports a PDF report (Python 3.8+, Windows / Linux / macOS, no administrator rights, English / French). Only scan networks you are authorised to scan.
 
 Revision (in French):
 

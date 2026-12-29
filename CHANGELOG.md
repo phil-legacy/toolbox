@@ -84,6 +84,10 @@
 
 ## IpyScanner
 
+### v1.8.5 (December 2026)
+- Fix: on some networks the PDF report and the map images failed with "PDF: render failed". A device name containing a non-breaking space (or an invisible control character) made the map drawing invalid. Found with the author's browser console, reproduced and fixed; if the map image still cannot be drawn, the PDF is now made without it and says so.
+- Beta badge removed: tested on a school network under Windows (December 2026).
+
 ### v1.8.4 beta (November 2026)
 - First public version, in the new "Desktop tools · download" section: a local network scanner that runs with Python 3.8+ (standard library only) on Windows, Linux or macOS, without administrator rights. The page opens in the browser at 127.0.0.1. English / French.
 - Discovery by ping, TCP, ARP, NetBIOS, Bonjour, DNS and UPnP; identification of 31 TCP ports, including industrial ones (102, 502, 1962, 2404, 4840, 20000, 44818), with no industrial protocol frame sent (standard discovery queries and web page titles only); PLC / HMI type guessed from ports, names and vendors; vendor names from the IEEE registration authority lists (MA-L, MA-M, MA-S).
