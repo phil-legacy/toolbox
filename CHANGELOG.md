@@ -13,6 +13,11 @@
 
 ## DCN Universel
 
+### v1.0.1 beta (December 2026)
+- Step 4 (work origin G54), on both machines: the choice buttons now show the choice ("Stock face", "Face − 1 mm", "Other value" on the lathe; "Stock corner, top", "Other position" on the mill), one status line ("G54 not set", "✓ Active G54", or "Not applied yet"), no warning before anything is done, a diagram that places W on the part, and "Cancel this choice".
+- "New" puts the machine back to power off.
+- "Copy into" on the presetting bench no longer replays the measurement.
+
 ### v1.0.0 beta (December 2026)
 - First public version: a teaching CNC simulator with a 3-axis milling centre (MCV-300) and a 2-axis lathe with a rear turret (TCN-250), in one offline page, in French and English.
 - The same eight steps on both machines: operator panel (main switch, emergency stop, reset, hydraulics) and homing; stock and material, in the vice or the chuck; tools preset on an animated presetter; work offset G54; ISO program written with an insertion help; preview; cycle; report.

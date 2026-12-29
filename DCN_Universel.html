@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DCN Universel v1.0.0 bêta</title>
+<title>DCN Universel v1.0.1 bêta</title>
 <meta name="description" content="Pupitre de commande numérique pédagogique : centre d'usinage 3 axes et tour 2 axes, préparation guidée, programmation ISO assistée et simulation hors ligne avec enlèvement de matière au tour.">
 <!--
- DCN Universel 1.0.0-beta
+ DCN Universel 1.0.1-beta
  © 2026 Philippe RAYMOND
  Idée et cahier des charges : Philippe RAYMOND. Code : Claude (Anthropic).
  Version officielle / official version : https://phil-legacy.github.io/toolbox/
@@ -682,13 +682,39 @@ header.top #estopBtn{font:700 9px/1 var(--mono);letter-spacing:0;width:32px;heig
 @media (max-width:680px){ header.top #estopBtn{order:2;width:30px;height:30px;min-height:30px} }
 /* v0.8.2: a long tool name (« hémisphérique ») wraps inside its card instead of pushing the « ? » onto the next card */
 .tcard{min-width:0}.tcard>button.pick{min-width:0}.tcard>button.pick>span{min-width:0;overflow-wrap:anywhere}
+
+/* v1.0.1 · step 4: the choice shows, one status line, a schema of W (both machines) */
+.g54pick{margin:2px 0 10px;align-items:center}
+.g54lab{flex-basis:100%;font-weight:600;font-size:.92em}
+button.choice[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft);font-weight:600}
+button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
+.g54row{margin-top:6px}
+.g54st{margin:8px 0 4px}
+.g54st b{font-family:var(--mono)}
+.g54st.ok b{color:var(--yes)}
+.g54pic{margin-top:6px;max-width:470px}
+.g54pic svg{width:100%;height:auto;display:block}
+.g54pic .chk{fill:color-mix(in srgb,var(--muted) 35%,var(--panel));stroke:var(--ink);stroke-width:1}
+.g54pic .jaw{fill:color-mix(in srgb,var(--muted) 55%,var(--panel));stroke:var(--ink);stroke-width:1}
+.g54pic .stk{fill:var(--tablefill);stroke:var(--ink);stroke-width:1.2}
+.g54pic .ax{stroke:var(--muted);stroke-width:1;stroke-dasharray:10 3 2 3}
+.g54pic .tick{stroke:var(--muted);stroke-width:1.2}
+.g54pic .ff{stroke:var(--yes);stroke-width:1.4;stroke-dasharray:4 3}
+.g54pic .lab,.g54pic .note{fill:var(--muted);font:11px var(--sans)}
+.g54pic .note{font-style:italic}
+.g54pic .wAct circle{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}.g54pic .wAct path{fill:var(--accent)}
+.g54pic .wAct text{fill:var(--accent);font:600 12px var(--sans)}
+.g54pic .wPick circle{fill:none;stroke:var(--run);stroke-width:1.4;stroke-dasharray:3 2}.g54pic .wPick path{fill:var(--run);opacity:.55}
+.g54pic .wPick text{fill:var(--run);font:600 11px var(--sans)}
+.g54pic .axw line{stroke:var(--accent);stroke-width:1.2}.g54pic .axw text{fill:var(--accent);font:600 11px var(--sans)}
+.benchPic.still *{animation:none!important} /* v1.0.1: « Copier dans » does not replay the measure */
 </style>
 </head>
 <body>
 <a class="skip" href="#stage" data-i18n="skip">Aller à l'étape</a>
-<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.0.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
+<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.0.1</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
 <header class="top">
- <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.0.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
+ <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.0.1</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
  <input id="projectName" type="text" value="Projet_01" maxlength="64" aria-label="Nom du projet" title="Nom du projet">
  <button id="fileBtn" class="filebtn" type="button" aria-expanded="false" aria-controls="fileTools" data-i18n="file">Fichier</button>
  <div class="tools" id="fileTools">
@@ -797,14 +823,15 @@ header.top #estopBtn{font:700 9px/1 var(--mono);letter-spacing:0;width:32px;heig
   <section class="step panel" data-step="4" hidden>
    <div class="ph"><h2 data-i18n="s4title">4 · Origine pièce G54</h2><button type="button" class="q tipq" data-tipfor="mt-s4" aria-expanded="false" aria-controls="mt-s4" aria-label="Aide">?</button></div>
    <div class="pad">
-    <p id="mt-s4" class="helpbox tipbox small" data-i18n="g54Txt" hidden>On indique à la machine où se trouve le zéro de la pièce, en coordonnées machine. Le plus courant : le coin X mini, Y mini, sur le dessus du brut. Les valeurs saisies ne sont qu'une proposition tant que vous n'avez pas cliqué sur « Définir G54 » : le programme utilise l'origine active, affichée sous les boutons.</p>
+    <p id="mt-s4" class="helpbox tipbox small" data-i18n="g54Txt" hidden>L'origine pièce W donne le zéro du programme. Le choix le plus courant : le coin X mini, Y mini, sur le dessus du brut. Les valeurs sont en coordonnées machine. Rien ne change tant que vous n'avez pas cliqué sur « Définir G54 » : le programme utilise l'origine active, celle de la ligne d'état.</p>
+    <div class="g54pick row gap wrap" role="group" aria-labelledby="g54Where"><span id="g54Where" class="g54lab" data-i18n="g54Where">Où placer l'origine pièce W ?</span><button id="g54Corner" class="choice" type="button" data-i18n="g54Corner" aria-pressed="false">Coin du brut, dessus</button><button id="g54Other" class="choice" type="button" data-i18n="g54Other" aria-pressed="false">Autre position</button></div>
     <div class="grid3 narrow">
      <label>X<input id="g54x" type="number" step="0.1" value="50"></label>
      <label>Y<input id="g54y" type="number" step="0.1" value="30"></label>
      <label>Z<input id="g54z" type="number" step="0.1" value="-120"></label>
     </div>
-    <div class="row gap wrap"><button id="g54Corner" type="button" data-i18n="g54Corner">Coin du brut, dessus</button><button id="g54Btn" class="pri" type="button" data-i18n="g54Btn">Définir G54</button><button id="g54Keep" type="button" data-i18n="g54Keep" hidden>Garder l'origine active</button><span id="g54Info" class="small mono"></span></div>
-    <div id="g54Cmp" class="g54cmp small" role="status"></div>
+    <div class="row gap wrap g54row"><button id="g54Btn" class="pri" type="button" data-i18n="g54Btn">Définir G54</button><button id="g54Keep" type="button" data-i18n="g54Keep" hidden>Annuler ce choix</button></div>
+    <div id="g54Cmp" class="g54cmp small" role="status"></div><div id="g54Pic" class="g54pic"></div>
    </div>
   </section>
 
@@ -910,7 +937,7 @@ header.top #estopBtn{font:700 9px/1 var(--mono);letter-spacing:0;width:32px;heig
   root.DCNCore=API;
 })(typeof globalThis==='object'?globalThis:this, function(){
 'use strict';
-const VERSION='1.0.0-beta', EPS=1e-9;
+const VERSION='1.0.1-beta', EPS=1e-9;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const near=(a,b,eps=EPS)=>Math.abs(a-b)<=eps;
@@ -2005,7 +2032,7 @@ function cutAlong(s, refPath) {
   for (const p of sweepPieces(sh.cut, tip)) removeBy(st, p, sh.side, {});
   separate(st); return st;
 }
-return { VERSION: '1.0.0-beta', moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
+return { VERSION: '1.0.1-beta', moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
 });
 
 /* DCN Universel v0.4 | lathe catalogue: tools, inserts, translation of DCN-ISO-T0 lines, actions | code: Claude (Anthropic) */
@@ -3245,6 +3272,11 @@ root.DCNView3D = View3D;
     return g + optic(X(0), Y(0)) + '</svg>';
   }
   // o: { kind: 'mill' | 'lathe', lang, name, reg ('H01' / 'D01'), copyId, closeId, replayId, copied (bool), tool (mill), shape, gauge, noseR (lathe) }
+  // v1.0.1 (Philippe RAYMOND, 29/12/2026: « copier dans Dxx relance l'animation de mesure ») : after « Copier dans », the bench of the
+  // same tool is drawn still (no replay); « Rejouer la mesure » and opening the bench again animate as before.
+  let lastSig = null, holdSig = null;
+  function hold() { holdSig = lastSig; }
+  function release() { holdSig = null; }
   function html(o) {
     const fr = o.lang !== 'en', L = (a, b) => (fr ? a : b);
     const val = (lab, v, unit) => '<div class="bVal"><span>' + esc(lab) + '</span><b class="mono">' + esc(v) + '</b>' + (unit ? '<small>' + esc(unit) + '</small>' : '') + '</div>';
@@ -3262,15 +3294,16 @@ root.DCNView3D = View3D;
         L('L\'optique vient sur P, ' + (r > 0 ? 'la pointe théorique : le coin formé par les tangentes au bec parallèles à X et à Z (avec un bec arrondi de ' + nT(r, true) + ' mm, P est juste en dehors de la plaquette)' : 'la pointe de l\'outil') + '. Jauge Z : écart de R à P le long de l\'axe. Jauge X : écart de R à P en travers, ' + n3(gx / 2, true) + ' mm, compté au diamètre parce que le tour est programmé au diamètre (2 × ' + n3(gx / 2, true) + ' = ' + n3(gx, true) + ').', 'The optic comes onto P, ' + (r > 0 ? 'the theoretical tip: the corner made by the tangents to the nose parallel to X and Z (with a ' + nT(r) + ' mm nose radius, P is just outside the insert)' : 'the tool tip') + '. Gauge Z: distance from R to P along the axis. Gauge X: distance from R to P across, ' + n3(gx / 2) + ' mm, counted on diameter because the lathe is programmed on diameter (2 × ' + n3(gx / 2) + ' = ' + n3(gx) + ').'),
         L('« Copier dans ' + o.reg + ' » range X, Z et rε dans le correcteur ' + o.reg + '. Dans le programme, T.. ' + o.reg + ' M06 l\'applique : X et Z placent alors la pointe P, et non plus la tourelle. Une valeur fausse décale la pièce d\'autant.', '"Copy into ' + o.reg + '" stores X, Z and rε in offset ' + o.reg + '. In the program, T.. ' + o.reg + ' M06 applies it: X and Z then place the tip P, no longer the turret. A wrong value shifts the part by as much.')];
     }
+    lastSig = o.kind + svg;
     return '<div class="bench" role="group" aria-label="' + esc(L('Banc de préréglage', 'Presetting bench') + ' · ' + o.name) + '"><div class="benchHead"><b>' + esc(L('Banc de préréglage', 'Presetting bench')) + '</b> · ' + esc(o.name) + '</div>' +
-      '<div class="benchBody"><div class="benchPic">' + svg + '</div><div class="benchInfo"><div class="bVals">' + vals + '</div><ol class="bExpl">' + expl.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
+      '<div class="benchBody"><div class="benchPic' + (holdSig && holdSig === o.kind + svg ? ' still' : '') + '">' + svg + '</div><div class="benchInfo"><div class="bVals">' + vals + '</div><ol class="bExpl">' + expl.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ol>' +
       '<div class="row gap wrap"><button type="button" id="' + esc(o.copyId) + '" class="pri">' + esc(L('Copier dans ', 'Copy into ') + o.reg) + '</button><button type="button" id="' + esc(o.replayId) + '" class="sm">' + esc(L('Rejouer la mesure', 'Replay the measurement')) + '</button>' + (o.closeId ? '<button type="button" id="' + esc(o.closeId) + '" class="sm">' + esc(L('Fermer le banc', 'Close the bench')) + '</button>' : '') + '</div>' +
       (o.copied ? '<p class="small ok bCopied">' + esc(L('✓ Valeurs du banc copiées dans ' + o.reg + '.', '✓ Bench values copied into ' + o.reg + '.')) + '</p>' : '') + '</div></div></div>';
   }
   // restart the animation of a bench already on screen (« Rejouer la mesure »)
-  function replay(root) { const p = root && root.querySelector('.benchPic'); if (!p) return; const s = p.innerHTML; p.innerHTML = ''; void p.offsetWidth; p.innerHTML = s; }
+  function replay(root) { const p = root && root.querySelector('.benchPic'); if (!p) return; holdSig = null; p.classList.remove('still'); const s = p.innerHTML; p.innerHTML = ''; void p.offsetWidth; p.innerHTML = s; }
   const svgOnly = (o) => (o.kind === 'mill' ? millSvg(o, o.lang !== 'en') : latheSvg(o, o.lang !== 'en'));
-  window.DCNBench = { html, replay, millGauge, svg: svgOnly };
+  window.DCNBench = { html, replay, hold, release, millGauge, svg: svgOnly };
 
   // ===== v0.8 · step 5, the same on both machines: one ISO function at a time (Philippe RAYMOND, 28/12/2026 : « harmoniser et laisser
   // le focus sur les fonctions » ; « c'est bien que l'élève se tape le boulot » : no ready-made block computes a path for the learner).
@@ -3454,6 +3487,7 @@ function create(o) {
   return {
     s, phase, ready, act, estop, html, place,
     why: () => (ready() ? '' : L(W.why[phase()])), lamp: () => (ready() ? '' : L(W.lamp[phase()])), stateName: () => (ready() ? '' : L(W.state[phase()])),
+    off() { s.main = false; s.estopIn = true; s.armed = false; s.hyd = false; o.changed(); }, // v1.0.1: « Nouveau » puts the machine back to power off
     allReady() { s.main = true; s.estopIn = false; s.armed = true; s.hyd = true; o.changed(); } // for the tests only
   };
 }
@@ -3494,7 +3528,7 @@ const EN = {
   viceTitle: 'Workholding: vice', viceOn: 'Stock clamped in the vice (collisions checked)', viceAbove: 'Height above the jaws (mm)', /* v0.7.27 */
   viceTxt: 'Simplified vice: jaws 125 mm long parallel to X, clamping the Y− and Y+ faces of the stock and going down to the table; the stock sits on two parallels under these edges, 6 mm wide in Y and as high as the gap from the table to the bottom of the stock. Collision (E132) as soon as the tool or the spindle nose goes more than 0.005 mm into a jaw or a parallel: a tangent path passes, with no margin at all. The tool is taken as a cylinder of its diameter down to its end: with a drill or a ball-end mill, the refusal may be cautious near the jaws. The settings count once applied ("Apply stock"). Rules of the simulator: at least 3 mm of stock clamped, Y width 12 to 160 mm.',
   s3title: '3 · Tools and gauges', gTitle: 'Gauges of the tools mounted (H registers)', gTxt: 'A gauge links the tool tip to the spindle nose: the length L, stored in the H register of the tool. It is read on the presetting bench: "Put on the bench", read the value, then "Copy into H..". A wrong gauge gives a wrong part.', s3hint: 'Click a slot to prepare a tool in it.', s4title: '4 · Work offset G54',
-  g54Txt: 'Tell the machine where the part zero is, in machine coordinates. The usual choice: the X min, Y min corner, on top of the stock. The typed values are only a proposal until you click "Set G54": the program uses the active origin, shown under the buttons.', g54Corner: 'Stock corner, top', g54Btn: 'Set G54', g54Keep: 'Keep the active origin', /* v0.7.30 */
+  g54Txt: 'The work origin W gives the zero of the program. The most common choice: the X min, Y min corner, on top of the stock. The values are in machine coordinates. Nothing changes until you click "Set G54": the program uses the active origin, the one of the status line.', g54Corner: 'Stock corner, top', g54Btn: 'Set G54', g54Keep: 'Cancel this choice', /* v0.7.30; v1.0.1 */ g54Other: 'Other position', g54Where: 'Where to put the work origin W?',
   s5title: '5 · ISO program, with its translation', edCode: 'ISO code', edTr: 'Translation', edHint: 'Type your code, or insert one function at a time (each says what it is for): the translation appears next to each line. The language codes are in the cheat sheet.',
   actTitle: 'Insert a function', cheat: 'Code cheat sheet', s6title: '6 · Preview', pvTxt: 'The program is computed on a copy of the machine, from its current position and material (including any part already machined): you see the toolpaths, the material removed, the alarms and the warnings, without changing anything. After a cycle, "Fresh stock" starts again from the raw stock.',
   previewBtn: 'Compute preview', previewClear: 'Clear preview', traceLbl: 'Path shown: blocks', traceTo: 'to', traceSet: 'Show', traceAll: 'All', s7title: '7 · Run', start: 'Cycle start', single: 'Next block', pause: 'Pause', resume: 'Resume', rewind: 'Back to start',
@@ -4096,7 +4130,7 @@ function render() {
   if (s === 2) renderMaterials();
   renderStlMill(); // v0.5.3: always, so that the target part shown matches the session
   if (s === 3) { renderSlots(); renderSlotEditor(); renderMillOffs(); }
-  if (s === 4) { $('g54Info').textContent = state.g54Defined ? L('G54 actif = (', 'Active G54 = (') + state.g54Mm.map((v) => fmt(v)).join(' ; ') + ')' : L('G54 non défini', 'G54 not set'); renderG54Cmp(); }
+  if (s === 4) { renderG54Cmp() /* v1.0.1: the status line (with g54Info) is drawn by renderG54Cmp */; renderG54Cmp(); }
   if (s === 5) renderEditor();
   if (s === 6) renderPreviewOut();
   if (s === 7) renderRun();
@@ -4343,12 +4377,12 @@ function renderMillBench() {
 // opening or closing the bench redraws the bench only: redrawing the editor would lose the values typed in the form
 function toggleMillBench(closed) {
   const key = state.toolAssignments.some((x) => x.slot === ui.slot) ? ui.slot : 'new';
-  if (!closed) ui.millBench = ui.millBench === key ? null : key;
+  if (!closed) ui.millBench = ui.millBench === key ? null : key; if (window.DCNBench.release) window.DCNBench.release();
   const b = $('mBenchOpen'); if (b) { b.setAttribute('aria-pressed', String(ui.millBench === key)); b.classList.toggle('pri', ui.millBench === key && key !== 'new'); }
   renderMillBench(); const bb = $('mBench'); if (ui.millBench != null && bb && bb.scrollIntoView) bb.scrollIntoView({ block: 'nearest' });
 }
 function millBenchCopy() {
-  const b = benchTool(); if (!b || b.bad) return;
+  const b = benchTool(); if (!b || b.bad) return; if (window.DCNBench.hold) window.DCNBench.hold(); // v1.0.1: no replay
   if (b.mounted) { $('hEdit').value = b.L; if (storeH() === false) return; }
   else { const e = $('slotEditor').querySelector('[data-k="hValue"]'); if (e) e.value = b.L; status(L('L lue au banc (', 'L read on the bench (') + nf(b.L, 3) + L(' mm) copiée dans la valeur de ', ' mm) copied into the value of ') + b.reg + L('. Montez l\'outil pour la ranger dans le registre.', '. Mount the tool to store it in the register.')); }
   renderMillBench();
@@ -4424,30 +4458,60 @@ function removeTool() {
 }
 
 // ---------- step 4: G54 ----------
-// v0.7.30 (audit V0.7.29): the values typed in step 4 are a proposal until « Définir G54 »; the program uses the active origin. Both are
-// shown side by side when they differ, with where the stock is in each frame. Nothing moves the origin by itself; « Garder l'origine
-// active » puts the active values back in the fields when the difference is intended.
+// v0.7.30 (audit V0.7.29): the values typed in step 4 are a proposal until « Définir G54 »; the program uses the active origin. Nothing
+// moves the origin by itself. v1.0.1 (Philippe RAYMOND, 29/12/2026, on the v1.0.0 online): the choice buttons show the choice
+// (aria-pressed), one status line (not set / ✓ active / choice not applied yet), no orange text before any action, a schema that
+// places W on the stock (seen from the front and from above), « Annuler ce choix » instead of « Garder l'origine active ». Same as the lathe.
 const zf = (v) => { const r = Math.round(v * 1000) / 1000; return String(r === 0 ? 0 : r); }, zs = (v) => (Math.round(v * 1000) > 0 ? '+' : '') + zf(v);
 function stockSpan(g, would) { // where the applied stock is in the frame of origin g (machine coordinates), in both languages
   const b = state.blank, a = (i, sg) => { const f = sg ? zs : zf, lo = f(b.minMachineMm[i] - g[i]), hi = f(b.minMachineMm[i] + b.sizeMm[i] - g[i]); return { fr: (lo + ' à ' + hi).replace(/\./g, ','), en: lo + ' to ' + hi }; };
   const x = a(0), y = a(1), z = a(2, true);
   return { fr: 'le brut ' + (would ? 'irait' : 'va') + ' de X ' + x.fr + ', Y ' + y.fr + ' et Z ' + z.fr, en: 'the stock ' + (would ? 'would go' : 'goes') + ' from X ' + x.en + ', Y ' + y.en + ' and Z ' + z.en };
 }
+const g54Vals = () => ['g54x', 'g54y', 'g54z'].map((id) => num($(id).value));
+const g54CornerOf = () => { const b = state.blank; return [b.minMachineMm[0], b.minMachineMm[1], b.minMachineMm[2] + b.sizeMm[2]]; };
+function g54Where(g) { // where W is, in words, from the X min, Y min, top corner of the stock
+  const c = g54CornerOf(), d = g.map((v, i) => Math.round((v - c[i]) * 1000) / 1000), n = (v) => zs(v).replace('.', lang === 'en' ? '.' : ',');
+  if (d.every((v) => v === 0)) return L('au coin X mini, Y mini, sur le dessus du brut', 'at the X min, Y min corner, on top of the stock');
+  const parts = [];
+  if (d[0]) parts.push('X ' + n(d[0])); if (d[1]) parts.push('Y ' + n(d[1]));
+  if (d[2]) parts.push('Z ' + n(d[2]) + (d[2] > 0 ? L(' (au-dessus du brut)', ' (above the stock)') : L(' (dans la matière)', ' (in the material)')));
+  return L('décalé du coin X mini, Y mini, dessus : ', 'shifted from the X min, Y min, top corner: ') + parts.join(L(', ', ', '));
+}
+function g54PicSvg(act, t) { // not to scale: the stock seen from the front (X, Z) and from above (X, Y); W active (solid), choice (dashed)
+  const c = g54CornerOf(), cl = (v, a) => Math.max(-a, Math.min(a, v)), okT = t.every(Number.isFinite), X = (v) => v.toFixed(1);
+  const Wm = (x, y, cls, lab, dy) => { const r = 6; return '<g class="' + cls + '"><circle cx="' + X(x) + '" cy="' + X(y) + '" r="' + r + '"/><path d="M' + X(x) + ',' + X(y - r) + ' A' + r + ',' + r + ' 0 0,1 ' + X(x + r) + ',' + X(y) + ' L' + X(x) + ',' + X(y) + ' Z M' + X(x) + ',' + X(y + r) + ' A' + r + ',' + r + ' 0 0,1 ' + X(x - r) + ',' + X(y) + ' L' + X(x) + ',' + X(y) + ' Z"/><text x="' + X(x - 9) + '" y="' + X(y + dy) + '" text-anchor="end">' + esc(lab) + '</text></g>'; };
+  // front view: stock x 50..200, top y 50, bottom 90; from above: stock x 270..420, y 34..90 (Y min at the bottom)
+  const fp = (g) => [50 + cl(g[0] - c[0], 10) * 6, 50 - cl(g[2] - c[2], 8) * 6], tp = (g) => [270 + cl(g[0] - c[0], 10) * 6, 90 - cl(g[1] - c[1], 9) * 6];
+  const arrows = (p, a, b) => '<g class="axw"><line x1="' + X(p[0]) + '" y1="' + X(p[1]) + '" x2="' + X(p[0] + 34) + '" y2="' + X(p[1]) + '"/><text x="' + X(p[0] + 36) + '" y="' + X(p[1] + 12) + '">' + a + '</text><line x1="' + X(p[0]) + '" y1="' + X(p[1]) + '" x2="' + X(p[0]) + '" y2="' + X(p[1] - 26) + '"/><text x="' + X(p[0] + 4) + '" y="' + X(p[1] - 20) + '">' + b + '</text></g>';
+  let s = '<svg viewBox="0 0 440 122" role="img" aria-label="' + esc(L('Schéma : le brut vu de face et vu de dessus, avec l\'origine W', 'Diagram: the stock seen from the front and from above, with the origin W')) + '">';
+  s += '<text class="lab" x="50" y="12">' + esc(L('vu de face', 'front view')) + '</text><rect class="stk" x="50" y="50" width="150" height="40"/><line class="tick" x1="26" y1="100" x2="220" y2="100"/><text class="lab" x="220" y="114" text-anchor="end">' + esc(L('table', 'table')) + '</text>';
+  s += '<text class="lab" x="270" y="12">' + esc(L('vu de dessus', 'top view')) + '</text><rect class="stk" x="270" y="34" width="150" height="56"/>';
+  if (act) { const f = fp(act), u = tp(act); s += arrows(f, 'X+', 'Z+') + arrows(u, 'X+', 'Y+') + Wm(f[0], f[1], 'wAct', 'W', 16) + Wm(u[0], u[1], 'wAct', 'W', 16); }
+  if (okT) { const f = fp(t), u = tp(t), fa = act && fp(act), ua = act && tp(act);
+    if (!fa || Math.hypot(f[0] - fa[0], f[1] - fa[1]) > 0.5) s += Wm(f[0], f[1], 'wPick', L('choix', 'choice'), fa && f[1] < fa[1] ? -4 : 16);
+    if (!ua || Math.hypot(u[0] - ua[0], u[1] - ua[1]) > 0.5) s += Wm(u[0], u[1], 'wPick', L('choix', 'choice'), ua && u[1] < ua[1] ? -4 : 16); }
+  return s + '<text class="note" x="436" y="118" text-anchor="end">' + esc(L('schéma, pas à l\'échelle', 'diagram, not to scale')) + '</text></svg>';
+}
 function renderG54Cmp() {
   const el = $('g54Cmp'); if (!el) return;
-  const t = ['g54x', 'g54y', 'g54z'].map((id) => num($(id).value)), act = state.g54Defined ? state.g54Mm : null, okT = t.every(Number.isFinite);
-  const differs = !act || !okT || t.some((v, i) => Math.abs(v - act[i]) > 0.0005), sp = (g, w) => L(stockSpan(g, w).fr, stockSpan(g, w).en);
-  let h = act ? '<p>' + esc(L('Origine active (utilisée par le programme) : G54 = (', 'Active origin (used by the program): G54 = (') + act.map(fmt).join(' ; ') + L(') ; dans ce repère, ', '); in this frame, ') + sp(act) + '.') + '</p>'
-    : '<p class="warnc">' + esc(L('Aucune origine active (G54 non défini).', 'No active origin (G54 not set).')) + '</p>';
-  if (differs) h += '<p class="warnc">' + esc(L('Valeurs saisies : (', 'Typed values: (') + t.map((v) => (Number.isFinite(v) ? fmt(v) : L('vide', 'empty'))).join(' ; ') + L('), non appliquées', '), not applied') + (okT ? L(' ; avec elles, ', '; with them, ') + sp(t, true) : '') +
-    L('. « Définir G54 » les applique', '. "Set G54" applies them') + (act ? L(' ; « Garder l\'origine active » remet les champs à l\'origine active si l\'écart est voulu.', '; "Keep the active origin" puts the active values back in the fields if the difference is intended.') : '.')) + '</p>';
+  const t = g54Vals(), act = state.g54Defined ? state.g54Mm : null, okT = t.every(Number.isFinite), c = g54CornerOf();
+  const differs = !act || !okT || t.some((v, i) => Math.abs(v - act[i]) > 0.0005), sp = (g) => L(stockSpan(g).fr, stockSpan(g).en);
+  const pick = ui.g54Other || !okT || t.some((v, i) => Math.abs(v - c[i]) > 5e-4) ? 'other' : 'corner';
+  [['g54Corner', 'corner'], ['g54Other', 'other']].forEach(([id, k]) => { const b = $(id); if (b) b.setAttribute('aria-pressed', String(pick === k)); });
+  const tTxt = okT ? '(' + t.map(fmt).join(' ; ') + L('), W ', '), W ') + g54Where(t) : L('valeur vide', 'empty value');
+  let h;
+  if (!act) h = '<p class="g54st none"><b id="g54Info">' + esc(L('G54 non défini', 'G54 not set')) + '</b> · ' + esc(L('Votre choix : ', 'Your choice: ') + tTxt + '. ' + L('Cliquez sur « Définir G54 » pour l\'appliquer.', 'Click "Set G54" to apply it.')) + '</p>';
+  else h = '<p class="g54st ok"><b id="g54Info">' + esc('✓ ' + L('G54 actif = (', 'Active G54 = (') + act.map((v) => fmt(v)).join(' ; ') + ')') + '</b> · ' + esc(L('W est ', 'W is ') + g54Where(act) + '. ' + L('Dans ce repère, ', 'In this frame, ') + sp(act) + '.') + '</p>' +
+    (differs ? '<p class="warnc"><b>' + esc(L('Pas encore appliqué', 'Not applied yet')) + '</b> · ' + esc(L('Votre choix : ', 'Your choice: ') + tTxt + '. ' + L('Le programme utilise toujours G54 = (', 'The program still uses G54 = (') + act.map(fmt).join(' ; ') + L('). « Définir G54 » l\'applique ; « Annuler ce choix » revient à l\'origine active.', '). "Set G54" applies it; "Cancel this choice" goes back to the active origin.')) + '</p>' : '');
   el.innerHTML = h; $('g54Keep').hidden = !(act && differs);
+  const pic = $('g54Pic'); if (pic) pic.innerHTML = g54PicSvg(act, t);
 }
-function keepG54() { if (!state.g54Defined) return; ['g54x', 'g54y', 'g54z'].forEach((id, i) => ($(id).value = state.g54Mm[i])); status(L('Origine active gardée : G54 = (', 'Active origin kept: G54 = (') + state.g54Mm.map(fmt).join(' ; ') + ').'); renderG54Cmp(); }
+function keepG54() { if (!state.g54Defined) return; ui.g54Other = false; ['g54x', 'g54y', 'g54z'].forEach((id, i) => ($(id).value = state.g54Mm[i])); status(L('Choix annulé : origine active G54 = (', 'Choice cancelled: active origin G54 = (') + state.g54Mm.map(fmt).join(' ; ') + ').'); renderG54Cmp(); }
 function setG54() {
   if (setupLocked()) return false;
   const p = ['g54x', 'g54y', 'g54z'].map((id) => num($(id).value)); if (p.some((v) => !Number.isFinite(v))) return refuse('Valeurs G54 invalides.', 'Invalid G54 values.');
-  state.g54Mm = p; state.g54Defined = true; invalidateSim();
+  state.g54Mm = p; state.g54Defined = true; ui.g54Other = false; invalidateSim();
   addLog(LL('G54 = (' + p.join(' ; ') + ')', 'G54 = (' + p.join('; ') + ')')); status(L('Origine pièce définie.', 'Work offset set.')); render();
 }
 
@@ -4888,7 +4952,7 @@ function resetAll(programText) {
   dropWheel(); // v0.8.4
   running = false; clearTimeout(timer); anim = null; newSession(); stlMill = null; pendingStlMill = null; // v0.5.3: the target part goes with the session
   state = freshState(); sessionStart = C.copy(state); segments = []; preview = null; previewInfo = null; log = []; cycleSec = 0;
-  Object.assign(ui, { vice: { ...VICE_DEF } /* v0.7.27 */, startModes: null, runMoves: 0, interrupted: null, pendingStart: null, instructions: '', step: 1, material: 'alu', progChecked: false, blankOk: false, previewOk: false, ranToEnd: false, reported: false, slot: null, pickType: null, help: null, fieldHelp: null, action: null, alarmLine: null, lastCycle: null, ranToEndNow: false, cutOverrides: {}, cutEdit: false, cutSrc: null, spindleKw: 3, pw: { ap: 1, ae: 1 } });
+  Object.assign(ui, { vice: { ...VICE_DEF } /* v0.7.27 */, g54Other: false /* v1.0.1 */, startModes: null, runMoves: 0, interrupted: null, pendingStart: null, instructions: '', step: 1, material: 'alu', progChecked: false, blankOk: false, previewOk: false, ranToEnd: false, reported: false, slot: null, pickType: null, help: null, fieldHelp: null, action: null, alarmLine: null, lastCycle: null, ranToEndNow: false, cutOverrides: {}, cutEdit: false, cutSrc: null, spindleKw: 3, pw: { ap: 1, ae: 1 } });
   $('programText').value = programText == null ? startProg(lang) : programText; syncInputs(); renderLog();
 }
 // v0.7.27: the workholding in one line (step 2, log, report, header of the .nc)
@@ -5392,7 +5456,7 @@ function bind() {
     switch (t.id) {
       case 'estopBtn': return pw && pw.estop(); case 'mPwrMain': return pwAct('main'); case 'mPwrRel': return pwAct('rel'); case 'mPwrAck': return pwAct('ack'); case 'mPwrHyd': return pwAct('hyd'); // v0.8.1
       case 'homeBtn': return home(); case 'mdiBtn': return mdi(); case 'blankBtn': return applyBlank(); case 'pendApply': return pendChoice('apply'); case 'pendRevert': return pendChoice('revert'); case 'pendStay': return pendChoice('stay'); /* v0.7.28 */ case 'mountBtn': return mountTool(); case 'hSave': return storeH(); case 'mBenchOpen': return toggleMillBench(); case 'mBenchCopy': return millBenchCopy(); case 'mBenchReplay': return window.DCNBench.replay($('mBench')); case 'mBenchClose': ui.millBench = null; return toggleMillBench(true); /* v0.8 */ case 'toolRemove': return removeTool();
-      case 'g54Btn': return setG54(); case 'g54Keep': return keepG54(); case 'g54Corner': { const b = state.blank; $('g54x').value = b.minMachineMm[0]; $('g54y').value = b.minMachineMm[1]; $('g54z').value = b.minMachineMm[2] + b.sizeMm[2]; return renderG54Cmp(); }
+      case 'g54Btn': return setG54(); case 'g54Keep': return keepG54(); case 'g54Other': { ui.g54Other = true; renderG54Cmp(); const f = $('g54x'); f.focus(); if (f.select) f.select(); return; } /* v1.0.1 */ case 'g54Corner': { ui.g54Other = false; const b = state.blank; $('g54x').value = b.minMachineMm[0]; $('g54y').value = b.minMachineMm[1]; $('g54z').value = b.minMachineMm[2] + b.sizeMm[2]; return renderG54Cmp(); }
       case 'actInsert': return insertAction(); case 'actCancel': ui.action = null; return renderActions();
       case 'traceSet': return setTrace(); case 'traceAll': clearTrace(); status(L('Tracé : tous les blocs.', 'Path: all blocks.')); return view.draw(); // v0.7.10
       case 'pvCancel': return pvCancel(); // v0.7.11
@@ -5412,7 +5476,7 @@ function bind() {
         if (w) { status(L('Brut neuf refusé : ', 'Fresh stock refused: ') + tx(w) + (state.spindleState === 'OFF' ? L(' Dégagez d\'abord en Z.', ' Retract in Z first.') : ''), 'err'); return render(); } }
         freshGrid(); segments = []; invalidateSim(); state.programCounter = 0; ui.alarmLine = null; addLog(LL('Brut neuf : matière remise', 'Fresh stock: material restored')); status(L('Brut neuf monté : aperçu, cycle et rapport à refaire.', 'Fresh stock clamped: preview, run and report to do again.')); return render();
       case 'undoBtn': return swapPrev();
-      case 'newBtn': if (busy()) return; keepPrev(); resetAll(); status(L('Nouvelle session : machine non référencée.', 'New session: machine not homed.')); return render();
+      case 'newBtn': if (busy()) return; keepPrev(); resetAll(); if (pw && !legacyFixture) pw.off(); /* v1.0.1 (Philippe RAYMOND, 29/12/2026: « Nouveau ne remet pas la machine à l'arrêt ») */ status(legacyFixture ? L('Nouvelle session : machine non référencée.', 'New session: machine not homed.') : L('Nouvelle session : machine hors tension (étape 1, sectionneur sur 1).', 'New session: machine powered off (step 1, main switch on 1).')); return render();
       case 'exampleBtn': return loadExample();
       case 'openBtn': return $('fileInput').click(); case 'saveBtn': case 'saveBtn2': return save(); case 'pdfBtn': case 'pdfBtn2': return exportPdf();
       case 'languageBtn': lang = lang === 'fr' ? 'en' : 'fr'; store.set('lang', lang); return translate();
@@ -5432,7 +5496,7 @@ function bind() {
       if (req !== stlReq) return status(L('STL « ' + f.name + ' » ignoré : un autre choix (ou « Retirer ») a été fait pendant sa lecture.', 'STL « ' + f.name + ' » ignored: another choice (or « Remove ») was made during its reading.'), 'warn');
       loadStlBuffer(f.name, buf, target); } catch (err) { status(L('STL illisible : ', 'Unreadable STL: ') + err.message, 'err'); } });
   millWheel = window.DCNWheel ? window.DCNWheel.attach($('millWheel'), { axes: ['X', 'Y', 'Z'], lang: () => lang, enabled: () => !busy() && pwReady() && state.homedXYZ && state.machineStatus === 'READY', onMove: jogBy }) : null; // v0.8
-  document.addEventListener('input', (e) => { const id = e.target && e.target.id; if (BLANK_IDS.includes(id) || id === 'viceAbove') syncPending(ui.pendCont != null); if (id === 'g54x' || id === 'g54y' || id === 'g54z') renderG54Cmp(); }); // v0.7.30: G54 typed / active // v0.7.28
+  document.addEventListener('input', (e) => { const id = e.target && e.target.id; if (BLANK_IDS.includes(id) || id === 'viceAbove') syncPending(ui.pendCont != null); if (id === 'g54x' || id === 'g54y' || id === 'g54z') { ui.g54Other = false; renderG54Cmp(); } }); // v0.7.30: G54 typed / active // v0.7.28
   document.addEventListener('change', (e) => {
     if (ui.millBench === 'new' && e.target && e.target.closest && e.target.closest('#slotEditor [data-k]') && e.target.dataset.k !== 'hValue') renderMillBench(); // v0.8: the bench follows the tool being prepared
     const el = e.target;
@@ -5989,12 +6053,12 @@ const T = {
   stock: ['Brut cylindrique (mm)', 'Cylindrical stock (mm)'], sd: ['Diamètre', 'Diameter'], sdi: ['Ø intérieur (0 = plein)', 'Bore Ø (0 = solid)'], sl: ['Longueur', 'Length'], ss: ['Sortie des mors', 'Out of the jaws'],
   stockTxt: ['La face des mors est à Z 95. La partie serrée doit faire au moins 10 mm ; au-delà de 95 mm serrés, le brut passe dans la broche (Ø 52 au plus).', 'The jaw face is at Z 95. At least 10 mm must be clamped; with more than 95 mm clamped, the stock goes into the spindle bore (Ø52 at most).'],
   tail: ['Utiliser la contre-pointe', 'Use the tailstock'], tailTxt: ["Fourreau rentré, la pointe est à 90 mm de la face (le corps est derrière) ; M21 sort le fourreau jusqu'à la face (il faut un trou de centre), M22 le rentre. Version simple : ni flexion de la pièce ni effort de serrage.", 'With the quill in, the point is 90 mm from the face (the body is behind it); M21 moves the quill out to the face (a centre hole is needed), M22 retracts it. Simple version: no part deflection, no clamping force.'],
-  applyStock: ['Appliquer le brut', 'Apply stock'], /* v0.7.30 */ blankRule: ["Les dimensions indiquent où se trouve la matière une fois le brut positionné. Après toute modification du brut ou du serrage, l'origine G54 active ne bouge pas : vérifiez-la (étape 4), ainsi que les dégagements et la profondeur réellement usinée.", 'The dimensions say where the material is once the stock is in place. After any change of the stock or of the clamping, the active G54 origin does not move: check it (step 4), with the clearances and the depth really machined.'], g54Keep: ["Garder l'origine active", 'Keep the active origin'], /* v0.7.31 */ pendRevert: ['Rétablir le brut appliqué', 'Restore the applied stock'], pendStay: ["Rester à l'étape 2", 'Stay at step 2'], stlTitle: ['Pièce cible (STL, facultatif)', 'Target part (STL, optional)'],
+  applyStock: ['Appliquer le brut', 'Apply stock'], /* v0.7.30 */ blankRule: ["Les dimensions indiquent où se trouve la matière une fois le brut positionné. Après toute modification du brut ou du serrage, l'origine G54 active ne bouge pas : vérifiez-la (étape 4), ainsi que les dégagements et la profondeur réellement usinée.", 'The dimensions say where the material is once the stock is in place. After any change of the stock or of the clamping, the active G54 origin does not move: check it (step 4), with the clearances and the depth really machined.'], g54Keep: ['Annuler ce choix', 'Cancel this choice'], /* v1.0.1 */ g54Other: ['Autre cote', 'Other value'], g54Where: ["Où placer l'origine pièce W (Z0) ?", 'Where to put the work origin W (Z0)?'], /* v0.7.31 */ pendRevert: ['Rétablir le brut appliqué', 'Restore the applied stock'], pendStay: ["Rester à l'étape 2", 'Stay at step 2'], stlTitle: ['Pièce cible (STL, facultatif)', 'Target part (STL, optional)'],
   stlTxt: ["La pièce finie exportée de la CAO s'affiche sur la coupe (demi-section, en pointillé vert) et dans la vue 3D, la face droite sur l'origine pièce Z0 : on compare la pièce obtenue à la pièce voulue. Aucune comparaison automatique. Le fichier n'est pas enregistré dans le projet.", 'The finished part exported from CAD is shown on the section (half section, green dashes) and in the 3D view, its right face on the work origin Z0: you compare the part obtained with the part wanted. No automatic comparison. The file is not saved in the project.'],
   stlLoad: ['Charger un STL', 'Load an STL'], stlClear: ['Retirer', 'Remove'], stlAxis: ["Axe de la pièce dans le fichier", 'Part axis in the file'], stlFlip: ['Retourner la pièce', 'Turn the part round'], stlAlign: ['Face droite sur Z0', 'Right face on Z0'], turretHint: ['Cliquez sur un poste pour y préparer un outil.', 'Click a post to prepare a tool there.'],
   offTitle: ['Jauges des outils montés (correcteurs D)', 'Gauges of the tools mounted (D offsets)'],
   offTxt: ["Une jauge relie la pointe de l'outil au point de référence de la tourelle : X (au diamètre) et Z. On la relève au banc de préréglage : « Poser sur le banc », lire les valeurs, puis « Copier dans D.. ». Une jauge fausse donne une pièce fausse.", 'A gauge links the tool tip to the turret reference point: X (on diameter) and Z. It is read on the presetting bench: "Put on the bench", read the values, then "Copy into D..". A wrong gauge gives a wrong part.'],
-  g54Txt: ["L'origine X est toujours sur l'axe de broche. On choisit l'origine Z, le plus souvent sur la face finie de la pièce (à droite). Valeur en Z machine. La cote saisie n'est qu'une proposition tant que vous n'avez pas cliqué sur « Définir G54 » : le programme utilise l'origine active, affichée sous les boutons.", 'The X origin is always on the spindle axis. You choose the Z origin, usually on the finished face of the part (right). Value in machine Z. The typed value is only a proposal until you click "Set G54": the program uses the active origin, shown under the buttons.'],
+  g54Txt: ["L'origine pièce W donne le zéro du programme. Au tour, X0 est toujours sur l'axe de broche ; on choisit où mettre Z0, le plus souvent sur la face finie : la face du brut moins la surépaisseur de dressage (1 mm ici). La cote est en Z machine. Rien ne change tant que vous n'avez pas cliqué sur « Définir G54 » : le programme utilise l'origine active, celle de la ligne d'état.", 'The work origin W gives the zero of the program. On the lathe, X0 is always on the spindle axis; you choose where to put Z0, usually on the finished face: the stock face minus the facing allowance (1 mm here). The value is in machine Z. Nothing changes until you click "Set G54": the program uses the active origin, the one of the status line.'],
   g54Face: ['Face du brut', 'Stock face'], g54Face1: ['Face − 1 mm (surépaisseur de dressage)', 'Face − 1 mm (facing allowance)'], g54Set: ['Définir G54', 'Set G54'],
   edCode: ['Code ISO', 'ISO code'], edTr: ['Traduction', 'Translation'], edHint: ["Tapez votre code, ou insérez une fonction à la fois (chacune dit à quoi elle sert) : la traduction apparaît en face de chaque ligne. Les codes du langage sont dans l'aide-mémoire.", 'Type your code, or insert one function at a time (each says what it is for): the translation appears next to each line. The language codes are in the cheat sheet.'],
   acts: ['Insérer une fonction', 'Insert a function'], cheat: ['Aide-mémoire des codes', 'Code cheat sheet'],
@@ -6179,8 +6243,10 @@ function build() {
       HQ('stlTitle', 'lt-stl') + TB('lt-stl', 'stlTxt') + '<div class="row gap wrap"><button id="lStlBtn" type="button" data-lt="stlLoad"></button><button id="lStlClear" type="button" data-lt="stlClear"></button><span id="lStlInfo" class="small mono"></span></div>' +
       '<div id="lStlOpts" class="row gap wrap" hidden><label><span data-lt="stlAxis"></span><select id="lStlAxis"><option value="z">Z</option><option value="x">X</option><option value="y">Y</option></select></label><label class="chk"><input id="lStlFlip" type="checkbox"> <span data-lt="stlFlip"></span></label><label>ΔZ<input id="lStlDz" type="number" step="0.1"></label><button id="lStlAlign" type="button" class="sm" data-lt="stlAlign"></button></div>') +
     sec(3, '<div id="lTurret" class="slots"></div><div id="lToolEd" class="slotEditor"></div>' + HQ('offTitle', 'lt-g') + TB('lt-g', 'offTxt') + '<div id="lOffs"></div>', 'turretHint') +
-    sec(4, TB('lt-s4', 'g54Txt') + '<div class="row gap wrap"><label>Z<input id="lG54" type="number" step="0.01" value="154"></label>' +
-      '<button id="lG54Face" type="button" data-lt="g54Face"></button><button id="lG54Face1" type="button" data-lt="g54Face1"></button><button id="lG54Set" class="pri" type="button" data-lt="g54Set"></button><button id="lG54Keep" type="button" data-lt="g54Keep" hidden></button><span id="lG54Info" class="small mono"></span></div><div id="lG54Cmp" class="g54cmp small" role="status"></div>', null, 'lt-s4') +
+    sec(4, TB('lt-s4', 'g54Txt') + '<div class="g54pick row gap wrap" role="group" aria-labelledby="lG54Where"><span id="lG54Where" class="g54lab" data-lt="g54Where"></span>' + // v1.0.1: the choice shows
+      '<button id="lG54Face" class="choice" type="button" data-lt="g54Face" aria-pressed="false"></button><button id="lG54Face1" class="choice" type="button" data-lt="g54Face1" aria-pressed="false"></button><button id="lG54Other" class="choice" type="button" data-lt="g54Other" aria-pressed="false"></button></div>' +
+      '<div class="row gap wrap g54row"><label>Z<input id="lG54" type="number" step="0.01" value="154"></label><button id="lG54Set" class="pri" type="button" data-lt="g54Set"></button><button id="lG54Keep" type="button" data-lt="g54Keep" hidden></button></div>' +
+      '<div id="lG54Cmp" class="g54cmp small" role="status"></div><div id="lG54Pic" class="g54pic"></div>', null, 'lt-s4') +
     sec(5, TB('lt-s5', 'edHint') + '<div class="progwrap"><div class="editor"><div class="edhead small muted"><span data-lt="edCode"></span><span data-lt="edTr"></span></div><div class="edbody"><div class="gutter mono" id="lGutter" aria-hidden="true"></div>' +
       '<textarea id="lProg" class="mono" spellcheck="false" aria-label="ISO" wrap="off"></textarea><div class="trcol" id="lTr"></div></div></div>' +
       '<div class="actions"><h3 data-lt="acts"></h3><div id="lActs" class="actionList"></div><div id="lActForm" class="actionForm" hidden></div><details class="cheat"><summary data-lt="cheat"></summary><div id="lCheat"></div></details></div></div>', null, 'lt-s5') +
@@ -6275,7 +6341,7 @@ function render() {
   if (s === 2) { renderMaterials(); renderCut(); renderStl(); }
   if (s === 3) { renderTurret(); renderToolEd(); renderOffsets(); }
   if (s === 1 && lWheel) lWheel.refresh(); // v0.8
-  if (s === 4) { $('lG54Info').textContent = state.g54Defined ? L('G54 actif : Z = ', 'Active G54: Z = ') + f3(state.g54Z) : L('G54 non défini', 'G54 not set'); renderG54Cmp(); }
+  if (s === 4) renderG54Cmp(); // v1.0.1: the status line (with lG54Info) is drawn by renderG54Cmp
   if (s === 5) renderEditor();
   if (s === 6) renderPreviewOut();
   if (s === 7) renderRun();
@@ -6353,21 +6419,53 @@ function pendChoice(how) {
   if (how === 'stay') { $('lsD').focus(); return; }
   if (cont) cont();
 }
-// v0.7.30 (audit V0.7.29): the Z typed in step 4 is a proposal until « Définir G54 »; the program uses the active origin. Both are shown
-// side by side when they differ, with where the stock face and the jaw face are in each frame. Nothing moves the origin by itself;
-// « Garder l'origine active » puts the active value back in the field when the difference is intended.
+// v0.7.30 (audit V0.7.29): the Z typed in step 4 is a proposal until « Définir G54 »; the program uses the active origin. Nothing moves
+// the origin by itself. v1.0.1 (Philippe RAYMOND, 29/12/2026, on the v1.0.0 online: « la définition de l'origine pièce est pas claire
+// (surtout au tour) : y'a des messages d'erreur, ce n'est pas clair dans le menu, bouton à choisir qui change pas ») : the choice
+// buttons show the choice (aria-pressed), one status line (not set / ✓ active / choice not applied yet), no orange text before any
+// action, a schema that places W on the part, « Annuler ce choix » instead of « Garder l'origine active ».
 const zs = (v) => { const r = Math.round(v * 1000) / 1000; return (r > 0 ? '+' : '') + String(r === 0 ? 0 : r); };
+const g54Val = () => ($('lG54').value.trim() === '' ? NaN : num($('lG54').value));
+function g54Pick() { // which choice the field holds
+  const t = g54Val(), z1 = state.stock.z1; if (ui.g54Other || !Number.isFinite(t)) return 'other';
+  return Math.abs(t - z1) < 5e-4 ? 'face' : Math.abs(t - (z1 - 1)) < 5e-4 ? 'face1' : 'other';
+}
+function g54Where(g) { // where W is, in words, from the stock face
+  const d = Math.round((g - state.stock.z1) * 1000) / 1000, n = (v) => nf(Math.abs(v), 3).replace(/[,.]?0+$/, '');
+  if (d === 0) return L('sur la face du brut', 'on the stock face');
+  if (d === -1) return L('sur la face finie, 1 mm en retrait de la face du brut', 'on the finished face, 1 mm behind the stock face');
+  return d < 0 ? L(n(d) + ' mm en retrait de la face du brut (dans la matière)', n(d) + ' mm behind the stock face (in the material)') : L(n(d) + ' mm devant la face du brut (hors de la matière)', n(d) + ' mm in front of the stock face (outside the material)');
+}
+function g54PicSvg(act, t) { // lathe seen from above, not to scale: chuck, stock, stock face, finished face, W active (solid), choice (dashed)
+  const z1 = state.stock.z1, fx = 300, ay = 64, map = (g) => fx + Math.max(-10, Math.min(8, g - z1)) * 14, X = (v) => v.toFixed(1);
+  const W = (x, cls, lab, right) => { const r = 7; return '<g class="' + cls + '"><circle cx="' + X(x) + '" cy="' + ay + '" r="' + r + '"/><path d="M' + X(x) + ',' + (ay - r) + ' A' + r + ',' + r + ' 0 0,1 ' + X(x + r) + ',' + ay + ' L' + X(x) + ',' + ay + ' Z M' + X(x) + ',' + (ay + r) + ' A' + r + ',' + r + ' 0 0,1 ' + X(x - r) + ',' + ay + ' L' + X(x) + ',' + ay + ' Z"/>' +
+    '<text x="' + X(right ? x + 6 : x - 6) + '" y="' + (ay + 24) + '" text-anchor="' + (right ? 'start' : 'end') + '">' + esc(lab) + '</text></g>'; };
+  const ff = map(z1 - 1);
+  let g = '<svg viewBox="0 0 440 124" role="img" aria-label="' + esc(L('Schéma : mandrin, brut, face du brut, face finie et origine W sur l\'axe de broche', 'Diagram: chuck, stock, stock face, finished face and origin W on the spindle axis')) + '">';
+  g += '<text class="lab" x="8" y="12">' + esc(L('mandrin', 'chuck')) + '</text><rect class="chk" x="8" y="20" width="46" height="88" rx="4"/><rect class="jaw" x="54" y="32" width="20" height="14"/><rect class="jaw" x="54" y="82" width="20" height="14"/>';
+  g += '<rect class="stk" x="54" y="42" width="' + (fx - 54) + '" height="44"/>';
+  g += '<line class="ff" x1="' + X(ff) + '" y1="42" x2="' + X(ff) + '" y2="96"/><text class="lab" x="' + X(ff - 4) + '" y="108" text-anchor="end">' + esc(L('face finie (− 1 mm)', 'finished face (− 1 mm)')) + '</text>';
+  g += '<line class="tick" x1="' + fx + '" y1="18" x2="' + fx + '" y2="42"/><text class="lab" x="' + (fx + 4) + '" y="16">' + esc(L('face du brut', 'stock face')) + '</text>';
+  g += '<line class="ax" x1="4" y1="' + ay + '" x2="436" y2="' + ay + '"/><text class="lab" x="436" y="' + (ay - 6) + '" text-anchor="end">' + esc(L('axe de broche = X0', 'spindle axis = X0')) + '</text>';
+  const showPick = Number.isFinite(t) && (act == null || Math.abs(t - act) > 5e-4);
+  if (act != null) { const x = map(act); g += '<g class="axw"><line x1="' + X(x) + '" y1="' + ay + '" x2="' + X(x) + '" y2="' + (ay - 26) + '"/><text x="' + X(x - 4) + '" y="' + (ay - 18) + '" text-anchor="end">X+</text><line x1="' + X(x) + '" y1="' + ay + '" x2="' + X(x + 40) + '" y2="' + ay + '"/><text x="' + X(x + 42) + '" y="' + (ay + 14) + '">Z+</text></g>' + W(x, 'wAct', 'W', false); }
+  if (showPick) g += W(map(t), 'wPick', L('choix', 'choice'), act == null || t > act);
+  return g + '<text class="note" x="436" y="120" text-anchor="end">' + esc(L('schéma, pas à l\'échelle', 'diagram, not to scale')) + '</text></svg>';
+}
 function renderG54Cmp() {
   const el = $('lG54Cmp'); if (!el) return;
-  const t = $('lG54').value.trim() === '' ? NaN : num($('lG54').value), act = state.g54Defined ? state.g54Z : null, differs = act == null || !Number.isFinite(t) || Math.abs(t - act) > 0.0005;
-  const at = (g, w) => { const a = zs(state.stock.z1 - g), b = zs(M.jawFace - g); return L(('la face brute ' + (w ? 'serait' : 'est') + ' à Z' + a + ' et la face des mors à Z' + b).replace(/\./g, ','), 'the stock face ' + (w ? 'would be' : 'is') + ' at Z' + a + ' and the jaw face at Z' + b); };
-  let h = act != null ? '<p>' + esc(L('Origine active (utilisée par le programme) : G54 Z = ', 'Active origin (used by the program): G54 Z = ') + f3(act) + L(' ; dans ce repère, ', '; in this frame, ') + at(act) + '.') + '</p>'
-    : '<p class="warnc">' + esc(L('Aucune origine active (G54 non défini).', 'No active origin (G54 not set).')) + '</p>';
-  if (differs) h += '<p class="warnc">' + esc(L('Cote saisie : ', 'Typed value: ') + (Number.isFinite(t) ? 'Z = ' + f3(t) : L('vide', 'empty')) + L(', non appliquée', ', not applied') + (Number.isFinite(t) ? L(' ; avec elle, ', '; with it, ') + at(t, true) : '') +
-    L('. « Définir G54 » l\'applique', '. "Set G54" applies it') + (act != null ? L(' ; « Garder l\'origine active » remet le champ à ' + f3(act) + ' si l\'écart est voulu.', '; "Keep the active origin" puts ' + f3(act) + ' back in the field if the difference is intended.') : '.')) + '</p>';
+  const t = g54Val(), act = state.g54Defined ? state.g54Z : null, differs = act == null || !Number.isFinite(t) || Math.abs(t - act) > 0.0005, pick = g54Pick();
+  [['lG54Face', 'face'], ['lG54Face1', 'face1'], ['lG54Other', 'other']].forEach(([id, k]) => { const b = $(id); if (b) b.setAttribute('aria-pressed', String(pick === k)); });
+  const at = (g) => { const a = zs(state.stock.z1 - g), b = zs(M.jawFace - g); return L(('la face brute est à Z' + a + ' et la face des mors à Z' + b).replace(/\./g, ','), 'the stock face is at Z' + a + ' and the jaw face at Z' + b); };
+  const tTxt = Number.isFinite(t) ? 'Z = ' + f3(t) + L(', W ', ', W ') + g54Where(t) : L('cote vide', 'empty value');
+  let h;
+  if (act == null) h = '<p class="g54st none"><b id="lG54Info">' + esc(L('G54 non défini', 'G54 not set')) + '</b> · ' + esc(L('Votre choix : ', 'Your choice: ') + tTxt + '. ' + L('Cliquez sur « Définir G54 » pour l\'appliquer.', 'Click "Set G54" to apply it.')) + '</p>';
+  else h = '<p class="g54st ok"><b id="lG54Info">' + esc('✓ ' + L('G54 actif : Z = ', 'Active G54: Z = ') + f3(act)) + '</b> · ' + esc(L('W est sur l\'axe de broche (X0), ', 'W is on the spindle axis (X0), ') + g54Where(act) + '. ' + L('Dans ce repère, ', 'In this frame, ') + at(act) + '.') + '</p>' +
+    (differs ? '<p class="warnc"><b>' + esc(L('Pas encore appliqué', 'Not applied yet')) + '</b> · ' + esc(L('Votre choix : ', 'Your choice: ') + tTxt + '. ' + L('Le programme utilise toujours Z = ', 'The program still uses Z = ') + f3(act) + L('. « Définir G54 » l\'applique ; « Annuler ce choix » revient à l\'origine active.', '. "Set G54" applies it; "Cancel this choice" goes back to the active origin.')) + '</p>' : '');
   el.innerHTML = h; $('lG54Keep').hidden = !(act != null && differs);
+  const pic = $('lG54Pic'); if (pic) pic.innerHTML = g54PicSvg(act, t);
 }
-function keepG54() { if (!state.g54Defined) return; $('lG54').value = state.g54Z; status(L('Origine active gardée : G54 Z = ', 'Active origin kept: G54 Z = ') + f3(state.g54Z) + '.'); renderG54Cmp(); }
+function keepG54() { if (!state.g54Defined) return; ui.g54Other = false; $('lG54').value = state.g54Z; status(L('Choix annulé : origine active G54 Z = ', 'Choice cancelled: active origin G54 Z = ') + f3(state.g54Z) + '.'); renderG54Cmp(); }
 // Step 3: turret
 function toolSvg(q, w = 56, h = 48) {
   const sh = Lt.toolShape(q); if (!sh) return '';
@@ -6460,7 +6558,7 @@ function renderBench() {
     copied: same3(o.x, q.gauge[0]) && same3(o.z, q.gauge[1]) && same3(o.r || 0, q.noseR || 0), shape: Lt.toolShape(q), gauge: q.gauge, noseR: q.noseR || 0 });
 }
 function toggleBench(closed) { // opening or closing the bench redraws the bench only
-  const key = toolAt(state, ui.post) ? ui.post : 'new'; ui.benchPost = closed ? null : ui.benchPost === key ? null : key;
+  const key = toolAt(state, ui.post) ? ui.post : 'new'; ui.benchPost = closed ? null : ui.benchPost === key ? null : key; if (window.DCNBench.release) window.DCNBench.release();
   const b = $('lBenchOpen'); if (b) { b.setAttribute('aria-pressed', String(ui.benchPost === key)); b.classList.toggle('pri', ui.benchPost === key && key !== 'new'); }
   renderBench(); const bb = $('lBench'); if (ui.benchPost != null && bb && bb.scrollIntoView) bb.scrollIntoView({ block: 'nearest' });
 }
@@ -6469,7 +6567,7 @@ function gaugeGap(q, x, z) { const dx = x - q.gauge[0], dz = z - q.gauge[1], n3 
   return LL('D' + pad2(q.offsetId) + ' ne correspond pas aux jauges lues au banc (X ' + n3(q.gauge[0], ',') + ', Z ' + n3(q.gauge[1], ',') + ') : la pointe sera décalée' + (Math.abs(dx) >= 5e-4 ? ' de ' + nf(dx, 3) + ' mm au Ø en X' : '') + (Math.abs(dx) >= 5e-4 && Math.abs(dz) >= 5e-4 ? ' et' : '') + (Math.abs(dz) >= 5e-4 ? ' de ' + nf(dz, 3) + ' mm en Z' : '') + '.',
     'D' + pad2(q.offsetId) + ' does not match the gauges read on the bench (X ' + n3(q.gauge[0], '.') + ', Z ' + n3(q.gauge[1], '.') + '): the tip will be offset' + (Math.abs(dx) >= 5e-4 ? ' by ' + nf(dx, 3) + ' mm on Ø in X' : '') + (Math.abs(dx) >= 5e-4 && Math.abs(dz) >= 5e-4 ? ' and' : '') + (Math.abs(dz) >= 5e-4 ? ' by ' + nf(dz, 3) + ' mm in Z' : '') + '.'); }
 function benchCopy() {
-  const b = benchTarget(); if (!b) return; const q = b.q;
+  const b = benchTarget(); if (!b) return; const q = b.q; if (window.DCNBench.hold) window.DCNBench.hold(); // v1.0.1: no replay
   if (!b.mounted) { $('lfGx').value = q.gauge[0]; $('lfGz').value = q.gauge[1]; renderBench();
     return status(L('Jauges lues au banc (X ' + nf(q.gauge[0], 3) + ', Z ' + nf(q.gauge[1], 3) + ', rε ' + nf(q.noseR || 0, 1) + ') copiées dans les valeurs de D', 'Gauges read on the bench (X ' + nf(q.gauge[0], 3) + ', Z ' + nf(q.gauge[1], 3) + ', rε ' + nf(q.noseR || 0, 1) + ') copied into the values of D') + (q.offsetId >= 1 ? pad2(q.offsetId) : '..') + L('. Montez l\'outil pour les ranger dans le correcteur.', '. Mount the tool to store them in the offset.')); }
   if (setupLocked()) return;
@@ -6603,7 +6701,7 @@ const g54InRange = (v) => Number.isFinite(v) && v >= 0 && v <= 600; // v0.5.6 (P
 function setG54() {
   if (setupLocked()) return; const v = $('lG54').value.trim() === '' ? NaN : num($('lG54').value);
   if (!g54InRange(v)) return status(L('G54 Z invalide (valeur en Z machine attendue).', 'Invalid G54 Z (machine Z value expected).'), 'err');
-  state.g54Z = v; state.g54Defined = true; invalidateSim(); addLog(LL('G54 Z = ' + v, 'G54 Z = ' + v)); status(L('Origine pièce définie : Z machine ', 'Work origin set: machine Z ') + f3(v) + '.'); render();
+  state.g54Z = v; state.g54Defined = true; ui.g54Other = false; invalidateSim(); addLog(LL('G54 Z = ' + v, 'G54 Z = ' + v)); status(L('Origine pièce définie : Z machine ', 'Work origin set: machine Z ') + f3(v) + '.'); render();
 }
 function ack() { if (state.machineStatus !== 'ALARM') return; state = { ...state, machineStatus: state.homed ? 'READY' : 'UNHOMED', alarm: null }; addLog(LL('Alarme acquittée', 'Alarm acknowledged')); status(L('Alarme acquittée. Corrigez la cause avant de relancer.', 'Alarm acknowledged. Fix the cause before restarting.')); render(); }
 
@@ -6983,7 +7081,7 @@ function load(d) {
   pendingStl = extra.stl;
   syncInputs(); renderLog(); status(L('Projet du tour ouvert : programme et préparation restaurés. Brut neuf (la matière n\'est pas enregistrée), POM à refaire (étape 1), cycle et rapport à refaire.', 'Lathe project opened: program and set-up restored. Fresh stock (the material is not saved), home the machine again (step 1), cycle and report to do again.') + (pendingStl ? ' ' + S.stlRefText(pendingStl) : '')); render();
 }
-function syncInputs() { fillStockForm(); $('lG54').value = state.g54Defined ? state.g54Z : Math.round((state.stock.z1 - 1) * 1000) / 1000; } // v0.5.5 (W17): the G54 field follows the state
+function syncInputs() { fillStockForm(); ui.g54Other = false; $('lG54').value = state.g54Defined ? state.g54Z : Math.round((state.stock.z1 - 1) * 1000) / 1000; } // v0.5.5 (W17): the G54 field follows the state
 // v0.5.3: the previous session is kept when New, Example or opening a file replaces it (see the milling side).
 let prevSession = null, pendingStl = null; // pendingStl: reference of the target part of an opened project (v0.5.4)
 function snap() { return { pendingStl, program: $('lProg').value, state: { ...Lt.copy({ ...state, stock: null }), stock: Lt.cloneStock(state.stock) }, stockStart, ui: JSON.parse(JSON.stringify(ui)), log: log.slice(), segments: segments.slice(), cycleSec, name: document.getElementById('projectName').value, stl }; }
@@ -7046,7 +7144,8 @@ function bind() {
       case 'lPwrMain': return pwAct('main'); case 'lPwrRel': return pwAct('rel'); case 'lPwrAck': return pwAct('ack'); case 'lPwrHyd': return pwAct('hyd'); // v0.8.1
       case 'lHome': return home(); case 'lMdiBtn': return mdi(); case 'lsApply': return applyStock(); case 'lsPendApply': return pendChoice('apply'); case 'lsPendRevert': return pendChoice('revert'); case 'lsPendStay': return pendChoice('stay'); /* v0.7.31 */ case 'lMount': return mountTool(); case 'lRemove': return removeTool(); case 'lDSave': return storeD(); case 'lBenchOpen': return toggleBench(); // v0.8.1
       case 'lBenchCopy': return benchCopy(); case 'lBenchReplay': return window.DCNBench.replay($('lBench')); case 'lBenchClose': return toggleBench(true); // v0.8
-      case 'lG54Face': $('lG54').value = state.stock.z1; return renderG54Cmp(); case 'lG54Face1': $('lG54').value = state.stock.z1 - 1; return renderG54Cmp(); case 'lG54Set': return setG54(); case 'lG54Keep': return keepG54();
+      case 'lG54Face': ui.g54Other = false; $('lG54').value = state.stock.z1; return renderG54Cmp(); case 'lG54Face1': ui.g54Other = false; $('lG54').value = state.stock.z1 - 1; return renderG54Cmp();
+      case 'lG54Other': { ui.g54Other = true; renderG54Cmp(); const f = $('lG54'); f.focus(); if (f.select) f.select(); return; } /* v1.0.1 */ case 'lG54Set': return setG54(); case 'lG54Keep': return keepG54();
       case 'lActIns': return insertAction(); case 'lActCancel': ui.action = null; return renderActions();
       case 'lPvCancel': return lpvCancel(); // v0.7.12
       case 'lPv': return runPreview(); case 'lPvClear': if (pvJob) return lpvCancel(); preview = null; previewInfo = null; ui.previewOk = false; return render(); // v0.5.3: no tick without a preview
@@ -7073,7 +7172,7 @@ function bind() {
     if (stl && el.id === 'lStlDz') { const v = num(el.value); if (Number.isFinite(v)) { stl.dz = v; view.draw(); } else status(L('Décalage invalide.', 'Invalid shift.'), 'err'); return; }
   });
   $('lMdi').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); mdi(); } });
-  $('lG54').addEventListener('input', renderG54Cmp); // v0.7.30
+  $('lG54').addEventListener('input', () => { ui.g54Other = false; renderG54Cmp(); }); // v0.7.30; v1.0.1: the buttons follow the value typed
   lWheel = window.DCNWheel ? window.DCNWheel.attach($('lWheel'), { axes: ['X', 'Z'], diam: true, lang: () => L('fr', 'en'), enabled: () => !busy() && pwReady() && state.homed && state.machineStatus === 'READY', onMove: jogBy }) : null; // v0.8
   for (const id of LS_IDS) $(id).addEventListener('input', () => syncPending(ui.pendCont != null)); $('lsTail').addEventListener('change', () => syncPending(ui.pendCont != null)); // v0.7.31
   const p = $('lProg'); p.addEventListener('input', programChanged);
@@ -7091,7 +7190,7 @@ window.DCNLatheUI = { spinStop: () => (ui.spinStop && ui.spinStop.gen === S.sess
   codeTitle: (c) => (ALARM[c] || WARN[c] ? tx(ALARM[c] || WARN[c]) : ''), // v0.6: titles of the alarm sheets of Expert CN
   activate, render: () => { if (inited) { texts(); renderLog(); const ta = $('lProg'); if (ta && isStock(ta.value)) ta.value = stockLang(ta.value); render(); } }, draw: () => view && view.draw(),
   hasPrev: () => !!prevSession, cycleBusy, check, refresh: () => { if (inited) render(); },
-  header(what) { if (what === 'estop') return pw && pw.estop(); /* v0.8.1 */ if (what === 'prev') return swapPrev(); if (what === 'new') { if (busy()) return; keepPrev(); reset(); status(L('Nouvelle session du tour : machine non référencée.', 'New lathe session: machine not homed.')); return render(); } if (what === 'example') return loadExample(); if (what === 'save') return save(); if (what === 'pdf') return exportPdf(); },
+  header(what) { if (what === 'estop') return pw && pw.estop(); /* v0.8.1 */ if (what === 'prev') return swapPrev(); if (what === 'new') { if (busy()) return; keepPrev(); reset(); if (pw && !legacyFixture) pw.off(); /* v1.0.1 */ status(legacyFixture ? L('Nouvelle session du tour : machine non référencée.', 'New lathe session: machine not homed.') : L('Nouvelle session du tour : machine hors tension (étape 1, sectionneur sur 1).', 'New lathe session: machine powered off (step 1, main switch on 1).')); return render(); } if (what === 'example') return loadExample(); if (what === 'save') return save(); if (what === 'pdf') return exportPdf(); },
   load(d) { if (!inited) activate(); load(d); },
   exercise: (prog, name) => { if (!inited) activate(); return loadExercise(prog, name); },
   exoData: () => ({ machine: 'lathe', stock: state.stock, g54Z: state.g54Defined ? state.g54Z : null, ranToEnd: !!ui.ranToEnd, alarms: ui.cycleAlarms ? ui.cycleAlarms.length : null, tried: !!(ui.ranToEnd || (ui.cycleAlarms && ui.cycleAlarms.length)), program: progLines().join('\n'), stl: stl && stl.mer ? { mer: stl.mer, dz: stl.dz, sg: stl.flip ? -1 : 1 } : null }), // v0.7: data for the exercises (stl: the target part, option C; v0.7.25: metrology workshop removed)
@@ -7335,7 +7434,7 @@ sh('G43', 'mill', 5, 'g43 g49 jauge longueur h compensation length offset', ['G4
   [`G43 H01 applique la longueur du registre H01 : la cote Z programmée devient celle de la pointe. G49 l'annule. Règles du simulateur : G49 est exigé avant M06, G43 s'écrit dans un bloc sans déplacement (E102), et le numéro H doit être celui de l'outil en broche (E107).`, `G43 H01 applies the length of register H01: the programmed Z becomes the tip's. G49 cancels it. Rules of the simulator: G49 is required before M06, G43 is written in a block without a move (E102), and the H number must be that of the tool in the spindle (E107).`],
   [`Sur une vraie commande, le numéro H n'est en général pas contrôlé : un H d'un autre outil n'arrête rien, c'est une cause classique de collision. On écrit souvent G43 H01 Z50 dans le même bloc, pour approcher avec la jauge.`, `On a real control the H number is usually not checked: an H of another tool stops nothing, it is a classic cause of collision. G43 H01 Z50 is often written in one block, to approach with the offset.`], [`Oublier G43 : la pointe est L mm plus bas que prévu, souvent dans la matière.`, `Forgetting G43: the tip is L mm lower than expected, often in the material.`]);
 sh('G54', 'both', 5, 'g54 repere origine piece work offset', ['G54 : repère pièce', 'G54: work offset'],
-  [`G54 active l'origine pièce réglée à l'étape 4. Les cotes du programme sont mesurées depuis elle. À l'étape 4, la valeur saisie n'est qu'une proposition tant que « Définir G54 » n'a pas été cliqué : le programme utilise l'origine active, affichée sous les boutons avec la position du brut dans ce repère. Changer le brut ou le serrage ne déplace pas l'origine active : vérifiez-la, ainsi que les dégagements et la profondeur réellement usinée.`, `G54 activates the work origin set in step 4. Program coordinates are measured from it. In step 4, the typed value is only a proposal until "Set G54" is clicked: the program uses the active origin, shown under the buttons with where the stock is in that frame. Changing the stock or the clamping does not move the active origin: check it, with the clearances and the depth really machined.`]);
+  [`G54 active l'origine pièce réglée à l'étape 4. Les cotes du programme sont mesurées depuis elle. À l'étape 4, la valeur saisie n'est qu'une proposition tant que « Définir G54 » n'a pas été cliqué : le programme utilise l'origine active, celle de la ligne « ✓ G54 actif », avec la position du brut dans ce repère et un schéma qui place W. Changer le brut ou le serrage ne déplace pas l'origine active : vérifiez-la, ainsi que les dégagements et la profondeur réellement usinée.`, `G54 activates the work origin set in step 4. Program coordinates are measured from it. In step 4, the typed value is only a proposal until "Set G54" is clicked: the program uses the active origin, the one of the line "✓ Active G54", with where the stock is in that frame and a diagram that places W. Changing the stock or the clamping does not move the active origin: check it, with the clearances and the depth really machined.`]);
 sh('G80', 'mill', 5, 'g80 annuler cycle cancel', ['G80 : annuler le cycle', 'G80: cancel the cycle'],
   [`G80 arrête le cycle de perçage en cours. Sans lui, chaque bloc avec X ou Y perce un nouveau trou. Il est exigé avant un changement d'outil (E108). Un G00 à G03 annule aussi le cycle.`, `G80 stops the current drilling cycle. Without it, each block with X or Y drills a new hole. It is required before a tool change (E108). A G00 to G03 also cancels the cycle.`]);
 sh('G81', 'mill', 5, 'g81 cycle percage simple drilling cycle', ['G81 : cycle de perçage simple', 'G81: simple drilling cycle'],
