@@ -2,6 +2,17 @@
 
 **6 November 2026 · all tools:** the same credits in every About bubble: idea and specification Philippe RAYMOND, code Claude (Anthropic), PDF export jsPDF 2.5.1 (MIT licence). Same version numbers.
 
+## DCN Universel
+
+### v1.0.0 beta (December 2026)
+- First public version: a teaching CNC simulator with a 3-axis milling centre (MCV-300) and a 2-axis lathe with a rear turret (TCN-250), in one offline page, in French and English.
+- The same eight steps on both machines: operator panel (main switch, emergency stop, reset, hydraulics) and homing; stock and material, in the vice or the chuck; tools preset on an animated presetter; work offset G54; ISO program written with an insertion help; preview; cycle; report.
+- Material removal on both machines, 3D views with the machine and work origins, target part from an STL file, handwheels for jogging, drilling cycles G81 to G83 on the mill.
+- Alarms and warnings that say what to do; starting cutting data, each with its source.
+- Expert CN: 131 help sheets, diagrams, a guide, a step-by-step demo, three guided exercises and six exercises that record measurements without automatic marking.
+- PDF report (3D view of the part, tools, program) and export of the program as a commented .nc file.
+- Audited many times before publication. A teaching simulation: it never validates a program for a real machine.
+
 ## Grafcet to ST
 
 ### v1.0.2 (December 2026)

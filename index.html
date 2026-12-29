@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Phil's Toolbox · Industrial Sciences</title>
-<meta name="description" content="Free teaching tools for industrial sciences (automation, systems, simulation) by Philippe RAYMOND.">
+<meta name="description" content="Free teaching tools for industrial sciences (automation, systems, machining, cybersecurity, simulation) by Philippe RAYMOND.">
 <meta name="google-site-verification" content="QtpYcxZlPxEJCst63uz8Rviynq6o5jpDl0eMzIYBIqs">
 
 <style>
@@ -37,15 +37,16 @@ a.tool:hover,a.tool:focus-visible{border-color:var(--accent);box-shadow:0 2px 10
 .note{font-size:14px;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
 footer a{color:inherit}
+footer .sign{margin:0 0 10px;font:italic 15px/1.5 var(--sans);color:var(--ink)}
 @media print{body{background:#fff}.tool,.share{break-inside:avoid}}
 </style>
 </head>
 <body>
 <main>
 <header><h1>Phil's Toolbox</h1><span class="sub">Industrial Sciences</span></header>
-<p class="lead">Free teaching tools for industrial sciences: automation, systems, simulation. Most of them run in your browser, with nothing to install, on a computer, a tablet or a phone; a few desktop tools run with Python on your computer.</p>
+<p class="lead">Free teaching tools for industrial sciences: automation, systems, machining, cybersecurity, simulation. Most of them run in your browser, with nothing to install, on a computer, a tablet or a phone; a few desktop tools run with Python on your computer.</p>
 
-<h2>Tools</h2>
+<h2>Automation · PLC</h2>
 <div class="tools">
  <a class="tool" href="Flowchart_to_ST.html" target="_blank" rel="noopener">
   <h3>Flowchart to ST<span>v1.2</span><span class="tag" title="PLC programming tool">PLC</span></h3>
@@ -57,6 +58,10 @@ footer a{color:inherit}
   <p>Draw one or several grafcets (IEC 60848) with forcing orders and macro-steps, check them, simulate them scan by scan like a PLC, and get the Structured Text with the cf / X method. Drawing needs a computer; on a phone you can read and simulate.</p>
   <span class="go">Open the tool →</span>
  </a>
+</div>
+
+<h2>Systems · mechatronics</h2>
+<div class="tools">
  <a class="tool" href="SysML_Starter.html" target="_blank" rel="noopener">
   <h3>SysML Starter<span>v0.7.1 beta</span></h3>
   <p>Describe a machine by answering simple questions: the six SysML diagrams (requirements, blocks, internal blocks, use cases, states, sequence) build themselves, with explanations, checks, step-by-step examples and an A3 PDF. French / English, for a computer or a tablet.</p>
@@ -67,11 +72,6 @@ footer a{color:inherit}
   <p>Draw pneumatic or hydraulic circuits with ISO 1219 symbols and watch them run: pressures in colour, flows, cylinders under load, sequences with limit valves and time delays, displacement-step diagram and pressure curves, oil heating. 27 examples, PDF export. Simplified physics, made for learning.</p>
   <span class="go">Open the tool →</span>
  </a>
- <a class="tool" href="Cyber_Workshop.html" target="_blank" rel="noopener">
-  <h3>Cyber Workshop<span>v1.0.1 beta</span></h3>
-  <p>Industrial cybersecurity, hands-on: hunt the flaws of a workshop (standalone machine, plant network, remote maintenance through the plant or by 4G modem), play attack scenarios against your measures, replay eight real cases (Stuxnet, TRITON, Ukraine 2015…), run an incident drill and learn the cybersecurity side of the Machinery Regulation (EU) 2023/1230. French / English, works offline.</p>
-  <span class="go">Open the tool →</span>
- </a>
  <a class="tool" href="Robot_Architect.html" target="_blank" rel="noopener">
   <h3>Robot Architect<span>v1.1.2 beta</span></h3>
   <p>Explore and compare robot architectures (6-axis arm, SCARA, gantry, CoreXY): kinematic diagram (Diagram) or 3D view of a plausible robot (Factory, needs WebGL), workspace, joint or X Y Z jogging, singularities. Teach points, program PTP, LIN and CIRC moves with passes near the points, compute the cycle, watch the curves and export a PDF report. Four worked examples. English / French.</p>
@@ -79,9 +79,23 @@ footer a{color:inherit}
  </a>
 </div>
 
-<h2>Desktop tools · download</h2>
-<p class="note" style="margin:-4px 0 12px">These tools run on your computer with Python (Windows, Linux or macOS), with no administrator rights.</p>
+<h2>Machining · CNC</h2>
 <div class="tools">
+ <a class="tool" href="DCN_Universel.html" target="_blank" rel="noopener">
+  <h3>DCN Universel<span>v1.0.0 beta</span></h3>
+  <p>Learn CNC on a 3-axis milling centre and a 2-axis lathe, in one page: switch the machine on and home it at the operator panel, set the stock in the vice or the chuck, preset the tools on an animated presetter, set G54, write ISO code, preview and run the cycle with material removal in 3D, and export a PDF report. Expert CN gives 131 help sheets, a step-by-step demo and guided exercises. French / English, works offline, for a computer or a tablet. A teaching simulation: it never validates a program for a real machine.</p>
+  <span class="go">Open the tool →</span>
+ </a>
+</div>
+
+<h2>Networks · cybersecurity</h2>
+<p class="note" style="margin:-4px 0 12px">IpyScanner runs on your computer with Python (Windows, Linux or macOS), with no administrator rights; download it from its page.</p>
+<div class="tools">
+ <a class="tool" href="Cyber_Workshop.html" target="_blank" rel="noopener">
+  <h3>Cyber Workshop<span>v1.0.1 beta</span></h3>
+  <p>Industrial cybersecurity, hands-on: hunt the flaws of a workshop (standalone machine, plant network, remote maintenance through the plant or by 4G modem), play attack scenarios against your measures, replay eight real cases (Stuxnet, TRITON, Ukraine 2015…), run an incident drill and learn the cybersecurity side of the Machinery Regulation (EU) 2023/1230. French / English, works offline.</p>
+  <span class="go">Open the tool →</span>
+ </a>
  <a class="tool" href="Download.html#ipyscanner">
   <h3>IpyScanner<span>v1.8.4 beta</span><span class="tag">Python</span></h3>
   <p>A local network scanner for workshops and labs: find the devices on your network, recognise PLCs and other industrial devices, draw a map, keep an inventory with your notes and export a PDF report. English / French.</p>
@@ -117,7 +131,7 @@ footer a{color:inherit}
 
 <p class="note">These tools are for learning and preparing. Tools marked PLC: always validate your program in your PLC software (CODESYS…).</p>
 
-<footer>© 2026 Philippe RAYMOND · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: free to use and share, with attribution, not for commercial use, without modification.</footer>
+<footer><p class="sign">Knowledge is worth sharing.<br><span lang="fr">Le savoir mérite d'être partagé.</span></p>© 2026 Philippe RAYMOND · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: free to use and share, with attribution, not for commercial use, without modification.</footer>
 </main>
 </body>
 </html>
