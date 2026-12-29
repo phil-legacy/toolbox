@@ -2,6 +2,15 @@
 
 **6 November 2026 · all tools:** the same credits in every About bubble: idea and specification Philippe RAYMOND, code Claude (Anthropic), PDF export jsPDF 2.5.1 (MIT licence). Same version numbers.
 
+## STI2D 2I2D · Révisions
+
+### v1.0.0 beta (December 2026)
+- First public version: a free revision book in French for terminale STI2D (2I2D), in one HTML page with no external resource.
+- 21 sheets covering the 2019 programme, in an order that depends on the option (AC, ITEC, EE, SIN); each sheet has a situation, interactive figures, worked examples, a summary, corrected questions and a guided problem.
+- 50 original 3D views (joints, assemblies, bearings, foundations, the robot used as a common thread), a glossary that opens from the text, and a quick path for each sheet.
+- A short mock exam with an indicative mark. The student can save it, as a file or as a code to copy, and resume it later, even on another device. Nothing is sent, nothing is stored by the page.
+- Audited many times before publication. Original exercises, not extracts from exam papers; marks are indicative; the robot, the catalogues and some measurements are fictitious.
+
 ## DCN Universel
 
 ### v1.0.0 beta (December 2026)

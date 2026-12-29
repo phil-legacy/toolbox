@@ -16,6 +16,10 @@ Desktop tools (download, run with Python on your computer): see [Download.html](
 
 - **IpyScanner v1.8.4 (beta)**: local network scanner for workshops and labs: finds the devices on your network, recognises PLCs and other industrial devices, draws a map, keeps an inventory with notes and exports a PDF report (Python 3.8+, Windows / Linux / macOS, no administrator rights, English / French). Only scan networks you are authorised to scan.
 
+Revision (in French):
+
+- **STI2D 2I2D · Révisions v1.0.0 (beta)**: a free interactive revision book for the final year of the French STI2D baccalaureate: 21 sheets ordered for each option (AC, ITEC, EE, SIN), figures to handle, 3D views, worked examples, corrected questions, guided problems, a glossary and a mock exam that can be saved to a file or a code and resumed later. Original exercises; no account, no data collected; works offline once the file is saved. Beta: complete and audited, waiting for its first classroom sessions.
+
 Digital culture (outside industrial sciences):
 
 - **Cyber Réflexes v1.6.1** (in French): a digital safety course in 15 modules (including image rights, cyberbullying and email use at work), with situations to solve, three interactive labs, eleven “What to do if…?” sheets (including a data breach), a glossary and a printable report; works offline, no data collected.
