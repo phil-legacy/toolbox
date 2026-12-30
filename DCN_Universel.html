@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DCN Universel v1.0.1 bêta</title>
+<title>DCN Universel v1.1.0 bêta</title>
 <meta name="description" content="Pupitre de commande numérique pédagogique : centre d'usinage 3 axes et tour 2 axes, préparation guidée, programmation ISO assistée et simulation hors ligne avec enlèvement de matière au tour.">
 <!--
- DCN Universel 1.0.1-beta
+ DCN Universel 1.1.0-beta
  © 2026 Philippe RAYMOND
  Idée et cahier des charges : Philippe RAYMOND. Code : Claude (Anthropic).
  Version officielle / official version : https://phil-legacy.github.io/toolbox/
@@ -712,9 +712,9 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
 </head>
 <body>
 <a class="skip" href="#stage" data-i18n="skip">Aller à l'étape</a>
-<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.0.1</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
+<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.1.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
 <header class="top">
- <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.0.1</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
+ <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.1.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
  <input id="projectName" type="text" value="Projet_01" maxlength="64" aria-label="Nom du projet" title="Nom du projet">
  <button id="fileBtn" class="filebtn" type="button" aria-expanded="false" aria-controls="fileTools" data-i18n="file">Fichier</button>
  <div class="tools" id="fileTools">
@@ -937,7 +937,7 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
   root.DCNCore=API;
 })(typeof globalThis==='object'?globalThis:this, function(){
 'use strict';
-const VERSION='1.0.1-beta', EPS=1e-9;
+const VERSION='1.1.0-beta', EPS=1e-9;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const near=(a,b,eps=EPS)=>Math.abs(a-b)<=eps;
@@ -1560,6 +1560,16 @@ function drillStart(st, D, zFrom) {
   return Number.isFinite(best) ? Math.min(best, zFrom) : null;
 }
 function cloneStock(st) { return { ...st, ro: st.ro.slice(), ri: st.ri.slice() }; }
+// v1.1.0 (Philippe RAYMOND, 30/12/2026, 13 h 43 : « quand tu coches contre-pointe alors le brut est dressé et le trou de centre est
+// présent ») : centre hole made at a previous phase, as by a centre drill of form A Ø2.5 (pilot with a 118° point, then a 60° cone,
+// the same profile as TYPES.centre) 5.5 mm deep: the cone is about Ø5.3 on the face. Solid stock only (a tube keeps E124).
+function centredStock(st0) {
+  if (!st0 || st0.di > 0) return st0;
+  const st = cloneStock(st0), d = TYPES.centre.pilot, rp = d / 2, lp = 1.25 * d, a1 = rp / Math.tan(59 * DEG), rc = d * 1.25 + 0.6, depth = 5.5, f = faceZ(st), tip = f - depth;
+  const r = (u) => (u <= a1 ? u * Math.tan(59 * DEG) : u <= lp ? rp : Math.min(rc, rp + (u - lp) * Math.tan(30 * DEG)));
+  for (let k = 0; k < st.n; k++) { const z = cellZ(st, k); if (z > tip && z < f && solid(st, k)) st.ri[k] = Math.max(st.ri[k], Math.min(st.ro[k] - 0.5, r(z - tip))); }
+  st.centred = true; return st;
+}
 // Removal by one convex swept polygon (machine coordinates: [z, r]). Returns the removed area (mm²) and the max radial depth.
 function removeBy(st, poly, side, flags) {
   const [z0, z1] = bbox(poly);
@@ -1626,9 +1636,12 @@ function obstacles(s) {
 }
 function tailApex(s) { const t = s.tailstock; return t.out ? t.apexOut : t.apexIn; }
 function tailPolys(s, apex) {
-  // Point (60°), quill Ø44 sliding out of the tailstock body; the body itself stays where it was clamped (step 2).
-  const a = apex == null ? tailApex(s) : apex, l = 12 / Math.tan(30 * DEG), b = s.tailstock.apexIn + 150;
-  return [[[a, 0], [a + l, 12], [a + l, 0]], rect(a + l, Math.max(a + l + 1, b), 0, 22), rect(b, 900, 0, 70)];
+  // v1.1.0 (Philippe RAYMOND, 30/12/2026 : « la contre-pointe est monstrueuse ») : the same pieces for the drawing and the collision
+  // check, with the centre of a real tailstock: point 60° up to Ø20, Morse taper of the centre (Ø20 to Ø24) 40 mm out of the quill
+  // (before: point up to Ø24, then the quill Ø44 at once). Quill Ø44 and body Ø140, 150 mm behind the retracted point, unchanged
+  // (the body stays where it was clamped, step 2); the view draws the body as a housing seated on the bed.
+  const a = apex == null ? tailApex(s) : apex, l = 10 / Math.tan(30 * DEG), b = s.tailstock.apexIn + 150, q0 = Math.min(a + 40, b - 1);
+  return [[[a, 0], [a + l, 10], [a + l, 0]], [[a + l, 0], [a + l, 10], [q0, 12], [q0, 0]], rect(q0, Math.max(q0 + 1, b), 0, 22), rect(b, 900, 0, 70)];
 }
 // ---------- state ----------
 function machineDefault() {
@@ -2032,7 +2045,7 @@ function cutAlong(s, refPath) {
   for (const p of sweepPieces(sh.cut, tip)) removeBy(st, p, sh.side, {});
   separate(st); return st;
 }
-return { VERSION: '1.0.1-beta', moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
+return { VERSION: '1.1.0-beta', centredStock, centreHole, moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
 });
 
 /* DCN Universel v0.4 | lathe catalogue: tools, inserts, translation of DCN-ISO-T0 lines, actions | code: Claude (Anthropic) */
@@ -2865,6 +2878,47 @@ function section(g, axis, v) { if (axis === 'x') { const j = Math.floor((v - g.y
 return { create, clone, resolution, profile, cut, display, removedVolume, heightAt, pieces, section };
 });
 
+/* DCN Universel · look3d.js | v1.1.0: shared look of the 3D views of both machines | code: Claude (Anthropic) */
+// v1.1.0 (Philippe RAYMOND, 30/12/2026: « une idée pour améliorer l'esthétisme et la crédibilité des représentations 3D des
+// machines ? » then « reste sur le point 1 »): retouches inside the hand-drawn 2D canvas renderer, no library.
+//  - the workpiece takes the colour of the material chosen at step 2; the machined surface is brighter and shinier than the raw
+//    stock (illustrative colours, not measured ones);
+//  - diffuse + specular shading (Blinn-Phong), the same light for both machines;
+//  - machine paint, steel, cutting parts (gold coating) and holders (black oxide) shared by both views;
+//  - a soft background gradient and a contact shadow.
+(function () {
+  'use strict';
+  const norm = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  const LIGHT = norm([0.22, 0.58, 0.78]), HALF = norm([LIGHT[0], LIGHT[1], LIGHT[2] + 1]); // camera looks along -w: the viewer is at +w
+  const MAT = { alu: [200, 205, 210], steel: [146, 155, 166], stainless: [178, 183, 187], brass: [207, 172, 90], bronze: [180, 126, 80] };
+  const RAWMIX = { alu: [176, 176, 170], steel: [128, 126, 122], stainless: [160, 160, 156], brass: [166, 138, 84], bronze: [146, 108, 76] }; // dull skin of the bar
+  const KIND = { // kd: diffuse share, ks: specular, sh: shininess
+    machined: { amb: 0.5, kd: 0.52, ks: 0.42, sh: 30 }, raw: { amb: 0.48, kd: 0.5, ks: 0.06, sh: 8 },
+    steel: { amb: 0.46, kd: 0.52, ks: 0.28, sh: 18 }, paint: { amb: 0.52, kd: 0.48, ks: 0.1, sh: 8 }, coat: { amb: 0.46, kd: 0.52, ks: 0.5, sh: 26 },
+    oxide: { amb: 0.46, kd: 0.52, ks: 0.22, sh: 14 }, plain: { amb: 0.4, kd: 0.6, ks: 0, sh: 1 } };
+  const PAINT = [198, 204, 208], STEEL = [150, 157, 164], COAT = [204, 164, 62], OXIDE = [86, 92, 100], DARK = [62, 68, 74];
+  function shade(base, n, kind) { // n: normal in camera space (any length); returns [r, g, b]
+    const k = KIND[kind] || KIND.plain, u = norm(n), d = Math.max(0, u[0] * LIGHT[0] + u[1] * LIGHT[1] + u[2] * LIGHT[2]);
+    const s = k.ks ? k.ks * Math.pow(Math.max(0, u[0] * HALF[0] + u[1] * HALF[1] + u[2] * HALF[2]), k.sh) : 0, f = k.amb + k.kd * d;
+    return base.map((v) => Math.max(0, Math.min(255, Math.round(v * f + 255 * s))));
+  }
+  const css = (c) => 'rgb(' + c.join(',') + ')';
+  function part(key, machined) { const b = MAT[key] || MAT.steel; if (machined) return b; const m = RAWMIX[key] || RAWMIX.steel; return b.map((v, i) => Math.round(v * 0.35 + m[i] * 0.65)); }
+  function isDark(colorFn) { const c = colorFn('panel'), m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return false; const v = parseInt(m[1], 16); return ((v >> 16) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11) < 110; }
+  function dim(c, dark) { return dark ? c.map((v) => Math.round(v * 0.78)) : c; }
+  function background(ctx, W, H, dark) { // soft vertical gradient behind the machine
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    if (dark) { g.addColorStop(0, '#2a333a'); g.addColorStop(1, '#151b20'); } else { g.addColorStop(0, '#f7f9fa'); g.addColorStop(1, '#dde3e7'); }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function shadow(ctx, cx, cy, rx, ry, dark) { // soft contact shadow (ellipse on the screen)
+    if (!(rx > 1 && ry > 0.5)) return; ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, rx * 0.15, 0, 0, rx); g.addColorStop(0, dark ? 'rgba(0,0,0,0.45)' : 'rgba(20,30,40,0.28)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+  }
+  window.DCNLook = { LIGHT, shade, css, part, isDark, dim, background, shadow, PAINT, STEEL, COAT, OXIDE, DARK, MAT };
+})();
+
 /* DCN Universel v0.7.9 | milling 3D view on a 2D canvas (orbit, zoom, pan): table, stock, tool, spindle nose, origins | code: Claude (Anthropic) */
 (function(root){
 'use strict';
@@ -2888,27 +2942,31 @@ function View3D(canvas, getScene, opts) {
   }
   // Stock with material removed: a height grid drawn as shaded quads (back to front) and its four side walls.
   function rgb(c) { const m = /^#([0-9a-f]{6})$/i.exec(c.trim()); if (m) { const v = parseInt(m[1], 16); return [v >> 16, (v >> 8) & 255, v & 255]; } const n = (c.match(/[0-9.]+/g) || [200, 190, 160]).map(Number); return n.slice(0, 3); }
-  function drawStock(G, P, ctx, B, quads) { // v0.7.9: the cells go into the list of lit faces of the scene (sorted with the tool)
-    const top = rgb(color('blanktop')), side = rgb(color('blankside')), edge = color('blankedge'), fresh = rgb(color('fresh')), nx = G.nx, ny = G.ny, zb = G.zBottom;
+  function drawStock(G, P, ctx, B, quads, look) { // v0.7.9: the cells go into the list of lit faces of the scene (sorted with the tool)
+    // v1.1.0: the colour of the material (look.raw on the untouched top and the sides, look.mach where the tool has cut), Blinn-Phong (look3d.js)
+    const fresh = rgb(color('fresh')), nx = G.nx, ny = G.ny, zb = G.zBottom, LK = window.DCNLook, zTop = look.zTop;
     // v0.6: the cells cut by the last blocks are tinted (the last block strongest), so the material that goes is seen
-    const FADE = [0.85, 0.65, 0.5, 0.36, 0.24, 0.12], mix = (c, w) => c.map((x, i) => x + (fresh[i] - x) * w);
+    const shadeMemo = new Map(), FADE = [0.85, 0.65, 0.5, 0.36, 0.24, 0.12], mix = (c, w) => c.map((x, i) => x + (fresh[i] - x) * w);
     const X = (i) => Math.min(G.x0 + i * G.sx, G.xMax), Y = (j) => Math.min(G.y0 + j * G.sy, G.yMax), Zc = (i, j) => G.z[Math.min(ny - 1, j) * nx + Math.min(nx - 1, i)];
     // vertex height = lowest of the cells around it, so that cuts keep their edges
     const vz = new Float32Array((nx + 1) * (ny + 1));
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { let m = Infinity; for (const [a, b] of [[i - 1, j - 1], [i, j - 1], [i - 1, j], [i, j]]) if (a >= 0 && b >= 0 && a < nx && b < ny) m = Math.min(m, G.z[b * nx + a]); vz[j * (nx + 1) + i] = m; }
-    const V = (i, j) => vz[j * (nx + 1) + i], L = [-0.45, -0.35, 0.82];
-    const shade = (c, k) => 'rgb(' + c.map((v) => Math.round(v * k)).join(',') + ')';
+    const V = (i, j) => vz[j * (nx + 1) + i];
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
       const z = Zc(i, j); if (z <= zb + 1e-6) continue; // through: empty cell
       const p = [[X(i), Y(j), V(i, j)], [X(i + 1), Y(j), V(i + 1, j)], [X(i + 1), Y(j + 1), V(i + 1, j + 1)], [X(i), Y(j + 1), V(i, j + 1)]];
       const dzx = (p[1][2] + p[2][2] - p[0][2] - p[3][2]) / (2 * G.sx), dzy = (p[2][2] + p[3][2] - p[0][2] - p[1][2]) / (2 * G.sy), l = Math.hypot(dzx, dzy, 1);
-      const k = 0.55 + 0.45 * Math.max(0, (-dzx * L[0] - dzy * L[1] + L[2]) / l), pp = p.map(P);
+      const pp = p.map(P), cut = z < zTop - 0.01 || p.some((q) => q[2] < zTop - 0.01), base = cut ? look.mach : look.raw;
       const age = G.mk && G.stamp > 0 && G.mk[j * nx + i] > 0 ? G.stamp - G.mk[j * nx + i] : -1;
-      quads.push({ p: pp, d: (pp[0][2] + pp[1][2] + pp[2][2] + pp[3][2]) / 4, c: shade(age >= 0 && age < FADE.length ? mix(top, FADE[age]) : top, k) });
+      look.n[cut ? 'machined' : 'raw']++;
+      // v1.1.0: one colour per (state, age, slope); most cells are flat, so the shading is computed a few hundred times, not per cell
+      const ag = age >= 0 && age < FADE.length ? age : -1, key = (cut ? 1 : 0) + ':' + ag + ':' + Math.round(dzx * 500) + ':' + Math.round(dzy * 500);
+      let c = shadeMemo.get(key); if (c === undefined) { c = LK.css(LK.shade(ag >= 0 ? mix(base, FADE[ag]) : base, look.camN([-dzx / l, -dzy / l, 1 / l]), cut ? 'machined' : 'raw')); shadeMemo.set(key, c); }
+      quads.push({ p: pp, d: (pp[0][2] + pp[1][2] + pp[2][2] + pp[3][2]) / 4, c });
     }
-    const wall = (pts, c) => { const pp = pts.map(P); quads.push({ p: pp, d: (pp[0][2] + pp[1][2] + pp[2][2] + pp[3][2]) / 4, c }); };
-    for (let i = 0; i < nx; i++) { for (const [j, y] of [[0, Y(0)], [ny - 1, Y(ny)]]) { const z = Zc(i, j); if (z > zb + 1e-6) wall([[X(i), y, zb], [X(i + 1), y, zb], [X(i + 1), y, z], [X(i), y, z]], shade(side, 0.9)); } }
-    for (let j = 0; j < ny; j++) { for (const [i, x] of [[0, X(0)], [nx - 1, X(nx)]]) { const z = Zc(i, j); if (z > zb + 1e-6) wall([[x, Y(j), zb], [x, Y(j + 1), zb], [x, Y(j + 1), z], [x, Y(j), z]], shade(side, 0.75)); } }
+    const wall = (pts, n) => { const pp = pts.map(P); quads.push({ p: pp, d: (pp[0][2] + pp[1][2] + pp[2][2] + pp[3][2]) / 4, c: LK.css(LK.shade(look.raw, look.camN(n), 'raw')) }); };
+    for (let i = 0; i < nx; i++) { for (const [j, y, ny0] of [[0, Y(0), -1], [ny - 1, Y(ny), 1]]) { const z = Zc(i, j); if (z > zb + 1e-6) wall([[X(i), y, zb], [X(i + 1), y, zb], [X(i + 1), y, z], [X(i), y, z]], [0, ny0, 0]); } }
+    for (let j = 0; j < ny; j++) { for (const [i, x, nx0] of [[0, X(0), -1], [nx - 1, X(nx), 1]]) { const z = Zc(i, j); if (z > zb + 1e-6) wall([[x, Y(j), zb], [x, Y(j + 1), zb], [x, Y(j + 1), z], [x, Y(j), z]], [nx0, 0, 0]); } }
   }
   // v0.7.9 (Philippe, 26/12/2026, 15 h 21 : « Reste un delta sur le 3D entre tour et fraisage. Fraisage un cran en dessous ? »):
   // the milling 3D at the level of the lathe one. The view frames the part (and the tool when it is near), not the whole travel;
@@ -2959,31 +3017,48 @@ function View3D(canvas, getScene, opts) {
     const ink = color('ink'), muted = color('muted'), lineC = color('line');
     // Lit faces, far first (the stock cells, the tool and the spindle nose in one list, so a tool in a slot is hidden by its walls).
     const visible = (n) => { const nyr = n[0] * B.sa + n[1] * B.ca; return nyr * B.ce - n[2] * B.se < 0.02; };
-    const lit = (base, n, lo) => { const l = Math.hypot(n[0], n[1], n[2]) || 1, s = (lo || 0.42) + (1 - (lo || 0.42)) * Math.max(0, (n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]) / (l * LN)); return 'rgb(' + base.map((v) => Math.round(Math.min(255, v * s))).join(',') + ')'; };
-    const solids = [], face = (pts3, n, base, alpha, lo) => { if (!visible(n)) return; const pp = pts3.map(P); solids.push({ p: pp, d: pp.reduce((m, q) => m + q[2], 0) / pp.length, c: lit(base, n, lo), a: alpha || 1 }); };
-    const fill = (list) => { for (const q of list) { ctx.globalAlpha = q.a || 1; path(q.p, true); ctx.fillStyle = q.c; ctx.fill(); if ((q.a || 1) === 1) { ctx.strokeStyle = q.c; ctx.lineWidth = 0.6; ctx.stroke(); } } ctx.globalAlpha = 1; }; // a light face has no outline (no spokes)
+    // v1.1.0: Blinn-Phong shading by kind of surface (look3d.js), the light fixed to the camera as on the lathe; camN: world normal to camera space
+    const LK = window.DCNLook, dark = LK.isDark(color), camN = (n) => { const xr = n[0] * B.ca - n[1] * B.sa, yr = n[0] * B.sa + n[1] * B.ca; return [xr, n[2] * B.ce + yr * B.se, -(yr * B.ce - n[2] * B.se)]; };
+    if (!fixed) LK.background(ctx, W, H, dark);
+    const lit = (base, n, kind) => LK.css(LK.shade(base, camN(n), typeof kind === 'string' ? kind : 'steel'));
+    const solids = [], face = (pts3, n, base, alpha, kind) => { if (!visible(n)) return; const pp = pts3.map(P); solids.push({ p: pp, d: pp.reduce((m, q) => m + q[2], 0) / pp.length, c: lit(base, n, kind), a: alpha || 1 }); };
+    const fill = (list) => { for (const q of list) { ctx.globalAlpha = q.a || 1; path(q.p, true); ctx.fillStyle = q.c; ctx.fill(); if ((q.a || 1) === 1) { ctx.strokeStyle = q.c; ctx.lineWidth = 0.9; ctx.stroke(); } } ctx.globalAlpha = 1; }; // a light face has no outline (no spokes)
     // Table: a slab 28 mm thick under the travel area, three T-slots along X (drawn, not modelled: the model knows the plane of the table).
-    { const tz = S.tableZ, th = 28, tb = rgb(color('steel')).map((v) => Math.min(255, v * 1.12)), tl = [];
-      const tface = (pts3, n, base) => { if (!visible(n)) return; const pp = pts3.map(P); tl.push({ p: pp, d: pp.reduce((m, q) => m + q[2], 0) / pp.length, c: lit(base, n, 0.55) }); };
-      tface([[0, 0, tz], [300, 0, tz], [300, 200, tz], [0, 200, tz]], [0, 0, 1], tb);
-      tface([[0, 0, tz - th], [300, 0, tz - th], [300, 0, tz], [0, 0, tz]], [0, -1, 0], tb); tface([[0, 200, tz - th], [0, 200, tz], [300, 200, tz], [300, 200, tz - th]], [0, 1, 0], tb);
-      tface([[0, 0, tz - th], [0, 0, tz], [0, 200, tz], [0, 200, tz - th]], [-1, 0, 0], tb); tface([[300, 0, tz - th], [300, 200, tz - th], [300, 200, tz], [300, 0, tz]], [1, 0, 0], tb);
+    // v1.1.0: ground steel top, painted sides, T-slots with their lit edge, a soft shadow under the vice and the stock
+    { const tz = S.tableZ, th = 28, tb = LK.dim(LK.STEEL, dark).map((v) => Math.min(255, Math.round(v * 1.06))), tp = LK.dim(LK.PAINT, dark), tl = [];
+      const tface = (pts3, n, base, kind) => { if (!visible(n)) return; const pp = pts3.map(P); tl.push({ p: pp, d: pp.reduce((m, q) => m + q[2], 0) / pp.length, c: lit(base, n, kind) }); };
+      tface([[0, 0, tz], [300, 0, tz], [300, 200, tz], [0, 200, tz]], [0, 0, 1], tb, 'steel');
+      tface([[0, 0, tz - th], [300, 0, tz - th], [300, 0, tz], [0, 0, tz]], [0, -1, 0], tp, 'paint'); tface([[0, 200, tz - th], [0, 200, tz], [300, 200, tz], [300, 200, tz - th]], [0, 1, 0], tp, 'paint');
+      tface([[0, 0, tz - th], [0, 0, tz], [0, 200, tz], [0, 200, tz - th]], [-1, 0, 0], tp, 'paint'); tface([[300, 0, tz - th], [300, 200, tz - th], [300, 200, tz], [300, 0, tz]], [1, 0, 0], tp, 'paint');
       tl.sort((a, b) => b.d - a.d); fill(tl);
-      if (B.se > 0.05) { ctx.fillStyle = 'rgba(0,0,0,0.22)'; for (const y of [45, 100, 155]) { path([[0, y - 7, tz], [300, y - 7, tz], [300, y + 7, tz], [0, y + 7, tz]].map(P), true); ctx.fill(); } } }
+      if (B.se > 0.05) { for (const y of [45, 100, 155]) { ctx.fillStyle = dark ? 'rgba(0,0,0,0.42)' : 'rgba(20,28,36,0.34)'; path([[0, y - 7, tz], [300, y - 7, tz], [300, y + 7, tz], [0, y + 7, tz]].map(P), true); ctx.fill();
+        ctx.strokeStyle = dark ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1; for (const yy of [y - 7, y + 7]) { const a = P([0, yy, tz]), b = P([300, yy, tz]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); } } }
+      { const bx = S.vice ? S.vice.reduce((m, v) => [Math.min(m[0], v.lo[0]), Math.min(m[1], v.lo[1]), Math.max(m[2], v.hi[0]), Math.max(m[3], v.hi[1])], [Infinity, Infinity, -Infinity, -Infinity]) : [S.blank.min[0], S.blank.min[1], S.blank.min[0] + S.blank.size[0], S.blank.min[1] + S.blank.size[1]];
+        if (Number.isFinite(bx[0])) { const cs = [[bx[0], bx[1]], [bx[2], bx[1]], [bx[2], bx[3]], [bx[0], bx[3]]].map(([x, y]) => P([x, y, tz])), xs = cs.map((q) => q[0]), ys = cs.map((q) => q[1]);
+          LK.shadow(ctx, (Math.min(...xs) + Math.max(...xs)) / 2 + 4, (Math.min(...ys) + Math.max(...ys)) / 2 + 3, (Math.max(...xs) - Math.min(...xs)) * 0.62, (Math.max(...ys) - Math.min(...ys)) * 0.62, dark); } } }
     // Travel envelope of the spindle nose, light.
     { ctx.globalAlpha = 0.45; const env = []; for (const x of [0, 300]) for (const y of [0, 200]) for (const z of [-150, 0]) env.push([x, y, z]);
       for (const [i, j] of [[0, 2], [2, 6], [6, 4], [4, 0], [1, 3], [3, 7], [7, 5], [5, 1], [0, 1], [2, 3], [4, 5], [6, 7]]) line3(env[i], env[j], lineC, 1, [3, 5]); ctx.globalAlpha = 1; }
     const b0 = S.blank.min, bs = S.blank.size, x0 = b0[0], y0 = b0[1], z0 = b0[2], x1 = x0 + bs[0], y1 = y0 + bs[1], z1 = z0 + bs[2];
     // v0.7.27: the vice (jaws and parallels, simulated): lit boxes cut in tiles of 8 mm at most, sorted with the stock cells and the tool
     let viceLabel = null; const nV0 = solids.length;
-    if (S.vice) { const jc = rgb(color('steel')).map((v) => Math.round(v * 0.92)), pc = rgb(color('steel')).map((v) => Math.min(255, Math.round(v * 1.08)));
+    if (S.vice) { const jc = LK.dim([146, 162, 180], dark), pc = LK.dim(LK.STEEL, dark).map((v) => Math.min(255, Math.round(v * 1.12))); // v1.1.0: painted jaws, ground parallels
       const tile = (a, b, c, n, base) => { const nu = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 8)), nv = Math.max(1, Math.ceil(Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]) / 8));
         for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const q = (u, w) => [0, 1, 2].map((k) => a[k] + (b[k] - a[k]) * u + (c[k] - a[k]) * w);
-          face([q(i / nu, j / nv), q((i + 1) / nu, j / nv), q((i + 1) / nu, (j + 1) / nv), q(i / nu, (j + 1) / nv)], n, base, 1, 0.6); } };
+          face([q(i / nu, j / nv), q((i + 1) / nu, j / nv), q((i + 1) / nu, (j + 1) / nv), q(i / nu, (j + 1) / nv)], n, base, 1, base === jc ? 'paint' : 'steel'); } };
       for (const v of S.vice) { const [xa, ya, za] = v.lo, [xb, yb, zb] = v.hi, base = v.part === 'jaw' ? jc : pc;
         tile([xa, ya, zb], [xb, ya, zb], [xa, yb, zb], [0, 0, 1], base); tile([xa, ya, za], [xa, yb, za], [xb, ya, za], [0, 0, -1], base);
         tile([xa, ya, za], [xb, ya, za], [xa, ya, zb], [0, -1, 0], base); tile([xa, yb, za], [xa, yb, zb], [xb, yb, za], [0, 1, 0], base);
         tile([xa, ya, za], [xa, ya, zb], [xa, yb, za], [-1, 0, 0], base); tile([xb, ya, za], [xb, yb, za], [xb, ya, zb], [1, 0, 0], base); }
+      // v1.1.0: screw and handle on the side of the moving jaw (Y+), drawn for credibility, not simulated
+      { const mj = S.vice.filter((v) => v.part === 'jaw').sort((a, b) => b.hi[1] - a.hi[1])[0];
+        if (mj) { const xc = (mj.lo[0] + mj.hi[0]) / 2, zc = mj.lo[2] + Math.min(18, (mj.hi[2] - mj.lo[2]) * 0.45), y0 = mj.hi[1], st = LK.dim(LK.STEEL, dark), dk = LK.dim(LK.DARK, dark);
+          const cylY = (ya, yb, r, base, kind, N) => { for (let i = 0; i < N; i++) { const u0 = 2 * Math.PI * i / N, u1 = 2 * Math.PI * (i + 1) / N, um = (u0 + u1) / 2, c = (u, y) => [xc + r * Math.cos(u), y, zc + r * Math.sin(u)];
+            face([c(u0, ya), c(u0, yb), c(u1, yb), c(u1, ya)], [Math.cos(um), 0, Math.sin(um)], base, 1, kind); }
+            face(Array.from({ length: N }, (_, i) => [xc + r * Math.cos(-2 * Math.PI * i / N), yb, zc + r * Math.sin(-2 * Math.PI * i / N)]), [0, 1, 0], base, 1, kind); };
+          cylY(y0, y0 + 34, 7, st, 'steel', 16); cylY(y0 + 34, y0 + 46, 11, dk, 'steel', 6);
+          const hx = 30, hb = [[xc - hx, y0 + 40, zc - 3], [xc + hx, y0 + 40, zc - 3], [xc + hx, y0 + 40, zc + 3], [xc - hx, y0 + 40, zc + 3]];
+          face(hb, [0, 1, 0], dk, 1, 'steel'); face(hb.map((q) => [q[0], q[1] - 0.01, q[2] + 3]).reverse(), [0, 0, 1], dk, 1, 'steel'); } }
       const jw = S.vice.find((v) => v.part === 'jaw'); if (jw && S.labels && S.labels.vice) { const lp = P([jw.lo[0], jw.lo[1], (jw.lo[2] + jw.hi[2]) / 2]); viceLabel = [S.labels.vice, lp[0] - 6, lp[1] + 4]; } }
     const viceFaces = solids.length - nV0;
     // Supports under a raised stock: two parallels in dashes, labelled (not simulated: the simulator does not check them).
@@ -2993,11 +3068,12 @@ function View3D(canvas, getScene, opts) {
         for (const [i, j] of [[0, 2], [2, 6], [6, 4], [4, 0], [1, 3], [3, 7], [7, 5], [5, 1], [0, 1], [2, 3], [4, 5], [6, 7]]) line3(c8[i], c8[j], muted, 1, [4, 3]); }
       ctx.globalAlpha = 1; const lp = P([x1 - 2, y0 + 3, (S.tableZ + z0) / 2]); ctx.fillStyle = muted; ctx.font = '10px ' + font; if (S.labels && S.labels.supports) ctx.fillText(S.labels.supports, lp[0] + 6, lp[1] + 4); }
     // Stock: the height grid (cells), or the blank box.
-    if (S.stock) drawStock(S.stock, P, ctx, B, solids);
-    else { const top = rgb(color('blanktop')), side = rgb(color('blankside'));
-      face([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [0, 0, 1], top, 1, 0.75); face([[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]], [0, 0, -1], side, 1, 0.75);
-      face([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], side, 1, 0.75); face([[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]], [0, 1, 0], side, 1, 0.75);
-      face([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [-1, 0, 0], side, 1, 0.75); face([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], [1, 0, 0], side, 1, 0.75); }
+    const look = { raw: LK.dim(LK.part(S.mat, false), dark), mach: LK.dim(LK.part(S.mat, true), dark), zTop: z1, camN, n: { raw: 0, machined: 0 } };
+    if (S.stock) drawStock(S.stock, P, ctx, B, solids, look);
+    else { const top = look.raw, side = look.raw;
+      face([[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [0, 0, 1], top, 1, 'raw'); face([[x0, y0, z0], [x0, y1, z0], [x1, y1, z0], [x1, y0, z0]], [0, 0, -1], side, 1, 'raw');
+      face([[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]], [0, -1, 0], side, 1, 'raw'); face([[x0, y1, z0], [x0, y1, z1], [x1, y1, z1], [x1, y1, z0]], [0, 1, 0], side, 1, 'raw');
+      face([[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [-1, 0, 0], side, 1, 'raw'); face([[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]], [1, 0, 0], side, 1, 'raw'); }
     const nStock = solids.length; // v0.7.27: with the faces of the vice (last.vice gives them)
     // Spindle: the flutes turn (symbolic speed) while the spindle turns; M04 the other way.
     const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
@@ -3005,22 +3081,54 @@ function View3D(canvas, getScene, opts) {
     if (S.spin && S.tool) { spin += (S.spin === 'ON_CCW' ? 1 : -1) * Math.min(120, now - spinT) * 0.004; clearTimeout(spinTimer); spinTimer = setTimeout(() => { if (canvas.getClientRects().length) request(); }, Math.max(70, 3 * drawMs)); } // v0.7.10: a heavy image (20 000 segments) is redrawn less often
     spinT = now;
     const nose = S.nose, see = B.se < 0.82 ? 1 : 0.16; // seen from above, the nose would hide the tool: drawn light
-    const revolve = (pts, x, y, zb, N, colorAt, alpha, fine) => { // pts: half profile [h, r]; colorAt(u, h): base colour of a facet; fine: height below which pieces are 1.2 mm (flutes)
+    const revolve = (pts, x, y, zb, N, colorAt, alpha, fine, kindAt) => { // pts: half profile [h, r]; colorAt(u, h): base colour of a facet; fine: height below which pieces are 1.2 mm (flutes)
       for (let e = 0; e < pts.length - 1; e++) { const [h0, r0] = pts[e], [h1, r1] = pts[e + 1], dh = h1 - h0, dr = r1 - r0, l = Math.hypot(dh, dr); if (l < 1e-6 || (r0 < 1e-6 && r1 < 1e-6)) continue;
         const nr = dh / l, nh = -dr / l, m = Math.max(1, Math.ceil(Math.abs(dh) / (fine && Math.max(h0, h1) <= fine + 1e-6 ? 1.2 : 4)));
         for (let j = 0; j < m; j++) { const ha = h0 + dh * j / m, hb = h0 + dh * (j + 1) / m, ra = r0 + dr * j / m, rb = r0 + dr * (j + 1) / m;
           for (let i = 0; i < N; i++) { const u0 = 2 * Math.PI * i / N, u1 = 2 * Math.PI * (i + 1) / N, um = (u0 + u1) / 2;
             face([[x + ra * Math.cos(u0), y + ra * Math.sin(u0), zb + ha], [x + rb * Math.cos(u0), y + rb * Math.sin(u0), zb + hb], [x + rb * Math.cos(u1), y + rb * Math.sin(u1), zb + hb], [x + ra * Math.cos(u1), y + ra * Math.sin(u1), zb + ha]],
-              [nr * Math.cos(um), nr * Math.sin(um), nh], colorAt(um, (ha + hb) / 2), alpha); } } } };
-    const steel = rgb(color('steel')), nT0 = solids.length;
+              [nr * Math.cos(um), nr * Math.sin(um), nh], colorAt(um, (ha + hb) / 2), alpha, kindAt ? kindAt((ha + hb) / 2) : 'steel'); } } } };
+    const steel = LK.dim(LK.STEEL, dark), nT0 = solids.length;
     // Tool: cutting length in the tool colour, flutes darker (helix 30°, straight for a reamer or a tap), shank up to the nose.
-    if (S.tool) { const t = S.tool, pr = toolProfile(t), tipZ = nose[2] - t.L, cut = rgb(color('toolfill')), flute = cut.map((v) => v * 0.45), shank = steel.map((v) => Math.min(255, v * 1.15));
+    // v1.1.0: carbide grey or gold-coated HSS (tool material of step 3), flutes darker, ground shank
+    if (S.tool) { const t = S.tool, pr = toolProfile(t), tipZ = nose[2] - t.L, cut = LK.dim(t.mat === 'hss' ? LK.COAT : [128, 134, 142], dark), flute = cut.map((v) => Math.round(v * 0.42)), shank = steel.map((v) => Math.min(255, Math.round(v * 1.12)));
       const Z = Math.max(2, Math.min(8, t.teeth || (t.type === 'reamer' ? 6 : t.type === 'facemill' ? 5 : 2))), helix = ['reamer', 'tap', 'facemill'].includes(t.type) ? 0 : Math.tan(30 * Math.PI / 180), pitch = 2 * Math.PI / Z;
       const colorAt = (u, h) => { if (h > pr.useful + 1e-6) return shank; const ph = (((u - spin - h * helix / pr.R) % pitch) + pitch) % pitch; return ph < 0.36 * pitch ? flute : cut; };
-      revolve(pr.pts, nose[0], nose[1], tipZ, pr.R > 12 ? 48 : 36, colorAt, 1, pr.useful); }
+      revolve(pr.pts, nose[0], nose[1], tipZ, pr.R > 12 ? 48 : 36, colorAt, 1, pr.useful, (h) => (h > pr.useful + 1e-6 ? 'steel' : 'coat')); }
     const nTool = solids.length - nT0;
     // Spindle nose Ø60 and the start of the spindle head.
-    { const ns = steel.map((v) => Math.min(255, v * 1.08)); revolve([[0, 0], [0, 30], [16, 30], [16, 38], [42, 38], [42, 0]], nose[0], nose[1], nose[2], 32, () => ns, see); }
+    { const ns = steel.map((v) => Math.min(255, Math.round(v * 1.04))), hd = LK.dim(LK.PAINT, dark); revolve([[0, 0], [0, 30], [16, 30], [16, 38], [42, 38], [42, 0]], nose[0], nose[1], nose[2], 40, () => ns, see);
+      // v1.1.0: the spindle head above the nose (painted housing), drawn for credibility, not simulated
+      if (see === 1) { const hx = 52, hy = 52, za = nose[2] + 42, zb2 = nose[2] + 120, X0 = nose[0] - hx, X1 = nose[0] + hx, Y0 = nose[1] - hy, Y1 = nose[1] + hy;
+        face([[X0, Y0, za], [X1, Y0, za], [X1, Y0, zb2], [X0, Y0, zb2]], [0, -1, 0], hd, 1, 'paint'); face([[X0, Y1, za], [X0, Y1, zb2], [X1, Y1, zb2], [X1, Y1, za]], [0, 1, 0], hd, 1, 'paint');
+        face([[X0, Y0, za], [X0, Y0, zb2], [X0, Y1, zb2], [X0, Y1, za]], [-1, 0, 0], hd, 1, 'paint'); face([[X1, Y0, za], [X1, Y1, za], [X1, Y1, zb2], [X1, Y0, zb2]], [1, 0, 0], hd, 1, 'paint');
+        face([[X0, Y0, za], [X0, Y1, za], [X1, Y1, za], [X1, Y0, za]], [0, 0, -1], hd, 1, 'paint'); } }
+    // v1.1.0 (Philippe RAYMOND, 30/12/2026) : magazine of 8 slots (carousel) left of the travel, at the height of the tool change point
+    // (X0 Y0 Z0): the slot of the tool in the spindle faces that point; the other tools hang in their slots, gauge line on the plate.
+    // Drawn, not simulated (nothing is checked against the magazine). Light pieces: one facet per edge of the profile, 14 around.
+    let nMag = 0, magTools = 0;
+    if (!fixed && S.magazine) { const m0 = solids.length, RM = 110, cx = -RM - 90, cy = 20, act = S.magazine.active || 1, hd = LK.dim(LK.PAINT, dark), ring = steel.map((v) => Math.round(v * 0.9));
+      const lite = (pts, x, y, zb, N, colorOf, kind) => { for (let e = 0; e < pts.length - 1; e++) { const [h0, r0] = pts[e], [h1, r1] = pts[e + 1], dh = h1 - h0, dr = r1 - r0, l = Math.hypot(dh, dr); if (l < 1e-6 || (r0 < 1e-6 && r1 < 1e-6)) continue;
+        const nr = dh / l, nh = -dr / l, c = colorOf((h0 + h1) / 2), kd = kind((h0 + h1) / 2);
+        for (let i = 0; i < N; i++) { const u0 = 2 * Math.PI * i / N, u1 = 2 * Math.PI * (i + 1) / N, um = (u0 + u1) / 2;
+          face([[x + r0 * Math.cos(u0), y + r0 * Math.sin(u0), zb + h0], [x + r1 * Math.cos(u0), y + r1 * Math.sin(u0), zb + h1], [x + r1 * Math.cos(u1), y + r1 * Math.sin(u1), zb + h1], [x + r0 * Math.cos(u1), y + r0 * Math.sin(u1), zb + h0]], [nr * Math.cos(um), nr * Math.sin(um), nh], c, 1, kd); } } };
+      // the slot of the tool in the spindle points towards +X (the side of the change point); the slots follow each other by 45°
+      const ang = (slot) => (slot - act) * Math.PI / 4, RI = RM - 24, RO = RM + 26, A = (k) => (k + 0.5) * Math.PI / 4, q = (a, r, z) => [cx + r * Math.cos(a), cy + r * Math.sin(a), z];
+      for (let k = 0; k < 8; k++) { const a0 = A(k - 1), a1 = A(k), am = k * Math.PI / 4; // ring of the slots (octagonal), its outer and inner sides
+        const L3 = (p0, p1, f) => [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f, p0[2]]; // the top in 3 pieces along the chord (painter's order)
+        for (let j = 0; j < 3; j++) { const iA = q(a0, RI, 22), iB = q(a1, RI, 22), oA = q(a0, RO, 22), oB = q(a1, RO, 22); face([L3(iA, iB, j / 3), L3(oA, oB, j / 3), L3(oA, oB, (j + 1) / 3), L3(iA, iB, (j + 1) / 3)], [0, 0, 1], hd, 1, 'paint'); }
+        face([q(a0, RI, 12), q(a1, RI, 12), q(a1, RO, 12), q(a0, RO, 12)], [0, 0, -1], hd, 1, 'paint');
+        face([q(a0, RO, 12), q(a1, RO, 12), q(a1, RO, 22), q(a0, RO, 22)], [Math.cos(am), Math.sin(am), 0], hd, 1, 'paint'); face([q(a1, RI, 12), q(a0, RI, 12), q(a0, RI, 22), q(a1, RI, 22)], [-Math.cos(am), -Math.sin(am), 0], hd, 1, 'paint');
+        const as = am + Math.PI / 8, c0 = Math.cos(as), s0 = Math.sin(as), w = 6, sp = (r, d, z) => [cx + r * c0 - d * s0, cy + r * s0 + d * c0, z]; // spoke from the hub to the ring, between two slots
+        face([sp(30, -w, 22), sp(RI, -w, 22), sp(RI, w, 22), sp(30, w, 22)], [0, 0, 1], hd, 1, 'paint'); face([sp(30, -w, 14), sp(RI, -w, 14), sp(RI, -w, 22), sp(30, -w, 22)], [s0, -c0, 0], hd, 1, 'paint'); face([sp(30, w, 14), sp(30, w, 22), sp(RI, w, 22), sp(RI, w, 14)], [-s0, c0, 0], hd, 1, 'paint'); }
+      lite([[10, 0], [10, 26], [95, 26], [95, 0]], cx, cy, 0, 16, () => hd, () => 'paint'); // hub and column of the magazine
+      for (let k = 1; k <= 8; k++) { const a = ang(k), px = cx + RM * Math.cos(a), py = cy + RM * Math.sin(a);
+        lite([[2, 0], [2, 24], [12, 24]], px, py, 0, 14, () => ring, () => 'steel'); } // the slot: a collar under the ring (no top: hidden by the ring, and it would cover it in the painter's order)
+      for (const sl of S.magazine.slots) { const t = sl.tool; if (!t || !(t.L > 0)) continue; const a = ang(sl.slot), px = cx + RM * Math.cos(a), py = cy + RM * Math.sin(a), pr = toolProfile(t);
+        const cut = LK.dim(t.mat === 'hss' ? LK.COAT : [128, 134, 142], dark), shank = steel.map((v) => Math.min(255, Math.round(v * 1.12)));
+        lite(pr.pts, px, py, -t.L, pr.R > 12 ? 20 : 14, (h) => (h > pr.useful + 1e-6 ? shank : cut), (h) => (h > pr.useful + 1e-6 ? 'steel' : 'coat'));
+        lite([[22, 16], [34, 11], [34, 0]], px, py, 0, 14, () => steel, () => 'steel'); magTools++; } // taper of the holder above the ring (gauge line at the slot, under the ring)
+      nMag = solids.length - m0; }
     solids.sort((a, b) => b.d - a.d); fill(solids);
     if (viceLabel) { ctx.fillStyle = ink; ctx.font = '10px ' + font; ctx.textAlign = 'right'; ctx.fillText(viceLabel[0], viceLabel[1], viceLabel[2]); ctx.textAlign = 'left'; } // left of the front jaw
     // Outline of the top of the original block (its bottom edges, seen through the stock, made it look transparent).
@@ -3077,7 +3185,7 @@ function View3D(canvas, getScene, opts) {
         ctx.fillStyle = color('run'); lines.forEach((s, i) => ctx.fillText(s, x0 + 6, H - h + 8 + i * 15)); }
       tr.notes = lines; }
     if (S.preview) { ctx.fillStyle = color('run'); ctx.font = '600 12px ' + font; const lb = S.previewLabel || 'APERÇU'; ctx.fillText(lb, W - ctx.measureText(lb).width - 10, 16); }
-    last = { drawMs: Math.round(drawMs), faces: solids.length, stock: nStock, vice: viceFaces, tool: nTool, nose: solids.length - nStock - nTool, spin, toolOut, toolIn: frame.toolIn, jet, supports, M: m, W: w, k0: frame.k0, mode: frame.mode, kind: S.tool ? S.tool.shape : null, see, trace: tr, cap: (S.labels && S.labels.d3 || '') + (S.spin && S.tool && S.labels.spin ? ' · ' + S.labels.spin : '') };
+    last = { mat: S.mat || null, raw: look.n.raw, machined: look.n.machined, look: { raw: LK.css(look.raw), mach: LK.css(look.mach) }, dark, drawMs: Math.round(drawMs), faces: solids.length, stock: nStock, vice: viceFaces, tool: nTool, magazine: nMag, magTools, magActive: S.magazine ? S.magazine.active : null, nose: solids.length - nStock - nTool - nMag, spin, toolOut, toolIn: frame.toolIn, jet, supports, M: m, W: w, k0: frame.k0, mode: frame.mode, kind: S.tool ? S.tool.shape : null, see, trace: tr, cap: (S.labels && S.labels.d3 || '') + (S.spin && S.tool && S.labels.spin ? ' · ' + S.labels.spin : '') };
   }
   // v0.7.9: an origin like on the lathe (circle, cross, an arrow per axis, its name); out of the frame, its name and an arrow on the
   // edge, towards it. Axis arrows keep a screen length (shorter when seen end-on; an axis pointing at the viewer is a dot).
@@ -3998,7 +4106,7 @@ function animate(segs, toolDuring, toolAfter, cutting) {
 function tipShape(t) { return ['drill', 'spotdrill', 'chamfer'].includes(t.type) ? 'cone' : t.type === 'ballnose' ? 'ball' : 'flat'; }
 // v0.7.9: the tool as the 3D draws it, with the tip of the material model (mill_stock profile): torus corner, cone of the point angle
 function viewTool(t) { if (!t) return null; const p = t.params || {}, rc = t.cornerRadiusMm || p.cornerRadiusMm || 0, deg = t.type === 'drill' ? (p.pointAngleDeg || 118) : (p.chamferAngleDeg || 90);
-  return { D: t.diameterMm || 0, L: t.physicalGaugeLengthMm, shape: t.type === 'bullnose' && rc > 0 ? 'torus' : tipShape(t), rc, coneK: Math.tan(Math.max(10, Math.min(170, deg)) * Math.PI / 360), useful: p.usefulLengthMm || 0, teeth: p.teeth || 0, type: t.type }; }
+  return { D: t.diameterMm || 0, L: t.physicalGaugeLengthMm, shape: t.type === 'bullnose' && rc > 0 ? 'torus' : tipShape(t), rc, coneK: Math.tan(Math.max(10, Math.min(170, deg)) * Math.PI / 360), useful: p.usefulLengthMm || 0, teeth: p.teeth || 0, type: t.type, mat: t.material || 'carbide' /* v1.1.0: colour of the tool */ }; }
 // v0.6: vertical section through the tool (ui.section: 'x' = plane XZ at the tool Y, 'y' = plane YZ at the tool X)
 function sectionScene(nose, t) {
   if (!ui.section) return null; const g = anim && anim.work ? anim.work : ui.step === 6 && previewGrid ? previewGrid : grid; if (!g) return null;
@@ -4013,9 +4121,12 @@ function millScene() {
   const t = anim ? anim.tool : viewTool(toolOf(state, state.loadedTool)), nose = anim ? anim.pos : state.machineSpindlePositionMm, sp = anim && animDuring ? animDuring : state;
   return { tableZ: state.tableZMm, blank: { min: state.blank.minMachineMm, size: state.blank.sizeMm }, g54: state.g54Defined ? state.g54Mm : null,
     segments, preview: ui.step === 6 ? preview : null, previewLabel: L('APERÇU', 'PREVIEW'), nose: anim ? anim.pos : state.machineSpindlePositionMm, tool: t,
+    // v1.1.0 (Philippe RAYMOND, 30/12/2026 : « idem pour le centre et le magasin ») : the 8 slots of the magazine with their tools; the
+    // slot of the tool in the spindle is empty and faces the tool change point
+    magazine: { active: (toolOf(state, state.loadedTool) || {}).slot || null, slots: state.toolAssignments.filter((q) => q.toolId !== state.loadedTool).map((q) => ({ slot: q.slot, tool: viewTool(q) })) },
     stock: anim && anim.disp ? anim.disp : ui.step === 6 && previewGridDisp ? previewGridDisp : gridDisp, stl: stlMill ? { edges: stlMill.edges, off: stlOffset() } : null, section: sectionScene(nose, t),
     // v0.7.9: for the 3D at the level of the lathe one: frame held during a cycle, flutes turning with the spindle, coolant jet, texts
-    animating: cycleBusy(), spin: sp.spindleState !== 'OFF' && sp.S > 0 ? sp.spindleState : null, coolant: !!state.coolant, vice: viceOf(state), // v0.7.27
+    animating: cycleBusy(), spin: sp.spindleState !== 'OFF' && sp.S > 0 ? sp.spindleState : null, coolant: !!state.coolant, vice: viceOf(state), mat: ui.material /* v1.1.0: colour of the stock */, // v0.7.27
     labels: { vice: L('étau', 'vice'), d3: L('Vue 3D · glisser pour tourner autour de la pièce', '3D view · drag to turn around the part'), toolOut: L('outil', 'tool'), supports: L('cales : non simulées', 'parallels: not simulated'),
       spin: L('rotation : sens de la broche, vitesse illustrative', 'rotation: direction of the spindle, illustrative speed'), // v0.7.10 (audit V0.7.9)
       partial: (n, tot) => L('Tracé partiel : ' + ni(n) + ' derniers segments sur ' + ni(tot) + ' · étape 6 : choisir des blocs', 'Partial path: last ' + ni(n) + ' segments of ' + ni(tot) + ' · step 6: choose blocks'),
@@ -5373,10 +5484,10 @@ const VER_TXT = 'v' + C.VERSION.replace(/-beta$/, '');
 const LATHE_ABOUT = {
   fr: '<h3>Tournage (tour 2 axes TCN-250)</h3><p>Machine fictive, de l\'ordre de grandeur d\'un tour d\'atelier scolaire : point de référence tourelle en X (au diamètre) 0 à 360 et Z 0 à 550, broche 6 000 tr/min, mandrin 3 mors, tourelle arrière 8 postes, contre-pointe à fourreau. Parcours, le même qu\'au fraisage : mise en service et POM ; brut cylindrique (plein ou creux), matériau, contre-pointe ; outils dans la tourelle (plaquettes à désignation ISO lue simplement) et jauges D au banc de préréglage ; origine G54 en Z ; programme traduit ligne à ligne ; aperçu ; exécution avec enlèvement de matière ; rapport.</p>' +
     '<p>Langage DCN-ISO-T0, « ISO classique » des ateliers : G00 à G03 dans le plan XZ (I au rayon et K relatifs au point de départ), G90/G91, G94/G95, G96 (Vc constante) avec plafond G92 S obligatoire, G97, T.. D.. M06, M03 à M09, M21/M22 (contre-pointe, codes propres au simulateur), M00, M30. Chaque commande réelle a son dialecte : vérifiez la notice de votre machine.</p>' +
-    '<p><b>Limites du tour.</b> La pièce est un profil de révolution par tranches de 0,05 mm (pas de contre-dépouille). Épaulement à 90° (les 3 à 5° des porte-plaquettes à 93-95° sont négligés). Profondeur de passe limitée aux deux tiers de la hauteur d\'arête (règle simplifiée) : au-delà, le porte-outil touche (E126). Seuls la plaquette et le porte-outil sont modélisés, pas la tourelle. Contre-pointe sans flexion ni effort ; sortie au tronçonnage, elle donne un simple conseil (W314). Pas de cycles ni de G41/G42 : l\'écart dû au rayon de bec est calculé et montré. Filetage non simulé : l\'outil à fileter ne coupe pas. Sens de rotation non contrôlé. Choix du simulateur : perçage refusé à plus de 0,1 mm de l\'axe (au rayon) ; le JOG ne pénètre pas dans la matière. W310 (X au rayon ?) est une heuristique ; W312 applique une règle d\'atelier courante (porte-à-faux au plus 3 × Ø sans contre-pointe). La pièce cible STL est recentrée sur son axe et sa révolution contrôlée sur 23 coupes (une heuristique) : la superposition reste une comparaison visuelle, jamais un contrôle dimensionnel. Temps de cycle sans accélérations (rapides fictifs à 15 m/min, 2 s par indexation).</p>',
+    '<p><b>Limites du tour.</b> La pièce est un profil de révolution par tranches de 0,05 mm (pas de contre-dépouille). Épaulement à 90° (les 3 à 5° des porte-plaquettes à 93-95° sont négligés). Profondeur de passe limitée aux deux tiers de la hauteur d\'arête (règle simplifiée) : au-delà, le porte-outil touche (E126). Seuls la plaquette et le porte-outil sont modélisés, pas la tourelle. Contre-pointe sans flexion ni effort ; sortie au tronçonnage, elle donne un simple conseil (W314). Pas de cycles ni de G41/G42 : l\'écart dû au rayon de bec est calculé et montré. Filetage non simulé : l\'outil à fileter ne coupe pas. Sens de rotation non contrôlé. Choix du simulateur : perçage refusé à plus de 0,1 mm de l\'axe (au rayon) ; le JOG ne pénètre pas dans la matière. W310 (X au rayon ?) est une heuristique ; W312 applique une règle d\'atelier courante (porte-à-faux au plus 3 × Ø sans contre-pointe). La pièce cible STL est recentrée sur son axe et sa révolution contrôlée sur 23 coupes (une heuristique) : la superposition reste une comparaison visuelle, jamais un contrôle dimensionnel. Temps de cycle sans accélérations (rapides fictifs à 15 m/min, 2 s par indexation). Vue 3D (v1.1) : couleurs du matériau indicatives ; le carter de broche, la tourelle et les outils des autres postes sont dessinés pour situer la machine, pas simulés (pendant l\'indexation, les outils qui passent au poste de travail sont contrôlés) ; la contre-pointe est dessinée telle qu\'elle est contrôlée.</p>',
   en: '<h3>Turning (2-axis lathe TCN-250)</h3><p>A fictional machine, about the size of a school workshop lathe: turret reference point in X (on diameter) 0 to 360 and Z 0 to 550, 6,000 rpm spindle, 3-jaw chuck, rear 8-post turret, tailstock with quill. Route, the same as on the mill: start-up and homing; cylindrical stock (solid or hollow), material, tailstock; tools in the turret (inserts with a simply read ISO designation) and D offsets from the presetting bench; G54 origin in Z; program translated line by line; preview; run with material removal; report.</p>' +
     '<p>Language DCN-ISO-T0, the "classic ISO" of workshops: G00 to G03 in the XZ plane (I on radius and K relative to the start point), G90/G91, G94/G95, G96 (constant Vc) with a required G92 S limit, G97, T.. D.. M06, M03 to M09, M21/M22 (tailstock, simulator codes), M00, M30. Every real control has its own dialect: check your machine manual.</p>' +
-    '<p><b>Lathe limitations.</b> The part is a profile of revolution in 0.05 mm slices (no undercut). 90° shoulder (the 3 to 5° of 93-95° holders are neglected). Depth of cut limited to two thirds of the edge height (simplified rule): beyond, the holder hits (E126). Only the insert and the holder are modelled, not the turret. Tailstock with no deflection or force; left out when parting off, it only gives advice (W314). No cycles and no G41/G42: the nose radius error is computed and shown. Threading not simulated: the threading tool does not cut. Direction of rotation not checked. Simulator choices: drilling refused more than 0.1 mm off the axis (on the radius); the JOG does not go into the material. W310 (X as radius?) is a heuristic; W312 applies a common workshop rule (overhang at most 3 × Ø without tailstock). The STL target part is centred on its axis and its revolution checked on 23 sections (a heuristic): the overlay stays a visual comparison, never a dimensional check. Cycle time without acceleration (fictional 15 m/min rapids, 2 s per indexing).</p>'
+    '<p><b>Lathe limitations.</b> The part is a profile of revolution in 0.05 mm slices (no undercut). 90° shoulder (the 3 to 5° of 93-95° holders are neglected). Depth of cut limited to two thirds of the edge height (simplified rule): beyond, the holder hits (E126). Only the insert and the holder are modelled, not the turret. Tailstock with no deflection or force; left out when parting off, it only gives advice (W314). No cycles and no G41/G42: the nose radius error is computed and shown. Threading not simulated: the threading tool does not cut. Direction of rotation not checked. Simulator choices: drilling refused more than 0.1 mm off the axis (on the radius); the JOG does not go into the material. W310 (X as radius?) is a heuristic; W312 applies a common workshop rule (overhang at most 3 × Ø without tailstock). The STL target part is centred on its axis and its revolution checked on 23 sections (a heuristic): the overlay stays a visual comparison, never a dimensional check. Cycle time without acceleration (fictional 15 m/min rapids, 2 s per indexing). 3D view (v1.1): indicative material colours; the headstock, the turret and the tools of the other posts are drawn to place the machine, not simulated (while the turret indexes, the tools that pass through the working station are checked); the tailstock is drawn as it is checked.</p>'
 };
 const MILL_LIMITS = {
   fr: '<p><b>Simulation pédagogique : elle ne valide jamais un programme pour une machine réelle.</b></p><ul>' +
@@ -5388,6 +5499,7 @@ const MILL_LIMITS = {
     '<li><b>Conditions de coupe</b> : valeurs de départ de fabricants d\'outils ou du référent métier, une source par case (Vc et avance peuvent venir de deux sources) ; indicatives, jamais des recommandations ; modifiables. N et Vf plafonnés aux limites de la machine fictive (8 000 tr/min, 2 500 mm/min). W305 est un conseil : vitesse de coupe hors plage, ou avance par dent hors ±25 % (plongées verticales des fraises non contrôlées).</li>' +
     '<li><b>Fichiers</b> : pièce cible STL facultative, en transparence, sans comparaison automatique. La matière et le STL ne sont pas enregistrés dans le projet (seule la référence du STL l\'est) ; projet de 4 Mio au plus ; ligne MDI de 1 000 caractères au plus. Un long programme est calculé par tranches : la progression s\'affiche, la page reste réactive et « Annuler » arrête le calcul sans rien changer ; il prend du temps (environ une minute pour 10 000 blocs lors des audits, selon le poste) : découpez les longs programmes.</li>' +
     '<li><b>Expert CN</b> ne génère rien : il affiche des fiches rédigées par Claude, à faire valider par l\'enseignant.</li>' +
+    '<li><b>Vue 3D</b> (v1.1) : couleurs du matériau indicatives ; la tête de broche, la vis et la manivelle de l\'étau et le magasin d\'outils sont dessinés pour situer la machine, pas simulés.</li>' +
     '<li><b>Langage</b> : sous-ensemble DCN-ISO-V0.4 ; les programmes de FAO ne sont pas acceptés tels quels.</li></ul>',
   en: '<p><b>Educational simulation: it never validates a program for a real machine.</b></p><ul>' +
     '<li><b>Material</b>: a height grid of the stock (cells of 0.1 to 1 mm depending on its size; resolution shown in step 2). The tool comes from above: no undercut and no flipped part. The tool end shape is taken into account (flat, bull-nose, ball, cone); holder, spindle and clamps are not modelled; the spindle nose is taken as Ø 60 mm. Simplified vice (v0.7.27, box of step 2): two jaws 125 mm long clamping the Y− and Y+ faces and going down to the table, two 6 mm parallels under these edges; a contact with them is a collision (E132). A tool thinner than the resolution is refused in the stock (E129).</li>' +
@@ -5398,6 +5510,7 @@ const MILL_LIMITS = {
     '<li><b>Cutting data</b>: starting values from tool manufacturers or the subject expert, one source per cell (Vc and feed may come from two sources); indicative, never recommendations; editable. N and Vf limited to the fictional machine (8,000 rpm, 2,500 mm/min). W305 is advice: cutting speed out of range, or feed per tooth outside ±25 % (vertical plunges of mills not checked).</li>' +
     '<li><b>Files</b>: optional STL target part, in transparency, with no automatic comparison. The material and the STL are not saved in the project (only the STL reference is); project of 4 MiB at most; MDI line of 1,000 characters at most. A long program is computed in slices: the progress is shown, the page stays responsive and "Cancel" stops the computation without changing anything; it takes time (about one minute for 10,000 blocks in the audits, depending on the computer): split long programs.</li>' +
     '<li><b>Expert CN</b> generates nothing: he shows sheets written by Claude, to be checked by the teacher.</li>' +
+    '<li><b>3D view</b> (v1.1): indicative material colours; the spindle head, the screw and the handle of the vice and the tool magazine are drawn to place the machine, not simulated.</li>' +
     '<li><b>Language</b>: DCN-ISO-V0.4 subset; CAM programs are not accepted as is.</li></ul>'
 };
 const ABOUT = {
@@ -5867,83 +5980,144 @@ function LatheView(canvas, getScene, opts) {
     const now = (typeof performance !== 'undefined' ? performance.now() : Date.now());
     if (S.spin) { spin += (S.spin === 'ON_CCW' ? -1 : 1) * Math.min(120, now - spinT) * 0.0028; clearTimeout(spinTimer); spinTimer = setTimeout(() => { if (cam.mode === '3d' && canvas.getClientRects().length) request(); }, 70); }
     spinT = now;
-    const faces = [];
-    const face = (pts3, n, base, alpha) => { // pts3: world points; n: outward normal (world)
-      const c = rot(n[0], n[1], n[2]); if (c[2] < -0.02) return;
-      const l = Math.hypot(c[0], c[1], c[2]) || 1, s = 0.36 + 0.64 * Math.max(0, (c[0] * LIGHT[0] + c[1] * LIGHT[1] + c[2] * LIGHT[2]) / l);
-      const p = pts3.map((q) => P(q[0], q[1], q[2])); faces.push({ p, d: p.reduce((m, q) => m + q[2], 0) / p.length, c: 'rgb(' + base.map((v) => Math.round(v * s)).join(',') + ')', a: alpha || 1 });
+    const faces = [], kinds = { raw: 0, machined: 0 }, LK = window.DCNLook, dark = LK.isDark(color); if (!fixed) LK.background(ctx, W, H, dark); // v1.1.0
+    // v1.1.0: Blinn-Phong shading by kind of surface (look3d.js); the bands of revolution are shaded with a gradient between their two
+    // long edges (smooth surface, no facet stripes).
+    const face = (pts3, n, base, alpha, kind, nA, nB) => { // pts3: world points; n: outward normal (world); nA, nB: normals of edges 0-1 and 2-3
+      const c = rot(n[0], n[1], n[2]); if (c[2] < -0.02) return; if (kind === 'raw' || kind === 'machined') kinds[kind]++;
+      const p = pts3.map((q) => P(q[0], q[1], q[2])), f = { p, d: p.reduce((m, q) => m + q[2], 0) / p.length, c: LK.css(LK.shade(base, c, kind)), a: alpha || 1 };
+      if (nA && nB && p.length === 4) { // gradient across the facet, its isolines parallel to the long edges (so pieces along z join without a seam)
+        const ax = (p[0][0] + p[1][0]) / 2, ay = (p[0][1] + p[1][1]) / 2, dx = (p[2][0] + p[3][0]) / 2 - ax, dy = (p[2][1] + p[3][1]) / 2 - ay, ex = p[1][0] - p[0][0], ey = p[1][1] - p[0][1], el = Math.hypot(ex, ey);
+        const t = el > 1e-6 ? (dx * ex + dy * ey) / (el * el) : 0, gx = dx - t * ex, gy = dy - t * ey;
+        f.g = [ax, ay, ax + gx, ay + gy, LK.css(LK.shade(base, rot(nA[0], nA[1], nA[2]), kind)), LK.css(LK.shade(base, rot(nB[0], nB[1], nB[2]), kind))]; }
+      faces.push(f);
     };
     // Surface of revolution between (za, ra) and (zb, rb), outward normal (nz, nr) in the half-plane; y0: height of its axis.
-    const band = (za, ra, zb, rb, nz, nr, base, N, y0, t0) => {
+    const band = (za, ra, zb, rb, nz, nr, base, N, y0, t0, kind) => {
       if (ra < 1e-3 && rb < 1e-3) return; const yo = Array.isArray(y0) ? y0[0] : (y0 || 0), wo = Array.isArray(y0) ? y0[1] : 0, ph = t0 || 0, m = Math.max(1, Math.ceil(Math.abs(zb - za) / 6)); // short pieces along z: the painter's order stays right near the jaws and the tool
       for (let j = 0; j < m; j++) { const z0 = za + (zb - za) * j / m, z1 = za + (zb - za) * (j + 1) / m, r0 = ra + (rb - ra) * j / m, r1 = ra + (rb - ra) * (j + 1) / m;
         for (let i = 0; i < N; i++) {
           const u0 = ph + 2 * Math.PI * i / N, u1 = ph + 2 * Math.PI * (i + 1) / N, um = (u0 + u1) / 2;
-          face([[z0, yo + r0 * Math.cos(u0), wo + r0 * Math.sin(u0)], [z1, yo + r1 * Math.cos(u0), wo + r1 * Math.sin(u0)], [z1, yo + r1 * Math.cos(u1), wo + r1 * Math.sin(u1)], [z0, yo + r0 * Math.cos(u1), wo + r0 * Math.sin(u1)]], [nz, nr * Math.cos(um), nr * Math.sin(um)], base);
+          face([[z0, yo + r0 * Math.cos(u0), wo + r0 * Math.sin(u0)], [z1, yo + r1 * Math.cos(u0), wo + r1 * Math.sin(u0)], [z1, yo + r1 * Math.cos(u1), wo + r1 * Math.sin(u1)], [z0, yo + r0 * Math.cos(u1), wo + r0 * Math.sin(u1)]], [nz, nr * Math.cos(um), nr * Math.sin(um)], base, 1, kind,
+            Math.abs(nr) > 1e-6 ? [nz, nr * Math.cos(u0), nr * Math.sin(u0)] : null, Math.abs(nr) > 1e-6 ? [nz, nr * Math.cos(u1), nr * Math.sin(u1)] : null);
         } }
     };
-    const ring = (z, r0, r1, dir, base, N, parts) => { const n = parts || 1; for (let j = 0; j < n; j++) band(z, r0 + (r1 - r0) * j / n, z, r0 + (r1 - r0) * (j + 1) / n, dir, 0, base, N); };
+    const ring = (z, r0, r1, dir, base, N, parts, kind) => { const n = parts || 1; for (let j = 0; j < n; j++) band(z, r0 + (r1 - r0) * j / n, z, r0 + (r1 - r0) * (j + 1) / n, dir, 0, base, N, 0, 0, kind); };
     // Solid of revolution from half profiles (z, r >= 0): each edge becomes a band, outward side from the profile's winding.
-    const revolve = (poly, base, N, dz, y0) => {
+    const revolve = (poly, base, N, dz, y0, kind) => {
       const sg = area2(poly) > 0 ? 1 : -1;
       for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length], du = q[0] - p[0], dv = q[1] - p[1], l = Math.hypot(du, dv); if (l < 1e-6 || (p[1] < 1e-6 && q[1] < 1e-6)) continue;
-        band(p[0] + dz, p[1], q[0] + dz, q[1], sg * dv / l, -sg * du / l, base, N, y0); }
+        band(p[0] + dz, p[1], q[0] + dz, q[1], sg * dv / l, -sg * du / l, base, N, y0, 0, kind); }
     };
     // Prism from a polygon in the plane of the tool (u along z, v along y), thickness 2h across (w).
-    const prism = (poly, oz, oy, h, base) => { // in the plane of the turret: u along Z, v along X+, thickness across
-      const sg = area2(poly) > 0 ? 1 : -1, P3 = (q, s) => XP(oz + q[0], oy + q[1], s), N3 = (nu, nv, ns) => [nu, nv * cX - ns * sX, nv * sX + ns * cX];
-      face(poly.map((q) => P3(q, h)), N3(0, 0, 1), base); face(poly.map((q) => P3(q, -h)), N3(0, 0, -1), base);
+    const prism = (poly, oz, oy, h, base, kind, t, vc) => { // in the plane of the turret: u along Z, v along X+, thickness across; v1.1.0: t, vc = station of the turret
+      const sg = area2(poly) > 0 ? 1 : -1, P3 = (q, s) => { const r = RV(oy + q[1], s, t, vc); return XP(oz + q[0], r[0], r[1]); }, N3 = (nu, nv, ns) => { const r = t ? [nv * Math.cos(t) - ns * Math.sin(t), nv * Math.sin(t) + ns * Math.cos(t)] : [nv, ns]; return [nu, r[0] * cX - r[1] * sX, r[0] * sX + r[1] * cX]; };
+      face(poly.map((q) => P3(q, h)), N3(0, 0, 1), base, 1, kind); face(poly.map((q) => P3(q, -h)), N3(0, 0, -1), base, 1, kind);
       for (let i = 0; i < poly.length; i++) { const p = poly[i], q = poly[(i + 1) % poly.length], du = q[0] - p[0], dv = q[1] - p[1], l = Math.hypot(du, dv); if (l < 1e-6) continue;
-        face([P3(p, -h), P3(q, -h), P3(q, h), P3(p, h)], N3(sg * dv / l, -sg * du / l, 0), base); }
+        face([P3(p, -h), P3(q, -h), P3(q, h), P3(p, h)], N3(sg * dv / l, -sg * du / l, 0), base, 1, kind); }
+    };
+    // v1.1.0: box in the world frame (z along the axis, y up, w towards the viewer), for the headstock
+    const box = (z0, z1, y0, y1, w0, w1, base, kind) => {
+      face([[z1, y0, w0], [z1, y1, w0], [z1, y1, w1], [z1, y0, w1]], [1, 0, 0], base, 1, kind); face([[z0, y0, w0], [z0, y0, w1], [z0, y1, w1], [z0, y1, w0]], [-1, 0, 0], base, 1, kind);
+      face([[z0, y1, w0], [z0, y1, w1], [z1, y1, w1], [z1, y1, w0]], [0, 1, 0], base, 1, kind); face([[z0, y0, w0], [z1, y0, w0], [z1, y0, w1], [z0, y0, w1]], [0, -1, 0], base, 1, kind);
+      face([[z0, y0, w1], [z1, y0, w1], [z1, y1, w1], [z0, y1, w1]], [0, 0, 1], base, 1, kind); face([[z0, y0, w0], [z0, y1, w0], [z1, y1, w0], [z1, y0, w0]], [0, 0, -1], base, 1, kind);
+    };
+    // v1.1.0: box in the plane of the turret (z along the axis, v along X+, s across), for the tailstock body
+    // rotation by t about an axis parallel to Z at v = vc, s = 0 (the turret disc); a zero angle leaves the point where it is
+    const RV = (v, w, t, vc) => { if (!t) return [v, w]; const dv = v - vc, c = Math.cos(t), sn = Math.sin(t); return [vc + dv * c - w * sn, dv * sn + w * c]; };
+    const boxR = (z0, z1, v0, v1, s0, s1, base, kind, t, vc) => { const Q = (z, v, w) => { const r = RV(v, w, t, vc); return XP(z, r[0], r[1]); }, N3 = (nu, nv, ns) => { const r = t ? [nv * Math.cos(t) - ns * Math.sin(t), nv * Math.sin(t) + ns * Math.cos(t)] : [nv, ns]; return [nu, r[0] * cX - r[1] * sX, r[0] * sX + r[1] * cX]; };
+      face([Q(z0, v0, s0), Q(z0, v1, s0), Q(z0, v1, s1), Q(z0, v0, s1)], N3(-1, 0, 0), base, 1, kind); face([Q(z1, v0, s0), Q(z1, v0, s1), Q(z1, v1, s1), Q(z1, v1, s0)], N3(1, 0, 0), base, 1, kind);
+      face([Q(z0, v1, s0), Q(z1, v1, s0), Q(z1, v1, s1), Q(z0, v1, s1)], N3(0, 1, 0), base, 1, kind); face([Q(z0, v0, s0), Q(z0, v0, s1), Q(z1, v0, s1), Q(z1, v0, s0)], N3(0, -1, 0), base, 1, kind);
+      face([Q(z0, v0, s1), Q(z0, v1, s1), Q(z1, v1, s1), Q(z1, v0, s1)], N3(0, 0, 1), base, 1, kind); face([Q(z0, v0, s0), Q(z1, v0, s0), Q(z1, v1, s0), Q(z0, v1, s0)], N3(0, 0, -1), base, 1, kind);
+    };
+    const boxP = (z0, z1, v0, v1, s0, s1, base, kind) => boxR(z0, z1, v0, v1, s0, s1, base, kind, 0, 0);
+    // v1.1.0 (Philippe RAYMOND, 30/12/2026 : « les outils ne sont pas sur la tourelle ») : disc turret of 8 stations, axis parallel to Z,
+    // behind the reference point R ([Rz, Rr] in the plane of the turret), every post with its tool; the station at work faces the spindle
+    // axis. cur = post at work (a fraction while the turret indexes; 1.5 = between two stations when no tool is indexed). Drawn, not
+    // simulated: the engine checks the tool at work, and while the turret indexes the tools that pass through the station at work.
+    let nPosts = 0; const turretDisc = (Rz, Rr, T) => {
+      const RD = 100, AP = RD * Math.cos(Math.PI / 8), vc = Rr - 12 + AP, z0 = Rz - 45, z1 = Rz + 15, cur = T && T.cur != null ? T.cur : 1.5, th0 = -cur * Math.PI / 4;
+      const paint = LK.dim(LK.PAINT, dark), hub = LK.dim(LK.DARK, dark), N3 = (nu, nv, ns) => [nu, nv * cX - ns * sX, nv * sX + ns * cX];
+      const pt = (z, a, r) => XP(z, vc + r * Math.cos(a), r * Math.sin(a)), A = (k) => Math.PI + th0 + (k + 0.5) * Math.PI / 4; // flat k (between A(k-1) and A(k)) faces post k (post 8 for k = 0)
+      for (let k = 0; k < 8; k++) { const a0 = A(k - 1), a1 = A(k), am = (a0 + a1) / 2; // front and back as sectors (painter's order), then the flats
+        face([pt(z0, 0, 0), pt(z0, a1, RD), pt(z0, a0, RD)], N3(-1, 0, 0), paint, 1, 'paint'); face([pt(z1, 0, 0), pt(z1, a0, RD), pt(z1, a1, RD)], N3(1, 0, 0), paint, 1, 'paint');
+        face([pt(z0, a0, RD), pt(z1, a0, RD), pt(z1, a1, RD), pt(z0, a1, RD)], N3(0, Math.cos(am), Math.sin(am)), paint, 1, 'paint'); }
+      face([0, 1, 2, 3, 4, 5, 6, 7].map((k) => pt(z0 - 0.5, A(k), 24)), N3(-1, 0, 0), hub, 1, 'steel'); // clamping nut
+      const o = XP(0, vc, 0); band(z1, 46, z1 + 45, 46, 0, 1, paint, 24, [o[1], o[2]], 0, 'paint'); // hub, then the housing of the turret on the cross slide
+      boxR(z1 + 45, z1 + 175, vc - 80, vc + 95, -100, 80, paint, 'paint', 0, 0);
+      for (const q of (T && T.posts) || []) {
+        const t = (q.post - cur) * Math.PI / 4, tz = Rz - q.g[1], tv = Rr - q.g[0] / 2;
+        if (q.kind === 'drill' || q.kind === 'centre' || q.kind === 'bore') { const av = q.kind === 'bore' ? tv - 11 : tv; boxR(z0 - 34, z0, av - 18, Rr - 6, -18, 18, steel.map((c) => Math.round(c * 0.82)), 'steel', t, vc); } // axial holder at its station
+        if (q.active && !T.indexing) continue; // the tool at work is drawn with the tool (S.tool)
+        nPosts++;
+        if (q.kind === 'drill' || q.kind === 'centre') { const r = RV(tv, 0, t, vc), w = XP(0, r[0], r[1]), off = [w[1], w[2]]; for (const p of q.draw) revolve(p, insert, 24, tz, off, 'coat'); for (const p of q.body) revolve(p, holder, 24, tz, off, 'oxide'); }
+        else { for (const p of q.body) prism(p, tz, tv, q.kind === 'groove' || q.kind === 'part' ? 5 : 8, holder, 'oxide', t, vc); for (const p of q.draw) prism(p, tz, tv, 2.4, insert, 'coat', t, vc); }
+      }
     };
     // Box in the frame of a jaw at the angle t: z in [z0, z1], radial r in [r0, r1], across s in [-hs, hs].
-    const jaw = (t, z0, z1, r0, r1, hs, base) => {
+    const jaw = (t, z0, z1, r0, r1, hs, base, kind) => {
       const ct = Math.cos(t), st = Math.sin(t), X = (z, r, s) => [z, r * ct - s * st, r * st + s * ct], rad = [0, ct, st], tan = [0, -st, ct];
       const v = (z, r, s) => X(z, r, s);
-      face([v(z1, r0, -hs), v(z1, r1, -hs), v(z1, r1, hs), v(z1, r0, hs)], [1, 0, 0], base);
-      face([v(z0, r0, -hs), v(z0, r0, hs), v(z0, r1, hs), v(z0, r1, -hs)], [-1, 0, 0], base);
-      face([v(z0, r1, -hs), v(z0, r1, hs), v(z1, r1, hs), v(z1, r1, -hs)], rad, base);
-      face([v(z0, r0, -hs), v(z1, r0, -hs), v(z1, r0, hs), v(z0, r0, hs)], rad.map((x) => -x), base);
-      face([v(z0, r0, hs), v(z1, r0, hs), v(z1, r1, hs), v(z0, r1, hs)], tan, base);
-      face([v(z0, r0, -hs), v(z0, r1, -hs), v(z1, r1, -hs), v(z1, r0, -hs)], tan.map((x) => -x), base);
+      face([v(z1, r0, -hs), v(z1, r1, -hs), v(z1, r1, hs), v(z1, r0, hs)], [1, 0, 0], base, 1, kind);
+      face([v(z0, r0, -hs), v(z0, r0, hs), v(z0, r1, hs), v(z0, r1, -hs)], [-1, 0, 0], base, 1, kind);
+      face([v(z0, r1, -hs), v(z0, r1, hs), v(z1, r1, hs), v(z1, r1, -hs)], rad, base, 1, kind);
+      face([v(z0, r0, -hs), v(z1, r0, -hs), v(z1, r0, hs), v(z0, r0, hs)], rad.map((x) => -x), base, 1, kind);
+      face([v(z0, r0, hs), v(z1, r0, hs), v(z1, r1, hs), v(z0, r1, hs)], tan, base, 1, kind);
+      face([v(z0, r0, -hs), v(z0, r1, -hs), v(z1, r1, -hs), v(z1, r0, -hs)], tan.map((x) => -x), base, 1, kind);
     };
     const n0 = faces.length;
-    const steel = rgbOf(color('steel')), jawC = steel.map((v) => Math.min(255, Math.round(v * 1.18))), metal = rgbOf(color('blanktop')), insert = rgbOf(color('run')), holder = rgbOf(color('muted'));
-    // Chuck: front of the body, its face, three stepped jaws on the bar.
-    band(0, M.chuck.r, M.chuck.z1, M.chuck.r, 0, 1, steel, 40); // body from the spindle nose (machine Z0, origin M) to its face
-    ring(M.chuck.z1, Math.max(R0, 8), M.chuck.r, 1, steel, 40, 4);
+    // v1.1.0: steel of the machine, the workpiece in the colour of its material (raw skin / machined), gold-coated cutting parts, black-oxide holders
+    const steel = LK.dim(LK.STEEL, dark), jawC = steel.map((v) => Math.min(255, Math.round(v * 1.1))), insert = LK.dim(LK.COAT, dark), holder = LK.dim(LK.OXIDE, dark);
+    const matM = LK.dim(LK.part(S.mat, true), dark), matR = LK.dim(LK.part(S.mat, false), dark);
+    // Chuck: body with a chamfered edge, its face with a darker centre, three stepped jaws on the bar.
+    band(0, M.chuck.r, M.chuck.z1 - 4, M.chuck.r, 0, 1, steel, 64, 0, 0, 'steel'); // body from the spindle nose (machine Z0, origin M) to its face
+    { const dzc = 4, l = Math.hypot(dzc, dzc); band(M.chuck.z1 - dzc, M.chuck.r, M.chuck.z1, M.chuck.r - dzc, dzc / l, dzc / l, steel, 64, 0, 0, 'steel'); }
+    ring(M.chuck.z1, Math.max(R0, 8), M.chuck.r - 4, 1, steel, 64, 3, 'steel');
     for (let j = 0; j < 3; j++) { const t = spin + j * 2 * Math.PI / 3, rs = Math.max(R0, 3);
-      jaw(t, M.jaws.z0, M.jaws.z1, rs, rs + 14, 10, jawC); jaw(t, M.jaws.z0, M.jaws.z1 - 6, rs + 14, Math.min(M.jaws.rOut, rs + 34), 10, jawC); } // stepped jaw, drawn shorter than the real one
+      jaw(t, M.jaws.z0, M.jaws.z1, rs, rs + 14, 10, jawC, 'steel'); jaw(t, M.jaws.z0, M.jaws.z1 - 6, rs + 14, Math.min(M.jaws.rOut, rs + 34), 10, jawC, 'steel'); } // stepped jaw, drawn shorter than the real one
     // The part as it is now (the bar in the jaws is seen between them); the part cut off, 10 mm away.
-    const solid = (st, dz) => {
+    const solid = (st, dz) => { // v1.1.0: raw skin where the bar is still at its stock Ø, bore or face; machined (bright) elsewhere
       const R = runs(st).filter((q) => q.z1 > M.jaws.z0).map((q) => ({ ...q, z0: Math.max(q.z0, M.jaws.z0) })); if (!R.length) return;
-      const step = Math.max(1, Math.ceil(R.length / 160)), Rc = [];
+      const step = Math.max(1, Math.ceil(R.length / 160)), Rc = [], ro0 = full.d / 2 - 0.01, ri0 = (full.di || 0) / 2 + 0.01;
       for (let i = 0; i < R.length; i += step) { const g = R.slice(i, i + step), w = g.reduce((m, q) => m + (q.z1 - q.z0), 0); Rc.push({ z0: g[0].z0, z1: g[g.length - 1].z1, ro: g.reduce((m, q) => m + q.ro * (q.z1 - q.z0), 0) / w, ri: g.reduce((m, q) => m + q.ri * (q.z1 - q.z0), 0) / w }); }
+      const MC = (m) => (m ? matM : matR), KD = (m) => (m ? 'machined' : 'raw');
       let prev = null;
       for (const q of Rc) {
         const joined = prev && Math.abs(prev.z1 - q.z0) < 1e-6, cone = joined && Math.abs(prev.ro - q.ro) < 0.06 * Math.max(1, q.z1 - q.z0);
-        if (cone) { const dzq = q.z1 - q.z0, drq = q.ro - prev.ro, l = Math.hypot(dzq, drq) || 1; band(q.z0 + dz, prev.ro, q.z1 + dz, q.ro, -drq / l, dzq / l, metal, 44); }
-        else band(q.z0 + dz, q.ro, q.z1 + dz, q.ro, 0, 1, metal, 44);
-        if (q.ri > 1e-3) band(q.z0 + dz, q.ri, q.z1 + dz, q.ri, 0, -1, metal, 44);
-        if (!joined) ring(q.z0 + dz, q.ri, q.ro, -1, metal, 44);
-        else if (!cone) ring(q.z0 + dz, Math.min(prev.ro, q.ro), Math.max(prev.ro, q.ro), prev.ro > q.ro ? 1 : -1, metal, 44);
-        if (joined && Math.abs(prev.ri - q.ri) > 1e-3) ring(q.z0 + dz, Math.min(prev.ri, q.ri), Math.max(prev.ri, q.ri), prev.ri > q.ri ? -1 : 1, metal, 44);
+        if (cone) { const dzq = q.z1 - q.z0, drq = q.ro - prev.ro, l = Math.hypot(dzq, drq) || 1, m = q.ro < ro0 || prev.ro < ro0; band(q.z0 + dz, prev.ro, q.z1 + dz, q.ro, -drq / l, dzq / l, MC(m), 64, 0, 0, KD(m)); }
+        else { const m = q.ro < ro0; band(q.z0 + dz, q.ro, q.z1 + dz, q.ro, 0, 1, MC(m), 64, 0, 0, KD(m)); }
+        if (q.ri > 1e-3) { const m = q.ri > ri0; band(q.z0 + dz, q.ri, q.z1 + dz, q.ri, 0, -1, MC(m), 64, 0, 0, KD(m)); }
+        if (!joined) { const m = q.z0 > M.jaws.z0 + 0.01; ring(q.z0 + dz, q.ri, q.ro, -1, MC(m), 64, 1, KD(m)); }
+        else if (!cone) ring(q.z0 + dz, Math.min(prev.ro, q.ro), Math.max(prev.ro, q.ro), prev.ro > q.ro ? 1 : -1, matM, 64, 1, 'machined');
+        if (joined && Math.abs(prev.ri - q.ri) > 1e-3) ring(q.z0 + dz, Math.min(prev.ri, q.ri), Math.max(prev.ri, q.ri), prev.ri > q.ri ? -1 : 1, matM, 64, 1, 'machined');
         prev = q;
       }
-      if (prev) ring(prev.z1 + dz, prev.ri, prev.ro, 1, metal, 44);
+      if (prev) { const m = dz !== 0 || prev.z1 < full.z1 - 0.01; ring(prev.z1 + dz, prev.ri, prev.ro, 1, MC(m), 64, 1, KD(m)); }
     };
     const nChuck = faces.length - n0; solid(full, 0); if (fallen) solid({ ...fallen, z1: fallen.z0 + fallen.n * fallen.dz }, GAP); const nPart = faces.length - n0 - nChuck;
-    // Tailstock: point, quill and body, solids of revolution.
-    const nT0 = faces.length; if (S.tail) for (const p of S.tail) revolve(p, steel, 32, 0, 0); const nTail = faces.length - nT0;
+    // Tailstock: point, centre, quill and nose of the body, solids of revolution; v1.1.0: the body (last piece) is a cast housing seated
+    // on the bed (box around the obstacle of the engine, r 70: the same zone is checked), drawn as far as a tool can reach.
+    const nT0 = faces.length;
+    if (S.tail) { const n = S.tail.length, paint = LK.dim(LK.PAINT, dark);
+      S.tail.forEach((p, i) => { if (i < n - 1 || n < 4) { revolve(p, steel, 40, 0, 0, 'steel'); return; }
+        const z0 = Math.min(...p.map((q) => q[0])), r = Math.max(...p.map((q) => q[1])) + 2, z1 = Math.min(Math.max(...p.map((q) => q[0])), Math.max(z0 + 240, 600));
+        boxP(z0, z1, -r, r, -r - 40, r, paint, 'paint'); }); }
+    const nTail = faces.length - nT0;
     // Tool: on the axis (drill, centre drill), a solid of revolution; otherwise insert and holder, extruded across.
     if (S.tool) {
       const { tip, draw: dr, body, kind } = S.tool;
-      if (kind === 'drill' || kind === 'centre') { const off = [tip[1] * cX, tip[1] * sX]; for (const p of dr) revolve(p, insert, 24, tip[0], off); for (const p of body) revolve(p, holder, 24, tip[0], off); }
-      else { for (const p of body) prism(p, tip[0], tip[1], kind === 'groove' || kind === 'part' ? 5 : 8, holder); for (const p of dr) prism(p, tip[0], tip[1], 2.4, insert); }
+      if (kind === 'drill' || kind === 'centre') { const off = [tip[1] * cX, tip[1] * sX]; for (const p of dr) revolve(p, insert, 32, tip[0], off, 'coat'); for (const p of body) revolve(p, holder, 32, tip[0], off, 'oxide'); }
+      else { for (const p of body) prism(p, tip[0], tip[1], kind === 'groove' || kind === 'part' ? 5 : 8, holder, 'oxide'); for (const p of dr) prism(p, tip[0], tip[1], 2.4, insert, 'coat'); }
     }
-    last3d = { faces: faces.length, chuck: nChuck, part: nPart, tool: faces.length - nT0 - nTail, tail: nTail, spin, fallen: !!fallen, toolKind: S.tool ? S.tool.kind : null };
+    // v1.1.0: the machine around the part, for credibility: headstock behind the chuck, turret disc behind the tool (not simulated)
+    const nM0 = faces.length; if (!fixed) { const hs = M.chuck.r * 1.25, pc = LK.dim(LK.PAINT, dark); box(-150, -1, -hs, hs, -hs, hs, pc, 'paint'); }
+    if (!fixed && S.ref && S.ref.length === 2) turretDisc(S.ref[0], S.ref[1], S.turret); // v1.1.0: the disc and the tools of every post
+    const nMach = faces.length - nM0;
+    last3d = { faces: faces.length, chuck: nChuck, part: nPart, tool: faces.length - nT0 - nTail - nMach, tail: nTail, machine: nMach, posts: nPosts, indexing: !!(S.turret && S.turret.indexing), mat: S.mat || null, raw: kinds.raw, machined: kinds.machined, look: { raw: LK.css(matR), mach: LK.css(matM) }, dark, spin, fallen: !!fallen, toolKind: S.tool ? S.tool.kind : null };
     faces.sort((p, q) => p.d - q.d);
-    for (const f of faces) { ctx.beginPath(); f.p.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); ctx.fillStyle = f.c; ctx.fill(); ctx.strokeStyle = f.c; ctx.lineWidth = 0.5; ctx.stroke(); }
+    for (const f of faces) { ctx.beginPath(); f.p.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); let fs = f.c;
+      if (f.g && Math.hypot(f.g[2] - f.g[0], f.g[3] - f.g[1]) > 0.4) { fs = ctx.createLinearGradient(f.g[0], f.g[1], f.g[2], f.g[3]); fs.addColorStop(0, f.g[4]); fs.addColorStop(1, f.g[5]); }
+      ctx.fillStyle = fs; ctx.fill(); ctx.strokeStyle = fs; ctx.lineWidth = f.g ? 1.3 : 0.9; ctx.lineJoin = 'round'; ctx.stroke(); } // v1.1.0: wider seams, no light grid between faces
     // Preview: end-of-program outline along the top of the part (green dashes).
     if (S.previewStock) { ctx.strokeStyle = color('yes'); ctx.lineWidth = 1.8; ctx.setLineDash([4, 3]); ctx.beginPath(); let p2 = null;
       for (const q of runs(S.previewStock)) { if (q.z1 <= M.jaws.z1) continue; const a0 = P(...XP(Math.max(q.z0, M.jaws.z1), q.ro)), b0 = P(...XP(q.z1, q.ro));
@@ -6052,7 +6226,7 @@ const T = {
   cutNote: ["Valeurs de départ de fabricants d'outils ou du référent métier (source de chaque valeur au survol de la ligne et sous le tableau), à adapter à la machine, à l'outil et au montage : jamais des recommandations. Formules : N = 1000 × Vc / (π × D) et Vf = f × N.", 'Starting values from tool manufacturers or the subject expert (source of each value when hovering the row and under the table), to adapt to the machine, the tool and the set-up: never recommendations. Formulas: N = 1000 × Vc / (π × D) and Vf = f × N.'],
   stock: ['Brut cylindrique (mm)', 'Cylindrical stock (mm)'], sd: ['Diamètre', 'Diameter'], sdi: ['Ø intérieur (0 = plein)', 'Bore Ø (0 = solid)'], sl: ['Longueur', 'Length'], ss: ['Sortie des mors', 'Out of the jaws'],
   stockTxt: ['La face des mors est à Z 95. La partie serrée doit faire au moins 10 mm ; au-delà de 95 mm serrés, le brut passe dans la broche (Ø 52 au plus).', 'The jaw face is at Z 95. At least 10 mm must be clamped; with more than 95 mm clamped, the stock goes into the spindle bore (Ø52 at most).'],
-  tail: ['Utiliser la contre-pointe', 'Use the tailstock'], tailTxt: ["Fourreau rentré, la pointe est à 90 mm de la face (le corps est derrière) ; M21 sort le fourreau jusqu'à la face (il faut un trou de centre), M22 le rentre. Version simple : ni flexion de la pièce ni effort de serrage.", 'With the quill in, the point is 90 mm from the face (the body is behind it); M21 moves the quill out to the face (a centre hole is needed), M22 retracts it. Simple version: no part deflection, no clamping force.'],
+  tail: ['Utiliser la contre-pointe', 'Use the tailstock'], tailTxt: ["Fourreau rentré, la pointe est à 90 mm de la face (le corps est derrière) ; M21 sort le fourreau jusqu'à la face, M22 le rentre. Contre-pointe cochée, le brut arrive dressé, avec son trou de centre (fait à une phase précédente : foret à centrer Ø2,5, cône d'environ Ø5,3 sur la face) : M21 peut venir tout de suite (brut plein seulement). Rappel des bonnes habitudes : le trou de centre se fait sur une face dressée, au foret à centrer, sur l'axe (X0) et en vitesse fixe (G97), assez profond pour que le cône à 60° apparaisse sur la face (au moins Ø2 à 0,5 mm sous la face dans le simulateur), sans aller jusqu'au corps du foret, qui ferait un lamage où la pointe porterait sur une arête ; sinon E124. Version simple : ni flexion de la pièce ni effort de serrage.", 'With the quill in, the point is 90 mm from the face (the body is behind it); M21 moves the quill out to the face, M22 retracts it. With the tailstock ticked, the stock comes faced, with its centre hole (made at a previous phase: Ø2.5 centre drill, cone of about Ø5.3 on the face): M21 can come at once (solid stock only). Good habits: a centre hole is made on a faced end, with the centre drill, on the axis (X0) and at a fixed speed (G97), deep enough for the 60° cone to show on the face (at least Ø2 at 0.5 mm below the face in the simulator), without reaching the body of the drill, which would make a counterbore where the point bears on an edge; otherwise E124. Simple version: no part deflection, no clamping force.'],
   applyStock: ['Appliquer le brut', 'Apply stock'], /* v0.7.30 */ blankRule: ["Les dimensions indiquent où se trouve la matière une fois le brut positionné. Après toute modification du brut ou du serrage, l'origine G54 active ne bouge pas : vérifiez-la (étape 4), ainsi que les dégagements et la profondeur réellement usinée.", 'The dimensions say where the material is once the stock is in place. After any change of the stock or of the clamping, the active G54 origin does not move: check it (step 4), with the clearances and the depth really machined.'], g54Keep: ['Annuler ce choix', 'Cancel this choice'], /* v1.0.1 */ g54Other: ['Autre cote', 'Other value'], g54Where: ["Où placer l'origine pièce W (Z0) ?", 'Where to put the work origin W (Z0)?'], /* v0.7.31 */ pendRevert: ['Rétablir le brut appliqué', 'Restore the applied stock'], pendStay: ["Rester à l'étape 2", 'Stay at step 2'], stlTitle: ['Pièce cible (STL, facultatif)', 'Target part (STL, optional)'],
   stlTxt: ["La pièce finie exportée de la CAO s'affiche sur la coupe (demi-section, en pointillé vert) et dans la vue 3D, la face droite sur l'origine pièce Z0 : on compare la pièce obtenue à la pièce voulue. Aucune comparaison automatique. Le fichier n'est pas enregistré dans le projet.", 'The finished part exported from CAD is shown on the section (half section, green dashes) and in the 3D view, its right face on the work origin Z0: you compare the part obtained with the part wanted. No automatic comparison. The file is not saved in the project.'],
   stlLoad: ['Charger un STL', 'Load an STL'], stlClear: ['Retirer', 'Remove'], stlAxis: ["Axe de la pièce dans le fichier", 'Part axis in the file'], stlFlip: ['Retourner la pièce', 'Turn the part round'], stlAlign: ['Face droite sur Z0', 'Right face on Z0'], turretHint: ['Cliquez sur un poste pour y préparer un outil.', 'Click a post to prepare a tool there.'],
@@ -6273,12 +6447,14 @@ function texts() { $$('#latheLayout [data-lt]').forEach((el) => { el.textContent
 function scene() {
   const q = toolAt(state, state.loadedTool), pos = anim ? anim.pos : state.pos;
   let tool = null;
-  if (q) { const sh = Lt.toolShape(q), g = q.gauge; tool = { tip: [pos[1] - g[1], (pos[0] - g[0]) / 2], draw: sh.draw, body: sh.body, kind: q.type }; }
+  const ix = anim && anim.index; // v1.1.0: while the turret indexes, every tool turns with the disc (no tool at work)
+  if (q && !ix) { const sh = Lt.toolShape(q), g = q.gauge; tool = { tip: [pos[1] - g[1], (pos[0] - g[0]) / 2], draw: sh.draw, body: sh.body, kind: q.type }; }
+  const turret = { cur: ix ? ix.from + ix.dir * ix.n * ix.f : state.loadedTool, indexing: !!ix, posts: state.tools.map((t) => { const sh = Lt.toolShape(t); return sh ? { post: t.post, kind: t.type, g: t.gauge, draw: sh.draw, body: sh.body, active: t.post === state.loadedTool } : null; }).filter(Boolean) };
   const tail = state.tailstock.enabled ? Lt.tailPolys(state) : null;
   return { machine: M, stock: anim && anim.stock ? anim.stock : state.stock, previewStock: ui.step === 6 && previewInfo ? previewInfo.stock : null, segments, preview: ui.step === 6 && preview ? preview : null,
-    g54: state.g54Defined ? state.g54Z : null, tool, ref: [pos[1], pos[0] / 2], tail, labels: { toolOut: L('outil', 'tool'), arcs: L('vu de dessus : G02 ↻  G03 ↺', 'seen from above: G02 ↻  G03 ↺'), section: L('Coupe XZ · moitié haute : côté tourelle arrière', 'XZ section · upper half: rear turret side'), d3: L('Vue 3D · glisser pour tourner autour de la pièce', '3D view · drag to turn around the part'), spin: L('rotation : sens de la broche, vitesse illustrative', 'rotation: direction of the spindle, illustrative speed'), d3fallen: L('Pièce tronçonnée, dessinée 10 mm à côté de la barre pour être vue', 'Part cut off, drawn 10 mm from the bar to be seen'), fallen: L('pièce tronçonnée', 'part cut off'),
+    g54: state.g54Defined ? state.g54Z : null, tool, turret, ref: [pos[1], pos[0] / 2], tail, labels: { toolOut: L('outil', 'tool'), arcs: L('vu de dessus : G02 ↻  G03 ↺', 'seen from above: G02 ↻  G03 ↺'), section: L('Coupe XZ · moitié haute : côté tourelle arrière', 'XZ section · upper half: rear turret side'), d3: L('Vue 3D · glisser pour tourner autour de la pièce', '3D view · drag to turn around the part'), spin: L('rotation : sens de la broche, vitesse illustrative', 'rotation: direction of the spindle, illustrative speed'), d3fallen: L('Pièce tronçonnée, dessinée 10 mm à côté de la barre pour être vue', 'Part cut off, drawn 10 mm from the bar to be seen'), fallen: L('pièce tronçonnée', 'part cut off'),
       dropped: (k) => L('Cycle : ' + (k > 1 ? S.ni(k) + ' premiers segments non gardés' : 'premier segment non gardé'), 'Cycle: ' + (k > 1 ? 'first ' + S.ni(k) + ' segments' : 'first segment') + ' not kept'), pvAll: L('l\'aperçu (étape 6) garde tout le tracé', 'the preview (step 6) keeps the whole path') }, dropped: segments.dropped || 0,
-    previewLabel: ui.step === 6 && preview ? L('APERÇU', 'PREVIEW') : null, animating: !!anim || running, stl: stlScene(), spin: state.spindleState !== 'OFF' ? state.spindleState : null, coolant: !!state.coolant }; // v0.7.9: coolant jet, as on the mill
+    previewLabel: ui.step === 6 && preview ? L('APERÇU', 'PREVIEW') : null, animating: !!anim || running, stl: stlScene(), mat: ui.material /* v1.1.0: colour of the part */, spin: state.spindleState !== 'OFF' ? state.spindleState : null, coolant: !!state.coolant }; // v0.7.9: coolant jet, as on the mill
 }
 
 // ---------- rendering ----------
@@ -6369,6 +6545,7 @@ function applyStock() {
   const r = Lt.makeStock(d);
   if (!r.ok) { const why = { diameter: L('Ø de 10 à 200 mm', 'Ø from 10 to 200 mm'), bore: L('Ø intérieur de 0 à Ø − 2', 'bore from 0 to Ø − 2'), length: L('longueur de 10 à 400 mm', 'length from 10 to 400 mm'), stickout: L('sortie de 5 mm à longueur − 10', 'stick-out from 5 mm to length − 10'), reach: L('sortie trop longue', 'stick-out too long'), 'spindle bore': L('plus de 95 mm serrés : le brut passe dans la broche, Ø 52 au plus', 'more than 95 mm clamped: the stock goes into the spindle, Ø52 at most') }[r.reason] || r.reason;
     return status(L('Brut refusé : ', 'Stock refused: ') + why, 'err'); }
+  if ($('lsTail').checked) r.stock = Lt.centredStock(r.stock); // v1.1.0: with the tailstock, the stock is faced and centred (previous phase)
   const tail = { enabled: $('lsTail').checked, out: false, apexIn: r.stock.z1 + M.quill.gap, apexOut: r.stock.z1 }, hit = toolInStock(r.stock, tail);
   if (hit === 'M05') return status(L('Brut refusé : la broche tourne. Arrêtez-la d\'abord (M05).', 'Stock refused: the spindle is turning. Stop it first (M05).'), 'err');
   if (hit) return status(L('Brut refusé (' + hit + ') : l\'outil en travail serait dans la matière ou contre le mandrin. Dégagez-le d\'abord (MDI ou JOG).', 'Stock refused (' + hit + '): the working tool would be in the material or against the chuck. Retract it first (MDI or JOG).'), 'err');
@@ -6661,6 +6838,18 @@ function w305(before, r) {
   return TC.check(q, ui.material, s, sg.cutDiam || 0, sg.ap || 0, Lt, S.getLang());
 }
 function animate(before, r) {
+  // v1.1.0: the turret turns the short way to the new post (as the engine checks it), before the moves of the block
+  const speed = Number($('lSpeed') ? $('lSpeed').value : 2), P = Lt.MACHINE.posts, a0 = before.loadedTool, a1 = r.state.loadedTool;
+  if (speed && a0 != null && a1 != null && a0 !== a1 && !animRush) {
+    const fwd = (a1 - a0 + P) % P, dir = fwd <= P / 2 ? 1 : -1, n = dir > 0 ? fwd : P - fwd, dur = (250 + 110 * n) / speed, t0 = performance.now(), tok = ++animToken;
+    anim = { pos: before.pos, stock: null, index: { from: a0, dir, n, f: 0 } };
+    return new Promise((resolve) => { function frame(now) { if (tok !== animToken) return resolve();
+      const f = animRush ? 1 : Math.min(1, (now - t0) / dur); anim = { pos: before.pos, stock: null, index: { from: a0, dir, n, f: f * f * (3 - 2 * f) } }; view.draw();
+      if (f < 1) requestAnimationFrame(frame); else { anim = null; resolve(animateMoves(before, r)); } } requestAnimationFrame(frame); });
+  }
+  return animateMoves(before, r);
+}
+function animateMoves(before, r) {
   const speed = Number($('lSpeed') ? $('lSpeed').value : 2), segs = (r.segments || []).filter((sg) => sg.ref && sg.ref.length > 1 && !sg.internal);
   if (!segs.length || !speed) { anim = null; view.draw(); return Promise.resolve(); }
   const pts = []; for (const sg of segs) for (const p of sg.ref) pts.push(p);
@@ -6943,7 +7132,7 @@ function resumeChoice(how) {
   else { addLog(LL('Reprise au bloc N' + (state.programCounter + 1) + ' (choix explicite)', 'Resume at block N' + (state.programCounter + 1) + ' (explicit choice)')); ui.cycleResumes = (ui.cycleResumes || 0) + 1; }
   ui.interrupted = null; return kind === 'step' ? singleBlock() : startCycle();
 }
-function restock() { if (setupLocked()) return; const r = Lt.makeStock(ui.stockDef); if (!r.ok) return;
+function restock() { if (setupLocked()) return; const r = Lt.makeStock(ui.stockDef); if (!r.ok) return; if (ui.tail) r.stock = Lt.centredStock(r.stock); // v1.1.0
   { const hit = toolInStock(r.stock); // the tool must be clear of the fresh stock
     if (hit) return status(hit === 'M05' ? L('Brut neuf refusé : la broche tourne. Arrêtez-la d\'abord (M05).', 'Fresh stock refused: the spindle is turning. Stop it first (M05).') : L('Brut neuf refusé (' + hit + ') : l\'outil serait dans la matière. Dégagez-le d\'abord.', 'Fresh stock refused (' + hit + '): the tool would be in the material. Retract it first.'), 'err'); } state = { ...state, stock: r.stock, programCounter: 0, tailstock: { ...state.tailstock, out: false, apexIn: r.stock.z1 + M.quill.gap, apexOut: r.stock.z1 } }; segments = []; invalidateSim(); ui.alarmLine = null; addLog(LL('Brut neuf monté', 'Fresh stock clamped')); status(L('Brut neuf : la pièce repart du brut de l\'étape 2.', 'Fresh stock: the part starts again from the step 2 stock.')); render(); }
 // ---------- step 8: report, save, open ----------
@@ -7059,6 +7248,7 @@ function check(d) {
   if (![sd.d, sd.length, sd.stickout].every(isNum) || !(sd.di === undefined || isNum(sd.di))) throw Error(L('brut invalide (nombres attendus)', 'invalid stock (numbers expected)'));
   if (!(isNum(u.g54Z) && u.g54Z >= 0 && u.g54Z <= 600)) throw Error(L('origine G54 invalide (Z de 0 à 600 mm attendu)', 'invalid G54 origin (Z from 0 to 600 mm expected)'));
   const r = Lt.makeStock({ d: sd.d, di: sd.di || 0, length: sd.length, stickout: sd.stickout }); if (!r.ok) throw Error(L('brut invalide', 'invalid stock'));
+  if (u.tail === true) r.stock = Lt.centredStock(r.stock); // v1.1.0: with the tailstock, the stock is faced and centred
   const n = fresh(); n.stock = r.stock; n.tools = Array.isArray(u.tools) ? u.tools : []; n.offsets = u.offsets && typeof u.offsets === 'object' ? u.offsets : {}; n.g54Z = u.g54Z; n.g54Defined = u.g54Defined === true;
   n.tailstock = { enabled: u.tail === true, out: false, apexIn: r.stock.z1 + M.quill.gap, apexOut: r.stock.z1 };
   const v = Lt.setupCheck(n); if (!v.ok) throw Error('V001 ' + v.reason);
@@ -7259,7 +7449,7 @@ sh('limites', 'both', 0, 'limites modele simulation fiabilite limits model accur
 sh('docteur', 'both', 0, 'expert cn docteur assistant aide fiches sommaire toutes help sheets index all', ['Expert CN : ce qu\'il fait, ce qu\'il ne fait pas', 'Expert CN: what he does and does not do'],
   [`Expert CN répond à partir de fiches écrites, classées par thème (bouton « Toutes les fiches ») : il ne fabrique aucune réponse. Il propose la démo pas à pas et le guide ; le guide regarde l'étape et l'état de la machine, pas votre programme ligne à ligne. Ses fiches sont un point de départ, à faire valider par votre professeur.`, `Expert CN answers from written sheets, sorted by topic ("All sheets" button): he makes up no answer. He offers the step-by-step demo and the guide; the guide looks at the step and the state of the machine, not at your program line by line. His sheets are a starting point, to be checked by your teacher.`]);
 sh('vue3d', 'both', 0, 'vue 3d tourner zoomer zoom coupe suivre outil trajet couleur view rotate section follow path colour', ['La vue 3D : tourner, zoomer, lire les trajets', 'The 3D view: rotate, zoom, read the paths'],
-  [`Glissez pour tourner, molette pour zoomer, Maj + glisser (ou clic droit) pour déplacer, double-clic pour recentrer. Les boutons Pièce, Iso, Dessus et Face donnent des vues toutes faites. Légende : rapide en pointillé orange, avance en trait bleu, trajet interne du changement d'outil en pointillé fin. Au fraisage, la vue cadre la pièce (et l'outil quand il est proche ; sinon une flèche « outil » au bord indique où il est) ; elle montre la table et ses rainures, le nez de broche, l'outil avec la forme de son bout, sa longueur utile et ses goujures (qui tournent dans le sens de la broche, horaire vu de dessus en M03 ; vitesse illustrative), l'étau (deux mors et deux cales sous le brut, contrôlés : E132 ; sans étau, des cales en pointillé non simulées sous un brut surélevé), le jet d'arrosage après M08 (effet non calculé) et les repères M (origine machine) et W (G54) avec X, Y et Z. La matière enlevée par les 6 derniers blocs est colorée, « Coupe » montre la profondeur des passes et « Suivre l'outil » garde l'outil au centre. Au tour, la vue 3D montre le mandrin et ses mors (qui tournent quand la broche tourne), la pièce usinée, l'outil, la contre-pointe, les trajets, le jet d'arrosage après M08 et les repères M (origine machine) et W (G54) ; le menu « Banc » choisit un banc plat ou incliné (30°, 45° ou 60°), X+ allant vers la tourelle, à l'arrière. La vue « Coupe » (plan XZ) suit l'outil et montre le rayon de bec. Sur un écran tactile : glisser pour tourner, pincer pour zoomer.`, `Drag to rotate, wheel to zoom, Shift + drag (or right click) to pan, double click to recentre. The Part, Iso, Top and Front buttons give ready-made views. Legend: rapid in dashed orange, feed in solid blue, internal tool-change path in fine dots. When milling, the view frames the part (and the tool when it is near; otherwise a "tool" arrow on the edge shows where it is); it shows the table and its slots, the spindle nose, the tool with the shape of its end, its cutting length and its flutes (turning in the direction of the spindle, clockwise seen from above with M03; illustrative speed), the vice (two jaws and two parallels under the stock, checked: E132; without the vice, parallels in dashes, not simulated, under a raised stock), the coolant jet after M08 (effect not computed) and the origins M (machine) and W (G54) with X, Y and Z. The material removed by the last 6 blocks is coloured, "Section" shows the depth of the passes and "Follow tool" keeps the tool in the centre. On the lathe, the 3D view shows the chuck and its jaws (turning while the spindle turns), the machined part, the tool, the tailstock, the paths, the coolant jet after M08 and the origins M (machine) and W (G54); the "Bed" menu chooses a flat or slant bed (30°, 45° or 60°), X+ going towards the turret, at the back. The "Section" view (XZ plane) follows the tool and shows the nose radius. On a touch screen: drag to rotate, pinch to zoom.`]);
+  [`Glissez pour tourner, molette pour zoomer, Maj + glisser (ou clic droit) pour déplacer, double-clic pour recentrer. Les boutons Pièce, Iso, Dessus et Face donnent des vues toutes faites. Légende : rapide en pointillé orange, avance en trait bleu, trajet interne du changement d'outil en pointillé fin. Au fraisage, la vue cadre la pièce (et l'outil quand il est proche ; sinon une flèche « outil » au bord indique où il est) ; elle montre la table et ses rainures, le nez de broche, l'outil avec la forme de son bout, sa longueur utile et ses goujures (qui tournent dans le sens de la broche, horaire vu de dessus en M03 ; vitesse illustrative), l'étau (deux mors et deux cales sous le brut, contrôlés : E132 ; sans étau, des cales en pointillé non simulées sous un brut surélevé), le jet d'arrosage après M08 (effet non calculé) et les repères M (origine machine) et W (G54) avec X, Y et Z. Depuis la v1.1, la pièce prend la couleur du matériau choisi à l'étape 2 : la peau du brut est plus terne, la surface usinée plus claire et brillante (couleurs indicatives). La matière enlevée par les 6 derniers blocs est colorée, « Coupe » montre la profondeur des passes et « Suivre l'outil » garde l'outil au centre. Au tour, la vue 3D montre le mandrin et ses mors (qui tournent quand la broche tourne), la pièce usinée, l'outil, la contre-pointe, les trajets, le jet d'arrosage après M08 et les repères M (origine machine) et W (G54) ; le menu « Banc » choisit un banc plat ou incliné (30°, 45° ou 60°), X+ allant vers la tourelle, à l'arrière. La vue « Coupe » (plan XZ) suit l'outil et montre le rayon de bec. Au tour, le carter de la broche, la tourelle et les outils des autres postes, au fraisage la tête de broche, la vis et la manivelle de l'étau et le magasin d'outils sont dessinés pour situer la machine : ils ne sont pas simulés (aucune collision contrôlée avec eux ; au tour, seuls les outils qui passent au poste de travail pendant l'indexation sont contrôlés). L'indexation de la tourelle tourne par le chemin le plus court. La contre-pointe (pointe, cône Morse, fourreau, corps) est dessinée telle qu'elle est contrôlée. Sur un écran tactile : glisser pour tourner, pincer pour zoomer.`, `Drag to rotate, wheel to zoom, Shift + drag (or right click) to pan, double click to recentre. The Part, Iso, Top and Front buttons give ready-made views. Legend: rapid in dashed orange, feed in solid blue, internal tool-change path in fine dots. When milling, the view frames the part (and the tool when it is near; otherwise a "tool" arrow on the edge shows where it is); it shows the table and its slots, the spindle nose, the tool with the shape of its end, its cutting length and its flutes (turning in the direction of the spindle, clockwise seen from above with M03; illustrative speed), the vice (two jaws and two parallels under the stock, checked: E132; without the vice, parallels in dashes, not simulated, under a raised stock), the coolant jet after M08 (effect not computed) and the origins M (machine) and W (G54) with X, Y and Z. Since v1.1, the part takes the colour of the material chosen at step 2: the skin of the stock is duller, the machined surface brighter and shinier (indicative colours). The material removed by the last 6 blocks is coloured, "Section" shows the depth of the passes and "Follow tool" keeps the tool in the centre. On the lathe, the 3D view shows the chuck and its jaws (turning while the spindle turns), the machined part, the tool, the tailstock, the paths, the coolant jet after M08 and the origins M (machine) and W (G54); the "Bed" menu chooses a flat or slant bed (30°, 45° or 60°), X+ going towards the turret, at the back. The "Section" view (XZ plane) follows the tool and shows the nose radius. On the lathe the headstock, the turret and the tools of the other posts, on the mill the spindle head, the screw and the handle of the vice and the tool magazine are drawn to place the machine: they are not simulated (no collision checked with them; on the lathe, only the tools that pass through the working station while the turret indexes are checked). The turret indexes the short way. The tailstock (point, Morse taper, quill, body) is drawn as it is checked. On a touch screen: drag to rotate, pinch to zoom.`]);
 sh('temps', 'both', 6, 'temps cycle duree estimation minutes secondes cycle time duration estimate', ['Le temps de cycle estimé', 'The estimated cycle time'],
   [`Pour chaque bloc, le simulateur divise la longueur parcourue par la vitesse : l'avance F pour G01, G02 et G03, des rapides fictifs pour G00 (10 m/min au fraisage, 15 m/min au tour). Il ajoute 6 s par changement d'outil au fraisage, 2 s par indexation au tour, et les temporisations (G82). Il ne compte pas les accélérations : c'est un ordre de grandeur.`, `For each block, the simulator divides the distance travelled by the speed: the feed F for G01, G02 and G03, fictional rapids for G00 (10 m/min when milling, 15 m/min on the lathe). It adds 6 s per tool change when milling, 2 s per indexing on the lathe, and the dwells (G82). It does not count accelerations: it is an order of magnitude.`],
   [`La machine accélère et freine à chaque changement de direction : le temps réel est plus long, surtout avec beaucoup de petits segments.`, `The machine accelerates and brakes at each change of direction: the real time is longer, especially with many short segments.`]);
@@ -7475,7 +7665,7 @@ sh('M30', 'both', 5, 'm30 fin programme end', ['M30 : fin du programme', 'M30: e
   [`Fin du programme : la broche s'arrête, les modes reviennent par défaut (G90, G49, cycle annulé), le compteur revient au début. Les lignes après M30 ne sont pas exécutées. Sans M30, W306 : programme incomplet.`, `End of program: the spindle stops, modes go back to default (G90, G49, cycle cancelled), the counter goes back to the start. Lines after M30 are not run. Without M30, W306: incomplete program.`],
   [`M02 termine aussi le programme ; M30 le termine et revient au début. M02 n'est pas pris en charge ici.`, `M02 also ends the program; M30 ends it and goes back to the start. M02 is not supported here.`]);
 sh('M21', 'lathe', 5, 'm21 m22 contre pointe fourreau tailstock quill', ['M21 / M22 : contre-pointe', 'M21 / M22: tailstock'],
-  [`M21 sort le fourreau de la contre-pointe, M22 le rentre (codes propres au simulateur). La pièce doit avoir un trou de centre (E124).`, `M21 extends the tailstock quill, M22 retracts it (codes of the simulator). The part needs a centre hole (E124).`]);
+  [`M21 sort le fourreau de la contre-pointe, M22 le rentre (codes propres au simulateur). La pièce doit avoir un trou de centre (E124) : contre-pointe cochée à l'étape 2, le brut arrive dressé et centré (v1.1).`, `M21 extends the tailstock quill, M22 retracts it (codes of the simulator). The part needs a centre hole (E124): with the tailstock ticked at step 2, the stock comes faced and centred (v1.1).`]);
 sh('F', 'both', 5, 'f avance feed', ['F : avance', 'F: feed'],
   [`F donne l'avance : mm/min au fraisage (G94), mm/tr au tour (G95). Elle reste active jusqu'au prochain F. Maximum de la fraiseuse : 2 500 mm/min.`, `F gives the feed: mm/min when milling (G94), mm/rev on the lathe (G95). It stays active until the next F. Mill maximum: 2,500 mm/min.`]);
 sh('S', 'both', 5, 's vitesse broche tr min spindle speed', ['S : vitesse de broche', 'S: spindle speed'],

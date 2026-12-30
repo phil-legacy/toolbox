@@ -13,6 +13,13 @@
 
 ## DCN Universel
 
+### v1.1.0 beta (December 2026)
+- More credible 3D views on both machines: the part takes the colour of the chosen material, the skin of the stock stays dull and the machined surfaces are brighter; smoother shading and a light background.
+- Lathe: headstock, an 8-station turret carrying every tool, turret indexing animated the short way, and a tailstock with real proportions (point, Morse taper, quill, body), drawn as it is checked.
+- Milling centre: spindle head, vice with its screw and handle, T-slots, and a tool magazine with the tools in their pockets.
+- These machine parts are drawn to place the machine; they are not simulated (stated in the help and in Expert CN).
+- With the tailstock ticked, the stock comes faced and centre-drilled; the help recalls how a centre hole is made.
+
 ### v1.0.1 beta (December 2026)
 - Step 4 (work origin G54), on both machines: the choice buttons now show the choice ("Stock face", "Face − 1 mm", "Other value" on the lathe; "Stock corner, top", "Other position" on the mill), one status line ("G54 not set", "✓ Active G54", or "Not applied yet"), no warning before anything is done, a diagram that places W on the part, and "Cancel this choice".
 - "New" puts the machine back to power off.
