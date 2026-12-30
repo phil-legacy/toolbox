@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DCN Universel v1.1.0 bêta</title>
+<title>DCN Universel v1.2.0 bêta</title>
 <meta name="description" content="Pupitre de commande numérique pédagogique : centre d'usinage 3 axes et tour 2 axes, préparation guidée, programmation ISO assistée et simulation hors ligne avec enlèvement de matière au tour.">
 <!--
- DCN Universel 1.1.0-beta
+ DCN Universel 1.2.0-beta
  © 2026 Philippe RAYMOND
  Idée et cahier des charges : Philippe RAYMOND. Code : Claude (Anthropic).
  Version officielle / official version : https://phil-legacy.github.io/toolbox/
@@ -708,13 +708,25 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
 .g54pic .wPick text{fill:var(--run);font:600 11px var(--sans)}
 .g54pic .axw line{stroke:var(--accent);stroke-width:1.2}.g54pic .axw text{fill:var(--accent);font:600 11px var(--sans)}
 .benchPic.still *{animation:none!important} /* v1.0.1: « Copier dans » does not replay the measure */
+
+/* v1.2.0 (Philippe RAYMOND, 30/12/2026): the split between the step and the machine column is set by a handle, on a wide screen only */
+.layout{position:relative}
+.splitter{display:none}
+@media (min-width:1181px){
+ body:not(.wideAnyway) .splitter{display:block;position:absolute;top:12px;bottom:12px;width:8px;cursor:col-resize;border-radius:4px;touch-action:none;z-index:3}
+ body:not(.wideAnyway) .splitter::after{content:"";position:absolute;left:3px;top:50%;width:2px;height:48px;margin-top:-24px;border-radius:1px;background:var(--line)}
+ body:not(.wideAnyway) .splitter:hover,body:not(.wideAnyway) .splitter.on,body:not(.wideAnyway) .splitter:focus-visible{background:var(--line);outline:none}
+ body:not(.wideAnyway) .splitter:hover::after,body:not(.wideAnyway) .splitter.on::after,body:not(.wideAnyway) .splitter:focus-visible::after{background:var(--accent);height:72px;margin-top:-36px}
+ body.sideSet:not(.wideAnyway) .layout{grid-template-columns:220px minmax(380px,1fr) minmax(360px,var(--sideW))}
+ body.sideSet.railMini:not(.wideAnyway) .layout{grid-template-columns:58px minmax(380px,1fr) minmax(360px,var(--sideW))}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#stage" data-i18n="skip">Aller à l'étape</a>
-<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.1.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
+<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.2.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
 <header class="top">
- <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.1.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
+ <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.2.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
  <input id="projectName" type="text" value="Projet_01" maxlength="64" aria-label="Nom du projet" title="Nom du projet">
  <button id="fileBtn" class="filebtn" type="button" aria-expanded="false" aria-controls="fileTools" data-i18n="file">Fichier</button>
  <div class="tools" id="fileTools">
@@ -937,7 +949,7 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
   root.DCNCore=API;
 })(typeof globalThis==='object'?globalThis:this, function(){
 'use strict';
-const VERSION='1.1.0-beta', EPS=1e-9;
+const VERSION='1.2.0-beta', EPS=1e-9;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const near=(a,b,eps=EPS)=>Math.abs(a-b)<=eps;
@@ -2045,7 +2057,7 @@ function cutAlong(s, refPath) {
   for (const p of sweepPieces(sh.cut, tip)) removeBy(st, p, sh.side, {});
   separate(st); return st;
 }
-return { VERSION: '1.1.0-beta', centredStock, centreHole, moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
+return { VERSION: '1.2.0-beta', centredStock, centreHole, moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
 });
 
 /* DCN Universel v0.4 | lathe catalogue: tools, inserts, translation of DCN-ISO-T0 lines, actions | code: Claude (Anthropic) */
@@ -3257,21 +3269,25 @@ function View3D(canvas, getScene, opts) {
     drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey }; });
   canvas.addEventListener('pointermove', (e) => { if (touches.has(e.pointerId)) touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && touches.size >= 2) { const [a, b] = [...touches.values()], d = Math.hypot(a.x - b.x, a.y - b.y) || 1, m = [(a.x + b.x) / 2, (a.y + b.y) / 2];
-      cam.zoom = Math.max(0.5, Math.min(6, pinch.zoom * d / pinch.d)); cam.pan = [pinch.pan[0] + m[0] - pinch.m[0], pinch.pan[1] + m[1] - pinch.m[1]]; moved = true; request(); return; }
+      cam.zoom = Math.max(0.3, Math.min(12, pinch.zoom * d / pinch.d)); cam.pan = [pinch.pan[0] + m[0] - pinch.m[0], pinch.pan[1] + m[1] - pinch.m[1]]; moved = true; request(); return; }
     if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
     moved = true; if (drag.pan) { cam.pan[0] += dx; cam.pan[1] += dy; } else { cam.az += dx * 0.45; cam.el = Math.max(-5, Math.min(90, cam.el + dy * 0.35)); } request(); });
   const end = (e) => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; if (touches.size === 1) { const [a] = [...touches.values()]; drag = { x: a.x, y: a.y, pan: false }; } else drag = null; };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  canvas.addEventListener('wheel', (e) => { if (e.ctrlKey) return; /* v0.7.4: Ctrl + wheel is the zoom of the browser */ e.preventDefault(); cam.zoom = Math.max(0.5, Math.min(6, cam.zoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12))); request(); }, { passive: false });
+  // v1.2.0 (Philippe RAYMOND, 30/12/2026 : « du mal à zoomer en mode fraisage ») : the wheel zooms towards the point under the pointer
+  // (it zoomed towards the centre of the frame), from ×0.3 to ×12 on both machines
+  const zoomAt = (e, f) => { const r = canvas.getBoundingClientRect(), z0 = cam.zoom, z1 = Math.max(0.3, Math.min(12, z0 * f)); if (z1 === z0) return;
+    const mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2; cam.pan = [mx - (mx - cam.pan[0]) * z1 / z0, my - (my - cam.pan[1]) * z1 / z0]; cam.zoom = z1; };
+  canvas.addEventListener('wheel', (e) => { if (e.ctrlKey) return; /* v0.7.4: Ctrl + wheel is the zoom of the browser */ e.preventDefault(); zoomAt(e, e.deltaY < 0 ? 1.15 : 1 / 1.15); moved = true; request(); }, { passive: false });
   // v0.7.4 (audit V0.7.3): the camera from the keyboard, the view having the focus: arrows rotate, Shift + arrows pan,
   // + and − zoom (fine steps), 0 resets
   if (!canvas.hasAttribute('tabindex')) canvas.tabIndex = 0;
   canvas.addEventListener('keydown', (e) => { if (e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key, ar = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
     if (ar && e.shiftKey) { cam.pan[0] += ar[0] * 20; cam.pan[1] += ar[1] * 20; }
     else if (ar) { cam.az += ar[0] * 5; cam.el = Math.max(-5, Math.min(90, cam.el - ar[1] * 5)); }
-    else if (k === '+' || k === '=') cam.zoom = Math.min(6, cam.zoom * 1.06);
-    else if (k === '-' || k === '_') cam.zoom = Math.max(0.5, cam.zoom / 1.06);
+    else if (k === '+' || k === '=') cam.zoom = Math.min(12, cam.zoom * 1.06);
+    else if (k === '-' || k === '_') cam.zoom = Math.max(0.3, cam.zoom / 1.06);
     else if (k === '0') { Object.assign(cam, { ...home, pan: [0, 0] }); frameCam = { az: home.az, el: home.el }; frameMode = 'auto'; frame = null; follow = false; moved = false; }
     else return;
     e.preventDefault(); if (k !== '0') moved = true; request(); });
@@ -3287,7 +3303,7 @@ function View3D(canvas, getScene, opts) {
     follow(on) { follow = !!on; if (follow && cam.zoom < 1.4) cam.zoom = 1.4; moved = true; request(); }, following: () => follow,
     info: () => last, // v0.7.9: what the last 3D image holds (for the tests)
     setTraceMax(n) { traceMax = Math.max(10, Math.round(n) || 20000); request(); }, // v0.7.10: segments drawn per path (20 000; lowered by the tests only)
-    zoomTo(z) { cam.zoom = z; request(); },
+    zoomTo(z) { cam.zoom = z; request(); }, cam: () => ({ ...cam, pan: cam.pan.slice() }), // v1.2.0: read by the tests
     camera: () => ({ ...cam, pan: cam.pan.slice() })
   };
 }
@@ -4196,7 +4212,29 @@ function renderRail() {
 // the route folds to its step numbers (the name stays in the tooltip and for screen readers); one choice for both machines, kept
 // in the browser. Under 1 181 px the route is already a row of steps: the button is hidden (style.css).
 let railMini = store.get('railMini', '0') === '1';
-function syncRail() { document.body.classList.toggle('railMini', railMini);
+// v1.2.0 (Philippe RAYMOND, 30/12/2026 : « peut-on aussi régler la séparation entre la fenêtre de gauche et la vue 3D, pour modifier la
+// répartition ? ») : on a wide screen (three columns), a handle between the step and the machine column sets the width of the machine
+// column, route folded or not; the same width for both machines, kept in the browser; arrows move it by 20 px, a double-click returns
+// to the original split. Under 1 181 px and in « Continuer quand même » there is no handle.
+let sideW = Number(store.get('sideW', '0')) || 0;
+function applySide() { document.body.classList.toggle('sideSet', sideW > 0); if (sideW > 0) document.body.style.setProperty('--sideW', sideW + 'px'); else document.body.style.removeProperty('--sideW'); }
+function placeSplit(lay) { const h = lay.querySelector(':scope > .splitter'), side = lay.querySelector(':scope > .side'); if (!h || !side) return;
+  h.style.left = (side.offsetLeft - 10) + 'px'; h.setAttribute('aria-valuenow', String(Math.round(side.getBoundingClientRect().width)));
+  const t = L('Largeur de la vue : glissez, ou flèches gauche et droite ; double-clic : réglage d\'origine', 'Width of the view: drag, or left and right arrows; double-click: original split'); h.title = t; h.setAttribute('aria-label', t); }
+function setSide(lay, w) { const side = lay.querySelector(':scope > .side'), rail = lay.querySelector(':scope > .rail'), W = lay.getBoundingClientRect().width, max = W - (rail ? rail.getBoundingClientRect().width : 0) - 28 - 24 - 380;
+  sideW = Math.round(Math.max(360, Math.min(max, w))); applySide(); placeSplit(lay); return side; }
+let splitFrame = 0; const splitResize = () => { if (splitFrame) return; splitFrame = requestAnimationFrame(() => { splitFrame = 0; window.dispatchEvent(new Event('resize')); }); };
+function ensureSplit() { document.querySelectorAll('.layout').forEach((lay) => { const side = lay.querySelector(':scope > .side'); if (!side) return; if (lay.querySelector(':scope > .splitter')) return placeSplit(lay);
+  const h = document.createElement('div'); h.className = 'splitter'; h.tabIndex = 0; h.setAttribute('role', 'separator'); h.setAttribute('aria-orientation', 'vertical'); h.setAttribute('aria-valuemin', '360'); lay.appendChild(h);
+  let drag = null; const end = () => { if (!drag) return; drag = null; h.classList.remove('on'); store.set('sideW', String(sideW)); splitResize(); };
+  h.addEventListener('pointerdown', (e) => { e.preventDefault(); try { h.setPointerCapture(e.pointerId); } catch (_) { /* old browser */ } drag = { x: e.clientX, w: side.getBoundingClientRect().width }; h.classList.add('on'); });
+  h.addEventListener('pointermove', (e) => { if (!drag) return; setSide(lay, drag.w - (e.clientX - drag.x)); splitResize(); });
+  h.addEventListener('pointerup', end); h.addEventListener('pointercancel', end);
+  h.addEventListener('dblclick', () => { sideW = 0; store.set('sideW', '0'); applySide(); placeSplit(lay); splitResize(); });
+  h.addEventListener('keydown', (e) => { const d = e.key === 'ArrowLeft' ? 20 : e.key === 'ArrowRight' ? -20 : 0; if (!d) return; e.preventDefault(); setSide(lay, side.getBoundingClientRect().width + d); store.set('sideW', String(sideW)); splitResize(); });
+  if (window.ResizeObserver) new ResizeObserver(() => placeSplit(lay)).observe(side);
+  placeSplit(lay); }); }
+function syncRail() { applySide(); ensureSplit(); document.body.classList.toggle('railMini', railMini);
   document.querySelectorAll('.railToggle').forEach((b) => { const t = railMini ? L('Déplier le parcours', 'Expand the route') : L('Replier le parcours', 'Collapse the route');
     b.setAttribute('aria-expanded', String(!railMini)); b.setAttribute('aria-label', t); b.title = t; b.textContent = railMini ? '»' : '«'; }); }
 function toggleRail() { railMini = !railMini; store.set('railMini', railMini ? '1' : '0'); syncRail(); window.dispatchEvent(new Event('resize')); }
@@ -6043,11 +6081,19 @@ function LatheView(canvas, getScene, opts) {
         face([pt(z0, 0, 0), pt(z0, a1, RD), pt(z0, a0, RD)], N3(-1, 0, 0), paint, 1, 'paint'); face([pt(z1, 0, 0), pt(z1, a0, RD), pt(z1, a1, RD)], N3(1, 0, 0), paint, 1, 'paint');
         face([pt(z0, a0, RD), pt(z1, a0, RD), pt(z1, a1, RD), pt(z0, a1, RD)], N3(0, Math.cos(am), Math.sin(am)), paint, 1, 'paint'); }
       face([0, 1, 2, 3, 4, 5, 6, 7].map((k) => pt(z0 - 0.5, A(k), 24)), N3(-1, 0, 0), hub, 1, 'steel'); // clamping nut
-      const o = XP(0, vc, 0); band(z1, 46, z1 + 45, 46, 0, 1, paint, 24, [o[1], o[2]], 0, 'paint'); // hub, then the housing of the turret on the cross slide
-      boxR(z1 + 45, z1 + 175, vc - 80, vc + 95, -100, 80, paint, 'paint', 0, 0);
+      // v1.1.1 (Philippe RAYMOND, 30/12/2026, 14 h 42, vidéo de l'exemple : « j'ai l'impression que la contre-pointe se balade ») : the hub
+      // and the housing drawn behind the disc, on the axis of the disc, looked like a tailstock moving with the turret; removed.
       for (const q of (T && T.posts) || []) {
         const t = (q.post - cur) * Math.PI / 4, tz = Rz - q.g[1], tv = Rr - q.g[0] / 2;
-        if (q.kind === 'drill' || q.kind === 'centre' || q.kind === 'bore') { const av = q.kind === 'bore' ? tv - 11 : tv; boxR(z0 - 34, z0, av - 18, Rr - 6, -18, 18, steel.map((c) => Math.round(c * 0.82)), 'steel', t, vc); } // axial holder at its station
+        if (q.kind === 'drill' || q.kind === 'centre' || q.kind === 'bore') { // axial holder at its station
+          // v1.2.0 (Philippe RAYMOND, 30/12/2026 : « représentation un peu simpliste et pas jolie ») : a collet chuck around the tool (chamfered
+          // nut, then the body up to the face of the disc) and its foot on the face of the disc, up to the rim; v1.1.1 had a plain block
+          const av = q.kind === 'bore' ? tv - 11 : tv, rh = q.kind === 'bore' ? 15 : 13, uF = z0 - tz, cutEnd = Math.max(0, ...[].concat(...(q.cut || [])).map((v) => v[0]));
+          const nut = Math.max(2, Math.min(Math.max(cutEnd + 2, uF - 44), uF - 18)), r = RV(av, 0, t, vc), w = XP(0, r[0], r[1]), off = [w[1], w[2]];
+          revolve([[nut, 0], [nut, rh - 3], [nut + 3, rh], [nut + 13, rh], [nut + 14, rh - 2], [nut + 14, 0]], steel, 24, tz, off, 'steel');
+          const bEnd = q.kind === 'bore' ? uF : Math.max(uF, ...[].concat(...(q.body || [])).map((v) => v[0])); // the shank of a drill stays in the holder (a boring bar goes through)
+          revolve([[nut + 14, 0], [nut + 14, rh + 4], [bEnd, rh + 4], [bEnd, 0]], holder, 24, tz, off, 'oxide');
+          boxR(z0 - 16, z0, av + rh, Rr - 4, -(rh + 4), rh + 4, holder, 'oxide', t, vc); }
         if (q.active && !T.indexing) continue; // the tool at work is drawn with the tool (S.tool)
         nPosts++;
         if (q.kind === 'drill' || q.kind === 'centre') { const r = RV(tv, 0, t, vc), w = XP(0, r[0], r[1]), off = [w[1], w[2]]; for (const p of q.draw) revolve(p, insert, 24, tz, off, 'coat'); for (const p of q.body) revolve(p, holder, 24, tz, off, 'oxide'); }
@@ -6180,7 +6226,11 @@ function LatheView(canvas, getScene, opts) {
   const end = (e) => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; if (touches.size === 1) { const [a] = [...touches.values()]; drag = { x: a.x, y: a.y, pan: cam.mode === 'section' }; } else drag = null; };
   canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  canvas.addEventListener('wheel', (e) => { if (e.ctrlKey) return; /* v0.7.4: Ctrl + wheel is the zoom of the browser */ e.preventDefault(); cam.zoom = Math.max(0.3, Math.min(12, cam.zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15))); request(); }, { passive: false });
+  // v1.2.0 (Philippe RAYMOND, 30/12/2026 : « du mal à zoomer en mode fraisage ») : the wheel zooms towards the point under the pointer
+  // (it zoomed towards the centre of the frame), from ×0.3 to ×12 on both machines
+  const zoomAt = (e, f) => { const r = canvas.getBoundingClientRect(), z0 = cam.zoom, z1 = Math.max(0.3, Math.min(12, z0 * f)); if (z1 === z0) return;
+    const mx = e.clientX - r.left - r.width / 2, my = e.clientY - r.top - r.height / 2; cam.pan = [mx - (mx - cam.pan[0]) * z1 / z0, my - (my - cam.pan[1]) * z1 / z0]; cam.zoom = z1; };
+  canvas.addEventListener('wheel', (e) => { if (e.ctrlKey) return; /* v0.7.4: Ctrl + wheel is the zoom of the browser */ e.preventDefault(); zoomAt(e, e.deltaY < 0 ? 1.15 : 1 / 1.15); request(); }, { passive: false });
   // v0.7.4 (audit V0.7.3): the camera from the keyboard: arrows rotate (pan in the section), Shift + arrows pan, + and − zoom, 0 resets
   if (!canvas.hasAttribute('tabindex')) canvas.tabIndex = 0;
   canvas.addEventListener('keydown', (e) => { if (e.ctrlKey || e.altKey || e.metaKey) return; const k = e.key, ar = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[k];
@@ -6449,7 +6499,7 @@ function scene() {
   let tool = null;
   const ix = anim && anim.index; // v1.1.0: while the turret indexes, every tool turns with the disc (no tool at work)
   if (q && !ix) { const sh = Lt.toolShape(q), g = q.gauge; tool = { tip: [pos[1] - g[1], (pos[0] - g[0]) / 2], draw: sh.draw, body: sh.body, kind: q.type }; }
-  const turret = { cur: ix ? ix.from + ix.dir * ix.n * ix.f : state.loadedTool, indexing: !!ix, posts: state.tools.map((t) => { const sh = Lt.toolShape(t); return sh ? { post: t.post, kind: t.type, g: t.gauge, draw: sh.draw, body: sh.body, active: t.post === state.loadedTool } : null; }).filter(Boolean) };
+  const turret = { cur: ix ? ix.from + ix.dir * ix.n * ix.f : state.loadedTool, indexing: !!ix, posts: state.tools.map((t) => { const sh = Lt.toolShape(t); return sh ? { post: t.post, kind: t.type, g: t.gauge, draw: sh.draw, body: sh.body, cut: sh.cut, active: t.post === state.loadedTool } : null; }).filter(Boolean) };
   const tail = state.tailstock.enabled ? Lt.tailPolys(state) : null;
   return { machine: M, stock: anim && anim.stock ? anim.stock : state.stock, previewStock: ui.step === 6 && previewInfo ? previewInfo.stock : null, segments, preview: ui.step === 6 && preview ? preview : null,
     g54: state.g54Defined ? state.g54Z : null, tool, turret, ref: [pos[1], pos[0] / 2], tail, labels: { toolOut: L('outil', 'tool'), arcs: L('vu de dessus : G02 ↻  G03 ↺', 'seen from above: G02 ↻  G03 ↺'), section: L('Coupe XZ · moitié haute : côté tourelle arrière', 'XZ section · upper half: rear turret side'), d3: L('Vue 3D · glisser pour tourner autour de la pièce', '3D view · drag to turn around the part'), spin: L('rotation : sens de la broche, vitesse illustrative', 'rotation: direction of the spindle, illustrative speed'), d3fallen: L('Pièce tronçonnée, dessinée 10 mm à côté de la barre pour être vue', 'Part cut off, drawn 10 mm from the bar to be seen'), fallen: L('pièce tronçonnée', 'part cut off'),

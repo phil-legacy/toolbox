@@ -13,6 +13,11 @@
 
 ## DCN Universel
 
+### v1.2.0 beta (December 2026)
+- Lathe: the turret no longer looks like a tailstock (the hub and the housing drawn behind the disc are removed); axial tools (centre drill, drill, boring bar) are held in a collet chuck fixed on the face of the disc.
+- 3D views: the mouse wheel zooms towards the point under the pointer, from ×0.3 to ×12 on both machines.
+- Wide screens: a handle between the step and the view sets the split (drag, or left and right arrows; double-click returns to the original split); the same width for both machines, kept in the browser.
+
 ### v1.1.0 beta (December 2026)
 - More credible 3D views on both machines: the part takes the colour of the chosen material, the skin of the stock stays dull and the machined surfaces are brighter; smoother shading and a light background.
 - Lathe: headstock, an 8-station turret carrying every tool, turret indexing animated the short way, and a tailstock with real proportions (point, Morse taper, quill, body), drawn as it is checked.
