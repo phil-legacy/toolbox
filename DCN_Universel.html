@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>DCN Universel v1.2.0 bêta</title>
+<title>DCN Universel v1.3.0 bêta</title>
 <meta name="description" content="Pupitre de commande numérique pédagogique : centre d'usinage 3 axes et tour 2 axes, préparation guidée, programmation ISO assistée et simulation hors ligne avec enlèvement de matière au tour.">
 <!--
- DCN Universel 1.2.0-beta
+ DCN Universel 1.3.0-beta
  © 2026 Philippe RAYMOND
  Idée et cahier des charges : Philippe RAYMOND. Code : Claude (Anthropic).
  Version officielle / official version : https://phil-legacy.github.io/toolbox/
@@ -720,13 +720,20 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
  body.sideSet:not(.wideAnyway) .layout{grid-template-columns:220px minmax(380px,1fr) minmax(360px,var(--sideW))}
  body.sideSet.railMini:not(.wideAnyway) .layout{grid-template-columns:58px minmax(380px,1fr) minmax(360px,var(--sideW))}
 }
+
+/* v1.3.0 (Philippe RAYMOND, 30/12/2026): the journal folds to its title bar; where the page does not scroll, the 3D view takes the 96 px
+   of the log (the heights of the view below are those of the rules above, plus 96 px) */
+.logToggle{min-height:26px;padding:0 8px;font-size:13px;line-height:1}
+body.logMini .log{display:none}
+@media (min-width:1181px) and (min-height:501px){ body.logMini canvas#view{height:max(220px,calc(100vh - 434px))} body.logMini canvas.lview{height:max(240px,calc(100vh - 424px))} }
+@media (min-width:1024px) and (max-width:1180px) and (min-height:501px){ body.logMini canvas#view,body.logMini canvas.lview{height:max(150px,calc(100vh - 424px))} }
 </style>
 </head>
 <body>
 <a class="skip" href="#stage" data-i18n="skip">Aller à l'étape</a>
-<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.2.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
+<div class="banner"><article><h1>DCN Universel <span class="beta"><span class="ver">v1.3.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1><h2 data-i18n="screenTitle">PC ou tablette conseillés</h2><p data-i18n="screenText">Le pupitre complet demande un PC ou une tablette d'au moins 1 024 px de large. Sur un téléphone, vous pouvez consulter : démo d'Expert CN, fiches, consignes des exercices, programme et simulation. La page défile alors au lieu d'afficher tous les panneaux ensemble.</p><p class="small" data-i18n="screenWhy">Ce choix évite de masquer le programme, les coordonnées ou les alarmes pendant un exercice.</p><p class="small" data-i18n="screenZoom">Sur un PC avec le zoom du navigateur (par exemple 150 % sur un écran de 1 366 px), vous pouvez continuer : les panneaux sont alors empilés.</p><button id="wideAnyway" type="button" data-i18n="screenGo">Continuer quand même</button></article></div>
 <header class="top">
- <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.2.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
+ <h1 class="brand">DCN Universel <span class="beta" title="Version de l'outil"><span id="verTag">v1.3.0</span><span class="betaw" data-i18n="beta">bêta</span></span></h1>
  <input id="projectName" type="text" value="Projet_01" maxlength="64" aria-label="Nom du projet" title="Nom du projet">
  <button id="fileBtn" class="filebtn" type="button" aria-expanded="false" aria-controls="fileTools" data-i18n="file">Fichier</button>
  <div class="tools" id="fileTools">
@@ -933,7 +940,7 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
   </section>
   <section class="panel alarm" id="alarmBox" role="alert" hidden><div class="pad"><b id="alarmText"></b><p id="alarmTodo" class="small alarmTodo" hidden></p><div class="row gap"><button id="ackBtn" aria-describedby="alarmText alarmTodo" class="pri" type="button" data-i18n="ack">Acquitter</button><button id="alarmMore" type="button" data-i18n="alarmMore">Fiche de l'alarme</button></div></div></section>
   <section class="panel">
-   <div class="ph"><h2 data-i18n="journal">Journal</h2><button id="clearLog" class="sm" type="button" data-i18n="clear">Effacer</button></div>
+   <div class="ph"><h2 data-i18n="journal">Journal</h2><div class="row gap4"><button type="button" class="sm logToggle" aria-expanded="true" aria-controls="logArea">▾</button><button id="clearLog" class="sm" type="button" data-i18n="clear">Effacer</button></div></div>
    <pre id="logArea" class="log mono"></pre>
   </section>
  </aside>
@@ -949,7 +956,7 @@ button.choice[aria-pressed="true"]::before{content:'✓ ';color:var(--accent)}
   root.DCNCore=API;
 })(typeof globalThis==='object'?globalThis:this, function(){
 'use strict';
-const VERSION='1.2.0-beta', EPS=1e-9;
+const VERSION='1.3.0-beta', EPS=1e-9;
 const copy=x=>JSON.parse(JSON.stringify(x));
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const near=(a,b,eps=EPS)=>Math.abs(a-b)<=eps;
@@ -2057,7 +2064,7 @@ function cutAlong(s, refPath) {
   for (const p of sweepPieces(sh.cut, tip)) removeBy(st, p, sh.side, {});
   separate(st); return st;
 }
-return { VERSION: '1.2.0-beta', centredStock, centreHole, moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
+return { VERSION: '1.3.0-beta', centredStock, centreHole, moveCheck, DRILL_FLUTE, fluteOf, holeDepth, MACHINE, cutAlong, offsetOk, physGauge, TYPES, DZ, machineDefault, makeStock, stockCheck, toolShape, step, action, program, programRunner, setDeepDrill, programmed, tipMachine, spindleRpm, faceZ, diameterAt, boreAt, centreHole, obstacles, tailPolys, tailApex, toolAt, Dkey, activeOffset, setupCheck, copy, overlap, hull, removeBy, cloneStock, noseDeviation, extInsert, intInsert };
 });
 
 /* DCN Universel v0.4 | lathe catalogue: tools, inserts, translation of DCN-ISO-T0 lines, actions | code: Claude (Anthropic) */
@@ -4234,7 +4241,15 @@ function ensureSplit() { document.querySelectorAll('.layout').forEach((lay) => {
   h.addEventListener('keydown', (e) => { const d = e.key === 'ArrowLeft' ? 20 : e.key === 'ArrowRight' ? -20 : 0; if (!d) return; e.preventDefault(); setSide(lay, side.getBoundingClientRect().width + d); store.set('sideW', String(sideW)); splitResize(); });
   if (window.ResizeObserver) new ResizeObserver(() => placeSplit(lay)).observe(side);
   placeSplit(lay); }); }
-function syncRail() { applySide(); ensureSplit(); document.body.classList.toggle('railMini', railMini);
+// v1.3.0 (Philippe RAYMOND, 30/12/2026, 16 h 14 : « on pourrait prévoir de rabattre le journal pour augmenter la vue 3D ? ») : the journal
+// folds to its title bar on both machines; on a screen where the page does not scroll, the 3D view takes the height freed; the choice is
+// shared by the two machines and kept in the browser.
+let logMini = store.get('logMini', '0') === '1';
+function syncLog() { document.body.classList.toggle('logMini', logMini);
+  document.querySelectorAll('.logToggle').forEach((b) => { const t = logMini ? L('Déplier le journal', 'Expand the log') : L('Replier le journal pour agrandir la vue', 'Collapse the log to enlarge the view');
+    b.setAttribute('aria-expanded', String(!logMini)); b.setAttribute('aria-label', t); b.title = t; b.textContent = logMini ? '▸' : '▾'; }); }
+function toggleLog() { logMini = !logMini; store.set('logMini', logMini ? '1' : '0'); syncLog(); window.dispatchEvent(new Event('resize')); }
+function syncRail() { syncLog(); applySide(); ensureSplit(); document.body.classList.toggle('railMini', railMini);
   document.querySelectorAll('.railToggle').forEach((b) => { const t = railMini ? L('Déplier le parcours', 'Expand the route') : L('Replier le parcours', 'Collapse the route');
     b.setAttribute('aria-expanded', String(!railMini)); b.setAttribute('aria-label', t); b.title = t; b.textContent = railMini ? '»' : '«'; }); }
 function toggleRail() { railMini = !railMini; store.set('railMini', railMini ? '1' : '0'); syncRail(); window.dispatchEvent(new Event('resize')); }
@@ -5676,6 +5691,7 @@ function bind() {
   // a sticky box. After a Tab, the field that gets the focus is moved below the box when it is covered, in the column (or the page when
   // the page scrolls). Only after Tab: a focus given by the page itself (end of cycle, material card) keeps its « without scrolling ».
   document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('.railToggle'); if (t) toggleRail(); }); // v0.7.24: route folded
+  document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('.logToggle'); if (t) toggleLog(); }); // v1.3.0: journal folded
   // v0.8.1 (Philippe RAYMOND, 29/12/2026, 4 h 04 : « utilise ? pour aide ou explications contextuelles »): the explanations are behind a
   // « ? » next to what they explain, on both machines; one click shows them, another hides them
   document.addEventListener('click', (e) => { const q = e.target.closest && e.target.closest('[data-tipfor]'); if (!q) return; const box = document.getElementById(q.dataset.tipfor); if (!box) return; box.hidden = !box.hidden; q.setAttribute('aria-expanded', String(!box.hidden)); q.classList.toggle('on', !box.hidden); });
@@ -6485,7 +6501,7 @@ function build() {
     '<section class="panel dro"><div class="pad coords"><div class="coordbox"><h3 data-lt="cRef"></h3><div id="lRefPos"></div></div><div class="coordbox"><h3 data-lt="cProg"></h3><div id="lProgPos"></div></div><div class="coordbox"><h3 data-lt="cTip"></h3><div id="lTipPos"></div></div></div>' +
     '<div class="pad statusgrid small"><span data-lt="stState"></span><b id="lStState" class="mono"></b><span data-lt="stSpindle"></span><b id="lStSpindle" class="mono"></b><span data-lt="stTool"></span><b id="lStTool" class="mono"></b><span>S / F</span><b id="lStSF" class="mono"></b></div></section>' +
     '<section class="panel alarm" id="lAlarmBox" role="alert" hidden><div class="pad"><b id="lAlarmText"></b><p id="lAlarmTodo" class="small alarmTodo" hidden></p><div class="row gap"><button id="lAck" aria-describedby="lAlarmText lAlarmTodo" class="pri" type="button" data-lt="ack"></button><button id="lAlarmMore" type="button" data-lt="alarmMore"></button></div></div></section>' +
-    '<section class="panel"><div class="ph"><h2 data-lt="journal"></h2><button id="lClearLog" class="sm" type="button" data-lt="clear"></button></div><pre id="lLog" class="log mono"></pre></section></aside>';
+    '<section class="panel"><div class="ph"><h2 data-lt="journal"></h2><div class="row gap4"><button type="button" class="sm logToggle" aria-expanded="true" aria-controls="lLog">▾</button><button id="lClearLog" class="sm" type="button" data-lt="clear"></button></div></div><pre id="lLog" class="log mono"></pre></section></aside>';
   view = window.DCNLatheView($('lView'), scene);
   $('lBed').value = String(view.bed()); $('lBed').addEventListener('change', (e) => { view.setBed(Number(e.target.value)); }); // v0.7.3: flat or slant bed, 3D view only
   bind();

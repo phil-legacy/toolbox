@@ -13,6 +13,9 @@
 
 ## DCN Universel
 
+### v1.3.0 beta (December 2026)
+- The log folds to its title bar on both machines (▾ / ▸ button); where the page does not scroll, the 3D view takes the height freed. The choice is kept in the browser.
+
 ### v1.2.0 beta (December 2026)
 - Lathe: the turret no longer looks like a tailstock (the hub and the housing drawn behind the disc are removed); axial tools (centre drill, drill, boring bar) are held in a collet chuck fixed on the face of the disc.
 - 3D views: the mouse wheel zooms towards the point under the pointer, from ×0.3 to ×12 on both machines.
