@@ -89,6 +89,9 @@
 
 ## Robot Architect
 
+### v1.1.3 beta (January 2027)
+- Factory view: the tone mapping of the 3D view (colours and light) is working again. Since v1.0.0 a misplaced comment had switched it off; highlights on the covers no longer saturate. The self-test now checks the renderer settings when the factory view is open.
+
 ### v1.1.2 beta (December 2026)
 - 6-axis arm with a tall base: the base is now a fixed column, and only a compact turret turns with axis 1 (before, 60 % of the base height turned). Nothing changes at the default dimensions, and tool positions are the same: existing programs and files are unaffected.
 
