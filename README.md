@@ -19,6 +19,7 @@ Desktop tools (download, run with Python on your computer): see [Download.html](
 Revision (in French):
 
 - **STI2D 2I2D · Révisions v1.0.0 (beta)**: a free interactive revision book for the final year of the French STI2D baccalaureate: 21 sheets ordered for each option (AC, ITEC, EE, SIN), figures to handle, 3D views, worked examples, corrected questions, guided problems, a glossary and a mock exam that can be saved to a file or a code and resumed later. Original exercises; no account, no data collected; works offline once the file is saved. Beta: complete and audited, waiting for its first classroom sessions.
+- **SIN Lab · ESP32 v1.4.0 (beta)**: a virtual bench for the SIN option of the French STI2D baccalaureate: wire an ESP32 board to sensors, LEDs, relays and motors, write MicroPython and test the circuit in the browser; 21 activities with an automatic check, pin guide, explained errors; no account, no data collected; works offline once the file is saved. It simulates part of MicroPython and idealised components: always check on the real board. Beta: tested on a computer only, not yet compared with a real board nor used in class.
 
 Digital culture (outside industrial sciences):
 

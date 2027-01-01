@@ -11,6 +11,16 @@
 - A short mock exam with an indicative mark. The student can save it, as a file or as a code to copy, and resume it later, even on another device. Nothing is sent, nothing is stored by the page.
 - Audited many times before publication. Original exercises, not extracts from exam papers; marks are indicative; the robot, the catalogues and some measurements are fictitious.
 
+## SIN Lab · ESP32
+
+### v1.4.0 beta (January 2027)
+- First public version: a virtual ESP32 bench in French for the SIN option (terminale STI2D), in one HTML page with no external resource.
+- Wiring with a control sheet and a power sheet, a pin guide that shows the possible pins for a component, and warnings on risky wiring.
+- A MicroPython simulator that can be paused and run step by step: loops, lists, functions (`def`), PWM, analogue inputs; interrupts are not simulated. Errors are explained in French.
+- 21 activities, from the first LED to functions, each with an automatic check, hints and a solution.
+- The Python results were compared with the real MicroPython engine on about 500 generated programs. The page has not yet been compared with a real ESP32 board, nor used in class.
+- Credits: idea, specification and teaching direction Philippe RAYMOND; code ChatGPT (OpenAI), then Claude (Anthropic).
+
 ## DCN Universel
 
 ### v1.3.0 beta (December 2026)
