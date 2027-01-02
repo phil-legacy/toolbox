@@ -23,6 +23,13 @@
 
 ## DCN Universel
 
+### v1.5.0 beta 3 (January 2027)
+- The 3D rendering choices are now « Simple » and « HQ » (high quality, with WebGL), one choice for both machines, kept in the browser.
+- « Tool zoom » frames the tool tip, or the stock without a tool, with a scale in millimetres; on the lathe, a « Part » button next to « Machine ». « Expand » opens the 3D view full screen where the browser allows it.
+- HQ: the milled stock is drawn on a finer grid when the view is still; helical cutter teeth and the collet; a procedural surface finish; a rim light; numbered turret stations and insert screws; a smoother turned part; reduced resolution only during sustained motion.
+- Lathe, HQ: the bed frame of v1.4.1 (slideways, carriage, cross slide) and the « Realistic, no frame » choice are removed.
+- The captions of the 3D view sit on a light background; the coolant jet is animated.
+
 ### v1.4.2 beta (January 2027)
 - « Realistic » rendering of the 3D views, with the three.js 3D library (MIT licence, included in the page, still offline): metal, reflections and shadows, on both machines. « Rendering » menu in the top right corner of the view, one choice for both machines, kept in the browser; « Normal » stays the default; greyed out without WebGL. The PDF report and the section stay in normal rendering.
 - Lathe, realistic rendering: chuck, headstock, turret disc and tailstock modelled in more detail (drawn, not simulated); the bed shown open, with two slideways for the tailstock and two for the carriage, which carries the cross slide and the turret. No handwheel on the tailstock: on a CNC lathe, the quill is moved by the program (M21 / M22 here). « Realistic, no frame » shows the turret alone.
