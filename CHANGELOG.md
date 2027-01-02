@@ -23,6 +23,15 @@
 
 ## DCN Universel
 
+### v1.4.2 beta (January 2027)
+- « Realistic » rendering of the 3D views, with the three.js 3D library (MIT licence, included in the page, still offline): metal, reflections and shadows, on both machines. « Rendering » menu in the top right corner of the view, one choice for both machines, kept in the browser; « Normal » stays the default; greyed out without WebGL. The PDF report and the section stay in normal rendering.
+- Lathe, realistic rendering: chuck, headstock, turret disc and tailstock modelled in more detail (drawn, not simulated); the bed shown open, with two slideways for the tailstock and two for the carriage, which carries the cross slide and the turret. No handwheel on the tailstock: on a CNC lathe, the quill is moved by the program (M21 / M22 here). « Realistic, no frame » shows the turret alone.
+- Milling centre, realistic rendering: T-slot table, vice and spindle head modelled in more detail; only the tool and the head move.
+- The milled stock is drawn more faithfully in both renderings: thin ribs and slots kept (one drawing square wide), vertical walls, round holes with walls at 0° and 45°, through holes open, darker hollows. Step 2 gives the size of the drawing squares next to the cells of the computation; the « Section » view shows the fine details.
+- 3D views: zoom from ×0.15 to ×24; a « Machine » button frames the whole machine and keeps the frame during the cycle; the M and W marks have a light outline.
+- G83: at most 1,000 pecks; a smaller Q is refused at once (E131) instead of stopping short of the depth. New warnings: W320 (drilling cycle without depth, Z = R) and W323 (word with no effect in this cycle: Q outside G83, P outside G82).
+- The Expert CN bubble of the first visit no longer covers the buttons of the 3D view.
+
 ### v1.3.0 beta (December 2026)
 - The log folds to its title bar on both machines (▾ / ▸ button); where the page does not scroll, the 3D view takes the height freed. The choice is kept in the browser.
 
