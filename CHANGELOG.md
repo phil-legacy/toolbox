@@ -23,6 +23,8 @@
 
 ## DCN Universel
 
+**Withdrawn from the site on 2 January 2027**, for more tests before it is offered again.
+
 ### v1.5.0 beta 3 (January 2027)
 - The 3D rendering choices are now « Simple » and « HQ » (high quality, with WebGL), one choice for both machines, kept in the browser.
 - « Tool zoom » frames the tool tip, or the stock without a tool, with a scale in millimetres; on the lathe, a « Part » button next to « Machine ». « Expand » opens the 3D view full screen where the browser allows it.
