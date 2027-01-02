@@ -342,6 +342,9 @@ header.top>.tools{flex:0 1 auto;min-width:0;flex-wrap:wrap}
  #pdfBtn{font-size:0} #pdfBtn::before{content:'PDF' / '';font-size:15px} .lamp,.modebadge{padding:3px 8px} }
 /* one line kept down to 1 093 px (1 366 px at 125 %) with the name of Expert CN above 1 180 px, and at 911 px (150 %) */
 @media (max-width:1340px){ h1.brand .betaw{display:none} #projectName{width:96px} .lamp,.modebadge{font-size:12px} header.top button{font-size:14px} }
+/* v1.5.0 (« Bêta 3 n'apparaît pas partout »): « v1.5.0 β3 » from 1 025 to 1 340 px, where « bêta 3 » has no room; below 1 025 px the header
+   stays on one line only with « v1.5.0 » (the tab title, the « ? » and the PDF keep « bêta 3 ») */
+@media (min-width:1025px) and (max-width:1340px){ h1.brand #verTag::after{content:attr(data-b);font-size:.8em} }
 @media (max-width:1180px){ #projectName{width:88px} h1.brand{font-size:15px} }
 @media (max-width:1100px){ header.top{gap:4px} #projectName{width:76px} h1.brand{font-size:14px} h1.brand .beta{margin-left:3px} header.top button{padding:3px 6px} }
 @media (max-width:1023px){ body.wideAnyway #projectName{width:68px} body.wideAnyway header.top button{font-size:13px;padding:2px 4px}
@@ -757,7 +760,10 @@ canvas.glon{position:relative;z-index:1;background:transparent}
  @media(max-width:1100px){button.expand3d{font-size:0;min-width:30px}button.expand3d::before{content:'\2922';font-size:15px;line-height:1}}
  /* and on a low screen (phone in landscape, 911 × 512), the lathe keeps its four buttons on one line: no room for a fifth there */
  @media(max-width:1100px) and (max-height:560px){#latheLayout button.expand3d{display:none}}
-
+/* v1.5.0: room for « β3 » (see the rule near « max-width:1340px »): the project name gives back 18 px where the mark is shown */
+@media (min-width:1181px) and (max-width:1340px){ html body header.top #projectName{width:84px} }
+@media (min-width:1101px) and (max-width:1180px){ html body header.top #projectName{width:70px} }
+@media (min-width:1025px) and (max-width:1100px){ html body header.top #projectName{width:58px} }
 </style>
 </head>
 <body>
@@ -10034,14 +10040,14 @@ function makePdf(title, rows, sub) {
   const ids = [], date = new Date().toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-GB');
   pages.forEach((rowsP, p) => {
     const out = [], xo = [], text = (x, y0, pt, s0, bold) => out.push('BT /' + (bold === 'm' ? 'F3' : bold ? 'F2' : 'F1') + ' ' + pt + ' Tf ' + (+x.toFixed(2)) + ' ' + (+y0.toFixed(2)) + ' Td (' + pdfEncode(s0) + ') Tj ET');
-    text(43, 800, 15, pdfFit(title, 15 * 1.1, 505), true); text(43, 784, 8, pdfFit('DCN Universel ' + C.VERSION + ' · ' + (sub || 'MCV-300 · DCN-ISO-V0.4'), 8, 505));
+    text(43, 800, 15, pdfFit(title, 15 * 1.1, 505), true); text(43, 784, 8, pdfFit('DCN Universel ' + VER_TXT + ' ' + L('bêta 3', 'beta 3') + ' · ' + (sub || 'MCV-300 · DCN-ISO-V0.4'), 8, 505) /* v1.5.0: « v1.5.0 bêta 3 », as in the page (1.5.0-beta.3 before) */);
     for (const q of rowsP) {
       if (q.img) { const g = q.img, x = 43 + (505 - g.w) / 2, yb = q.y + 7 - g.h, n = xo.length + 1;
         xo.push('/Im' + n + ' ' + add('<< /Type /XObject /Subtype /Image /Width ' + g.pw + ' /Height ' + g.ph + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + g.jpeg.length + ' >>\nstream\n' + g.jpeg + '\nendstream') + ' 0 R');
         out.push('q ' + g.w + ' 0 0 ' + g.h + ' ' + x + ' ' + yb + ' cm /Im' + n + ' Do Q', '0.79 0.82 0.85 RG 0.6 w ' + x + ' ' + yb + ' ' + g.w + ' ' + g.h + ' re S'); continue; }
       const r0 = q.it; if (r0 && r0.m != null) { text(q.x || 43, q.y, 7.5, r0.m, 'm'); continue; } const bold = typeof r0 === 'object'; text(43, q.y, bold ? 9 : 8, String(bold ? r0.h : r0), bold); }
     out.push('0.79 0.82 0.85 RG 43 36 m 552 36 l S');
-    out.push('0.36 0.42 0.46 rg'); text(43, 24, 7, pdfFit('DCN Universel ' + C.VERSION + ' · ' + date + ' · ' + ($('projectName').value || 'Projet'), 7, 198)); text(250, 24, 6.5, '© 2026 Philippe RAYMOND · CC BY-NC-ND 4.0'); text(430, 24, 7, 'phil-legacy.github.io/toolbox  ' + (p + 1) + '/' + pages.length);
+    out.push('0.36 0.42 0.46 rg'); text(43, 24, 7, pdfFit('DCN Universel ' + VER_TXT + ' ' + L('bêta 3', 'beta 3') + ' · ' + date + ' · ' + ($('projectName').value || 'Projet'), 7, 198)); text(250, 24, 6.5, '© 2026 Philippe RAYMOND · CC BY-NC-ND 4.0'); text(430, 24, 7, 'phil-legacy.github.io/toolbox  ' + (p + 1) + '/' + pages.length);
     const content = out.join('\n'), stream = add('<< /Length ' + content.length + ' >>\nstream\n' + content + '\nendstream');
     ids.push(add('<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ' + font + ' 0 R /F2 ' + fontB + ' 0 R /F3 ' + fontM + ' 0 R >>' + (xo.length ? ' /XObject << ' + xo.join(' ') + ' >>' : '') + ' >> /Contents ' + stream + ' 0 R >>'));
   });
@@ -10365,7 +10371,9 @@ function bind() {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-  if ($('verTag')) $('verTag').textContent = VER_TXT; // v0.5.3: the exact version in the header (v0.6.2: always shown)
+  /* v0.5.3: the exact version in the header (v0.6.2: always shown). v1.5.0 (Philippe, 02/01/2027, 14 h 25, « Bêta 3 n'apparaît pas partout »):
+     under 1 341 px, where the word is hidden, « β3 » after the number (style.css) */
+  if ($('verTag')) { $('verTag').textContent = VER_TXT; $('verTag').dataset.b = '\u00a0β' + ((/-beta\.(\d+)$/.exec(C.VERSION) || [])[1] || ''); }
   window.addEventListener('error', (e) => status('JS · ' + e.message, 'err'));
 }
 
